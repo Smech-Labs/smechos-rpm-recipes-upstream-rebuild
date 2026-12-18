@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/gdk-pixbuf2
+branch: rawhide
+commit: f1cf381fd71d85639724f8d2ef55e142a48e90e3
+committed: 2026-08-31T17:24:33-04:00
+subject: Fix CVE-2026-81893
