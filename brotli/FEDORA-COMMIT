@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/brotli
+branch: rawhide
+commit: d6c0b41acf0d83dab2faf2da25e6eda34054045f
+committed: 2026-10-22T09:55:50-07:00
+subject: Add comment noting perl-Alien-Brotli must be updated in sync
