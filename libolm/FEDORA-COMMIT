@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libolm
+branch: rawhide
+commit: 2f66a39b67f23c8094ab6138f4afc075ab32ffd0
+committed: 2026-10-19T00:31:16-04:00
+subject: Fix file list
