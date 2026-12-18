@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/aurorae
+branch: rawhide
+commit: 222b9711a470b758ffe90945383b3c4b215cd4dd
+committed: 2026-12-08T13:58:01+01:00
+subject: Rebuild (qt6)
