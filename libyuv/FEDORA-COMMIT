@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libyuv
+branch: rawhide
+commit: 9132044b7400f247f9f7401ad21aaf64ace07e70
+committed: 2026-07-16T07:09:12+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
