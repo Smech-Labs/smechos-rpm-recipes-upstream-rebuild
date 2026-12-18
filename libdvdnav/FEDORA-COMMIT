@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libdvdnav
+branch: rawhide
+commit: ac68383d23f9fac5ca69eb172ec822a6b3db21a1
+committed: 2026-07-16T05:55:01+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
