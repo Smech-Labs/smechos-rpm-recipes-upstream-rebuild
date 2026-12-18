@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/kf6-modemmanager-qt
+branch: rawhide
+commit: de321d99a7abdb41bed9a86b705388a933f32055
+committed: 2026-12-05T11:09:03-05:00
+subject: 6.33.0
