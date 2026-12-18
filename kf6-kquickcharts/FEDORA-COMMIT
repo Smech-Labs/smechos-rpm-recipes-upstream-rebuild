@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/kf6-kquickcharts
+branch: rawhide
+commit: e3f85fc1780df2d93d7317fb972154d02c610247
+committed: 2026-12-08T10:53:21+01:00
+subject: Rebuild (qt6)
