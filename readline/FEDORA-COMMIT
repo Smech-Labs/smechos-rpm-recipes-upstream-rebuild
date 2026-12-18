@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/readline
+branch: rawhide
+commit: 7dccea68fbf10abdcc2f4d44d742dd1620a1ed5f
+committed: 2026-10-06T06:08:52+02:00
+subject: Update to readline-8.3 patchlevel 6
