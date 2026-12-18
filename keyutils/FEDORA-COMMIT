@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/keyutils
+branch: rawhide
+commit: 7cfeed53f9f251fd01a711ecdafb58f06757966d
+committed: 2026-07-16T04:42:00+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
