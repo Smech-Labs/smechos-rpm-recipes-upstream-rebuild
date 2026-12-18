@@ -1,0 +1,21 @@
+diff --git a/src/plugins/assetimporters/assimp/CMakeLists.txt b/src/plugins/assetimporters/assimp/CMakeLists.txt
+--- a/src/plugins/assetimporters/assimp/CMakeLists.txt
++++ b/src/plugins/assetimporters/assimp/CMakeLists.txt
+@@ -461,3 +461,17 @@
+     COMPILE_OPTIONS
+         "-Wno-cast-function-type"
+ )
++
++# GCC 16.2.1 on ppc64le miscompiles the bundled assimp FBX code when
++# -mcpu=power10 is in effect; it emits a DS-form store with a displacement
++# that is not a multiple of 4 and the assembler aborts with "operand out of
++# domain".  Build only these sources for power9; the rest of the module keeps
++# the distro baseline.  Remove once the compiler bug is fixed.
++if(GCC AND CMAKE_SYSTEM_PROCESSOR MATCHES "ppc64le" AND NOT QT_FEATURE_system_assimp)
++    get_target_property(_assimp_bundled_sources AssimpImporterPlugin SOURCES)
++    list(FILTER _assimp_bundled_sources INCLUDE REGEX "3rdparty/assimp/src/code/AssetLib/FBX/")
++    if(_assimp_bundled_sources)
++        set_source_files_properties(${_assimp_bundled_sources}
++            PROPERTIES COMPILE_OPTIONS "-mcpu=power9")
++    endif()
++endif()

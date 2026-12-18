@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/qt6-qtquick3d
+branch: rawhide
+commit: d69efe15399262d61bb070132b3b756ae3107304
+committed: 2026-12-15T17:16:39+01:00
+subject: Apply assimp workaround on RHEL 11 too
