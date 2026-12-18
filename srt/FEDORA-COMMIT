@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/srt
+branch: rawhide
+commit: 1858dad7d266dab73e6acc3eab641583d6a09398
+committed: 2026-08-27T14:33:16+03:00
+subject: Update to 1.5.7
