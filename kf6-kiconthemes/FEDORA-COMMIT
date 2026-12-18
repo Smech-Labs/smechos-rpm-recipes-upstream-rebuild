@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/kf6-kiconthemes
+branch: rawhide
+commit: d32f768cdac0a2b9f9247f87772322485485900e
+committed: 2026-12-08T10:51:47+01:00
+subject: Rebuild (qt6)
