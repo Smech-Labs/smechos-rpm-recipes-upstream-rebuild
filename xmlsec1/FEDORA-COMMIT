@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/xmlsec1
+branch: rawhide
+commit: 9b61ba653dba3b732d05017cd4c26981a6dd0577
+committed: 2026-12-12T16:26:08-05:00
+subject: Obsolete the removed xmlsec1-gcrypt subpackage
