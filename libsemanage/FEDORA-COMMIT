@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libsemanage
+branch: rawhide
+commit: 42a6648b1a9ab939067cdb838c7cf122d9274a7d
+committed: 2026-12-15T13:41:32+01:00
+subject: SELinux userspace 3.12.1 release

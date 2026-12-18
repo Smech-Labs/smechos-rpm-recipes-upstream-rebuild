@@ -1,0 +1,52 @@
+From c0052312ddba87b381999b6f226cf6d945a280b6 Mon Sep 17 00:00:00 2001
+From: Petr Lautrbach <lautrbach@redhat.com>
+Date: Mon, 5 Oct 2026 15:29:16 +0200
+Subject: [PATCH] libsemanage: backport sha256 WaterJuice/WjCryptLib 3.0.0
+ fixes
+Content-type: text/plain
+
+https://github.com/WaterJuice/WjCryptLib/releases/tag/Version_3.0.0
+
+Signed-off-by: Petr Lautrbach <lautrbach@redhat.com>
+Reviewed-by: Stephen Smalley <stephen.smalley.work@gmail.com>
+---
+ libsemanage/src/sha256.c | 4 ++--
+ libsemanage/src/sha256.h | 2 +-
+ 2 files changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/libsemanage/src/sha256.c b/libsemanage/src/sha256.c
+index a62ebd6f20fa..1fc80cefa5a5 100644
+--- a/libsemanage/src/sha256.c
++++ b/libsemanage/src/sha256.c
+@@ -181,7 +181,7 @@ void Sha256Update(Sha256Context *Context, // [in out]
+ {
+ 	uint32_t n;
+ 
+-	if (Context->curlen > sizeof(Context->buf)) {
++	if (Context->curlen >= sizeof(Context->buf)) {
+ 		return;
+ 	}
+ 
+@@ -263,7 +263,7 @@ void Sha256Finalise(Sha256Context *Context, // [in out]
+ ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+ void Sha256Calculate(void const *Buffer, // [in]
+ 		     size_t BufferSize, // [in]
+-		     SHA256_HASH *Digest // [in]
++		     SHA256_HASH *Digest // [out]
+ )
+ {
+ 	Sha256Context context;
+diff --git a/libsemanage/src/sha256.h b/libsemanage/src/sha256.h
+index 1390c1bd481e..a55a5bcdb5f8 100644
+--- a/libsemanage/src/sha256.h
++++ b/libsemanage/src/sha256.h
+@@ -71,5 +71,5 @@ void Sha256Finalise(Sha256Context *Context, // [in out]
+ ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+ void Sha256Calculate(void const *Buffer, // [in]
+ 		     size_t BufferSize, // [in]
+-		     SHA256_HASH *Digest // [in]
++		     SHA256_HASH *Digest // [out]
+ );
+-- 
+2.56.1
+
