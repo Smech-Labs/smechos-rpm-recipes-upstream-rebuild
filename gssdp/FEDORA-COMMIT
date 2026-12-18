@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/gssdp
+branch: rawhide
+commit: aba55af8bddc5a8219c361e1a7996835723a4681
+committed: 2026-07-16T02:53:09+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
