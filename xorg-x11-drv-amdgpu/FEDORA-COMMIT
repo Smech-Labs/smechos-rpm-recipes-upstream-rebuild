@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/xorg-x11-drv-amdgpu
+branch: rawhide
+commit: aad8f21336be581e0864a758b140480350de68a5
+committed: 2026-07-17T09:21:24+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
