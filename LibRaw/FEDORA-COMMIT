@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/LibRaw
+branch: rawhide
+commit: d66473e8bc10bd47461142ee927a83934a5d3588
+committed: 2026-10-26T14:36:18-05:00
+subject: 0.22.3
