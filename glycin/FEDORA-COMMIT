@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/glycin
+branch: rawhide
+commit: 1c1ab4b624137b5409be59dcdc29863776a3c80b
+committed: 2026-11-08T16:23:42+01:00
+subject: Update to version 2.2.6; Fixes RHBZ#2553458
