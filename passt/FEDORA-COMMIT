@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/passt
+branch: rawhide
+commit: 121f4dd8c5238085d11da73f7854c7aee64f6a23
+committed: 2026-12-04T23:13:31+00:00
+subject: Update to 0^20261204.ga39d958
