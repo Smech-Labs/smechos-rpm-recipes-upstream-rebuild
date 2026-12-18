@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/kf6-attica
+branch: rawhide
+commit: 1733bf3cabd7b73560a728a3ab1ab224a9b29f1f
+committed: 2026-12-05T11:01:07-05:00
+subject: 6.33.0
