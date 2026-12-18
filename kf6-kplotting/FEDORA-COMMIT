@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/kf6-kplotting
+branch: rawhide
+commit: 80e7c29c078ee2041ca7c5bf9172f6036c4e4be0
+committed: 2026-12-05T11:07:04-05:00
+subject: 6.33.0
