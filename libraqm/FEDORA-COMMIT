@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libraqm
+branch: rawhide
+commit: 50bb38e595b98ba3c20b03a6368feb2687927f9f
+committed: 2026-07-16T06:35:39+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
