@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/spandsp
+branch: rawhide
+commit: 259dc96a5928cfdd537f7f8eec065e31b9e92c07
+committed: 2026-07-17T06:50:43+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
