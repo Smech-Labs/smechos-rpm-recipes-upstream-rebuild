@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/polkit-kde
+branch: rawhide
+commit: 56ab32585ba683e897832280c10f32188f95709c
+committed: 2026-12-01T18:40:47-05:00
+subject: 6.8.4
