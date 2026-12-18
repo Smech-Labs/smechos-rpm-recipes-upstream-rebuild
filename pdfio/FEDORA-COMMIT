@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/pdfio
+branch: rawhide
+commit: c86111d61a984cee58cc2a103c84e686961f7fc4
+committed: 2026-11-05T18:32:18+01:00
+subject: Verify source signatures with openpgpverify
