@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/re2
+branch: rawhide
+commit: b15e299ef76bf3a92cbcf4a5a92ccb8e22b86181
+committed: 2026-12-08T09:46:03+00:00
+subject: Update to version 20261208
