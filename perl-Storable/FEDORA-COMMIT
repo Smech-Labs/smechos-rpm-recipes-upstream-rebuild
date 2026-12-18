@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/perl-Storable
+branch: rawhide
+commit: 30ba7e64ffed514a3779fd4ea6c793ac4e927487
+committed: 2026-07-22T12:17:01+02:00
+subject: Increase release to favour standalone package
