@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/bluedevil
+branch: rawhide
+commit: 7cb514e250482f77c2c988aa81f3e99103e92822
+committed: 2026-12-08T13:58:35+01:00
+subject: Rebuild (qt6)
