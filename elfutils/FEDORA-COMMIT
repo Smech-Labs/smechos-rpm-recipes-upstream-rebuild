@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/elfutils
+branch: rawhide
+commit: f14b3199313e1d036a0c587c576520c93dee8b2e
+committed: 2026-12-07T12:22:02+01:00
+subject: Use dist_debuginfod_url only for configure --enable-debuginfod-urls=
