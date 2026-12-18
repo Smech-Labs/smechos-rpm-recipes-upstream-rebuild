@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/taglib
+branch: rawhide
+commit: 308416281eb29b3a84e443ea7441014384fe72bb
+committed: 2026-11-18T00:58:37+01:00
+subject: Rename patch file and add TODO comment
