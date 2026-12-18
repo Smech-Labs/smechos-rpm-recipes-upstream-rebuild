@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/ding-libs
+branch: rawhide
+commit: 5db4bfd02034933bb60e7d34e4201a5fc021f9f8
+committed: 2026-07-15T21:47:49+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
