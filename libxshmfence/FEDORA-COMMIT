@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libxshmfence
+branch: rawhide
+commit: 128c73a67b2a61cf0239e521d6f0a525baf63133
+committed: 2026-07-16T07:07:44+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
