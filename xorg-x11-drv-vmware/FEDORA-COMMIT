@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/xorg-x11-drv-vmware
+branch: rawhide
+commit: 72b933f5c163586e135ff698a8fcb3519f5ce243
+committed: 2026-07-17T09:22:28+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
