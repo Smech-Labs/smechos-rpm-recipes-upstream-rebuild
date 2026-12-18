@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/kpat
+branch: rawhide
+commit: a371b37b810131a7010f5d475db5f26428038985
+committed: 2026-12-09T18:48:50-05:00
+subject: 26.12.0
