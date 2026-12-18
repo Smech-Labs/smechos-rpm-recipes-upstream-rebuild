@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libtiff
+branch: rawhide
+commit: 5860d4d5914fc0e60d8a7ee7edd827ece4e1747c
+committed: 2026-12-08T17:10:30+01:00
+subject: Rebuilt with jbigkit-2.2
