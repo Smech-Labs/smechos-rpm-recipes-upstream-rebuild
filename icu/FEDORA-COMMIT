@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/icu
+branch: rawhide
+commit: d42d5c572d45e775d69edfa761f094011b4472f8
+committed: 2026-11-03T07:13:04+01:00
+subject: define the tzdata path as /usr/share/icu/tzdata/le   or /usr/share/icu/tzdata/be on Big Endian
