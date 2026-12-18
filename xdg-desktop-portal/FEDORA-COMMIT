@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/xdg-desktop-portal
+branch: rawhide
+commit: 33b9d0e9d093ea09fdec9ecc9cf8fac1fab9a65a
+committed: 2026-12-16T10:46:53+01:00
+subject: Update to 1.22.2 (#2600303)
