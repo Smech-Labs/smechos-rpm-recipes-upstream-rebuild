@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/qt6-qtshadertools
+branch: rawhide
+commit: 85384d6cbcb3d6a63e587d9172e0994f815ef000
+committed: 2026-12-04T08:03:14+01:00
+subject: 6.12.1
