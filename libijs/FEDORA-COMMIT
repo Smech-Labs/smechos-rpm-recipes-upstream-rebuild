@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libijs
+branch: rawhide
+commit: 3c6bf347426a8388dea667a2fac09b1eb3fe48f1
+committed: 2026-07-16T06:09:49+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
