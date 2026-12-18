@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/kf6-kholidays
+branch: rawhide
+commit: c56404c8155b0a722fefe1aa7ff5cb20913f8212
+committed: 2026-12-05T11:04:57-05:00
+subject: 6.33.0
