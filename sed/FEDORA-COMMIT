@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/sed
+branch: rawhide
+commit: 3460215d103c45ce704e11ba0776890a15051f99
+committed: 2026-07-17T06:22:39+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
