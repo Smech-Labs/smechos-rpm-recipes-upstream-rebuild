@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/iproute
+branch: rawhide
+commit: 78230031a2854220dbe4df6cc8097c5fb4a65522
+committed: 2026-10-28T17:51:11+05:30
+subject: [redhat] iproute-7.3.0-1.f46
