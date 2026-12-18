@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/poly2tri
+branch: rawhide
+commit: a9948b00d2b47b07d371b4aec89d156cc8b4c6c8
+committed: 2026-11-04T07:23:38-03:30
+subject: Run a smoke test during build
