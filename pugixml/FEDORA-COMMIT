@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/pugixml
+branch: rawhide
+commit: e25367c9a965aba82a703bb547debe2303047af2
+committed: 2026-07-16T17:47:58+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
