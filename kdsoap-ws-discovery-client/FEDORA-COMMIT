@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/kdsoap-ws-discovery-client
+branch: rawhide
+commit: 5a9dd5d6906f47ebec5f7bb91d155741e27a6511
+committed: 2026-07-16T04:39:14+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
