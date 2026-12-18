@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/kcharselect
+branch: rawhide
+commit: e5d414d9a5facd29b5f0f9041aa4b24ba75e5225
+committed: 2026-12-09T18:38:25-05:00
+subject: 26.12.0
