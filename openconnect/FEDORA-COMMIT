@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/openconnect
+branch: rawhide
+commit: 38104b90e17f1c177ce334c4e7934d60137d2351
+committed: 2026-12-08T13:01:34+00:00
+subject: Update PGP signature for 9.21 release
