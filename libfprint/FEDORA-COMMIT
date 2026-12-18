@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libfprint
+branch: rawhide
+commit: 7b457eea05c9d5c73a6ed3bd3325eac52374c2f9
+committed: 2026-08-11T11:45:01+08:00
+subject: Update to the upstream version 1.94.100 (rhbz#2506519)
