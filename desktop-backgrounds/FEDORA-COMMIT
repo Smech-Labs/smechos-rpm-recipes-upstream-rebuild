@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/desktop-backgrounds
+branch: rawhide
+commit: ae3ff37a3d0dab53b1f117b35267bfe4a17509a8
+committed: 2026-10-22T16:39:19-07:00
+subject: Remove unsupported dark wallpaper key from screensaver overrides
