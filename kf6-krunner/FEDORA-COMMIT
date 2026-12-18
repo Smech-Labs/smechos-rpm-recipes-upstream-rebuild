@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/kf6-krunner
+branch: rawhide
+commit: 401bd9064abda12eb385208c1817e23027711bbc
+committed: 2026-12-05T11:07:26-05:00
+subject: 6.33.0
