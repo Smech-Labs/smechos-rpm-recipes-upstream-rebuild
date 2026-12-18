@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/python3.15
+branch: rawhide
+commit: 60464a7384b56668aafcd84b005db812351515da
+committed: 2026-12-14T14:54:28+01:00
+subject: Stop numbering patches, as RPM no longer requires it
