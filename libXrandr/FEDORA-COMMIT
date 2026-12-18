@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libXrandr
+branch: rawhide
+commit: d790f9c8587f60a03ee4b47088220d8f92d810e4
+committed: 2026-07-16T05:38:58+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
