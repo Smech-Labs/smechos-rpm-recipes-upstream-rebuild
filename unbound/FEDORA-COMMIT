@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/unbound
+branch: rawhide
+commit: 0a2926810db5adf73269f1ee0c7cdf06bcdefcd6
+committed: 2026-12-09T18:06:18+01:00
+subject: Update to 1.26.3 (rhbz#2595381)
