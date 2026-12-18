@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/armadillo
+branch: rawhide
+commit: 0d9a84a1c9045f9c3ca8749521dbe2db019a341c
+committed: 2026-07-15T19:42:46+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
