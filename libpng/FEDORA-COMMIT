@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libpng
+branch: rawhide
+commit: 421e78dba50b74091805726bd40217c66f0368de
+committed: 2026-10-27T10:34:46+01:00
+subject: updated to 1.6.59 (#2545879)
