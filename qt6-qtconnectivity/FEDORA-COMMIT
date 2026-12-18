@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/qt6-qtconnectivity
+branch: rawhide
+commit: 792531953e60915402790dc1192083b50a820b64
+committed: 2026-12-04T11:23:25+01:00
+subject: 6.12.1
