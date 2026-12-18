@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/fedora-flathub-remote
+branch: rawhide
+commit: 98fa7beb02dc407358a3da8b58f7f27507370400
+committed: 2026-07-15T22:59:49+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
