@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libksba
+branch: rawhide
+commit: 206c4bf4031ab504930ff80bb2c9123a11425eb0
+committed: 2026-12-08T10:57:35+01:00
+subject: New upstream release (#2592677)
