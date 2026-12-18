@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/iio-sensor-proxy
+branch: rawhide
+commit: fe0de0f1d4ec7fdc006a087167751a7a334eb6e5
+committed: 2026-07-16T03:49:55+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
