@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/sudo
+branch: rawhide
+commit: 33482d5fd1b4deb71ef2b73cc90c4ac0688f3384
+committed: 2026-12-17T12:29:57+01:00
+subject: Silence some rpmlint errors and warning.

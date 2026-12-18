@@ -1,0 +1,19 @@
+# Sudo allows restricted root access for specified users. In other words,
+# it is a special package, which requires special permissions on some of
+# the installed files.
+
+addFilter("missing-call-to-setgroups-before-setuid (/usr/bin/sudo|/usr/bin/sudoreplay|/usr/bin/sudo_logsrvd|/usr/bin/sudo_sendlog|/usr/libexec/sudo/sudoers.so|/usr/libexec/sudo/sesh)$")
+
+addFilter("non-readable (/etc/sudo.conf|/etc/sudo_logsrvd.conf|/etc/sudoers|/usr/bin/sudoreplay) .*$")
+
+addFilter("non-standard-dir-perm (/etc/sudoers.d|/var/db/sudo|/var/db/sudo/lectured|/run/sudo) [0-7]+$")
+
+addFilter("setuid-binary /usr/bin/sudo .*$")
+
+addFilter("non-standard-executable-perm (/usr/bin/sudo|/usr/bin/sudoreplay|/run/sudo/ts) [0-7]+$")
+
+addFilter("wrong-file-end-of-line-encoding /usr/share/doc/sudo/schema.ActiveDirectory$")
+
+addFilter("non-standard-dir-in-var db$")
+
+addFilter("crypto-policy-non-compliance-openssl /usr/bin/(sudo_logsrvd|sudo_sendlog) SSL_CTX_set_cipher_list$")
