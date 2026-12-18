@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/xhost
+branch: rawhide
+commit: 283c659255b8f8a0e1741f350cae23f7a672d2b5
+committed: 2026-07-31T17:47:04-03:00
+subject: spec cleanup and modernization
