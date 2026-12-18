@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/kglobalacceld
+branch: rawhide
+commit: 2b196d051344d8ca37a81e662d5f89fa6ad7b221
+committed: 2026-12-08T13:59:51+01:00
+subject: Rebuild (qt6)
