@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/pygobject3
+branch: rawhide
+commit: d3ec62f2a1b7e83675857f660e0e3f663dfcd396
+committed: 2026-12-10T13:20:21+01:00
+subject: Update to 3.59.0
