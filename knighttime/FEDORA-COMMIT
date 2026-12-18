@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/knighttime
+branch: rawhide
+commit: db5288aa0cd766b12e5a59ac3eb45c431547e474
+committed: 2026-12-01T18:34:45-05:00
+subject: 6.8.4
