@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/codec2
+branch: rawhide
+commit: 5641dd7e109a2bf1d8826205b8d84808878be40b
+committed: 2026-07-20T15:32:11-04:00
+subject: Drop RHEL 7 compatibility
