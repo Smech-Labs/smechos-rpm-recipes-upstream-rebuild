@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/docbook-style-xsl
+branch: rawhide
+commit: 90bbec15de8e96b6ec495a5df6a595dec554bb82
+committed: 2026-09-10T22:31:13+02:00
+subject: Rebuilt for libxml-2.5.4
