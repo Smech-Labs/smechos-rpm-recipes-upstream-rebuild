@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/ksystemstats
+branch: rawhide
+commit: b67fa9ce2f3342e768da6d58270d49e9140b9072
+committed: 2026-12-01T18:35:26-05:00
+subject: 6.8.4
