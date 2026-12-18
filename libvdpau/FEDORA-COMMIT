@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libvdpau
+branch: rawhide
+commit: 522d031965784138dbb2703520c3564329155bde
+committed: 2026-07-16T06:55:17+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
