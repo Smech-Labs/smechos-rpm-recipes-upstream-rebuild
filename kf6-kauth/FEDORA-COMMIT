@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/kf6-kauth
+branch: rawhide
+commit: 463bc1f5a33aeac865b767dcb9ac6b8bafabd682
+committed: 2026-12-05T11:02:04-05:00
+subject: 6.33.0
