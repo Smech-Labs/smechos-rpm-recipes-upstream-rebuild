@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/gtk3
+branch: rawhide
+commit: 1efe9cf07e8c6bf4eae7cae808f89bb2246023c8
+committed: 2026-12-03T10:42:02+01:00
+subject: Rebuild (CUPS 2.4.20)
