@@ -1,0 +1,123 @@
+From 92fa084ee5ec8a90c90de6d1d75726ed1847380a Mon Sep 17 00:00:00 2001
+Message-ID: <92fa084ee5ec8a90c90de6d1d75726ed1847380a.1795082775.git.pmatilai@redhat.com>
+From: Panu Matilainen <pmatilai@redhat.com>
+Date: Thu, 19 Nov 2026 12:00:38 +0200
+Subject: [PATCH] Update the FSF postal address in various places
+
+The FSF went remote in September 2024, this is their stated postal
+address as per https://www.fsf.org/about/contact/mailing
+---
+ scripts/check-buildroot     | 2 +-
+ scripts/check-rpaths        | 2 +-
+ scripts/check-rpaths-worker | 2 +-
+ tests/rpmbuild.at           | 2 +-
+ tests/rpmdb.at              | 2 +-
+ tests/rpmgeneral.at         | 2 +-
+ tests/rpmi.at               | 2 +-
+ tests/rpmquery.at           | 4 ++--
+ 8 files changed, 9 insertions(+), 9 deletions(-)
+
+diff --git a/scripts/check-buildroot b/scripts/check-buildroot
+index 34a2f8a67..5a7862346 100755
+--- a/scripts/check-buildroot
++++ b/scripts/check-buildroot
+@@ -13,7 +13,7 @@
+ #  
+ # You should have received a copy of the GNU General Public License
+ # along with this program; if not, write to the Free Software
+-# Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
++# Foundation, 31 Milk Street, # 960789, Boston, MA 02196 USA
+ 
+ 
+ test -z "$QA_SKIP_BUILD_ROOT" || exit 0
+diff --git a/scripts/check-rpaths b/scripts/check-rpaths
+index 4b7e47334..e84f1ab29 100755
+--- a/scripts/check-rpaths
++++ b/scripts/check-rpaths
+@@ -13,7 +13,7 @@
+ #  
+ # You should have received a copy of the GNU General Public License
+ # along with this program; if not, write to the Free Software
+-# Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
++# Foundation, 31 Milk Street, # 960789, Boston, MA 02196 USA
+ 
+ 
+ test -z "$QA_SKIP_RPATHS" || {
+diff --git a/scripts/check-rpaths-worker b/scripts/check-rpaths-worker
+index fcc8198c2..0ca3ae77c 100755
+--- a/scripts/check-rpaths-worker
++++ b/scripts/check-rpaths-worker
+@@ -13,7 +13,7 @@
+ #  
+ # You should have received a copy of the GNU General Public License
+ # along with this program; if not, write to the Free Software
+-# Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
++# Foundation, 31 Milk Street, # 960789, Boston, MA 02196 USA
+ 
+ 
+ fail=
+diff --git a/tests/rpmbuild.at b/tests/rpmbuild.at
+index 2929b3c65..fff9febb4 100644
+--- a/tests/rpmbuild.at
++++ b/tests/rpmbuild.at
+@@ -14,7 +14,7 @@
+ #
+ #    You should have received a copy of the GNU General Public License
+ #    along with this program; if not, write to the Free Software
+-#    Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
++#    Foundation, 31 Milk Street, # 960789, Boston, MA 02196 USA
+ 
+ AT_BANNER([RPM build])
+ 
+diff --git a/tests/rpmdb.at b/tests/rpmdb.at
+index 4dac8e94d..808534f49 100644
+--- a/tests/rpmdb.at
++++ b/tests/rpmdb.at
+@@ -14,7 +14,7 @@
+ #
+ #    You should have received a copy of the GNU General Public License
+ #    along with this program; if not, write to the Free Software
+-#    Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
++#    Foundation, 31 Milk Street, # 960789, Boston, MA 02196 USA
+ 
+ AT_BANNER([RPM database access])
+ 
+diff --git a/tests/rpmgeneral.at b/tests/rpmgeneral.at
+index 38382545e..2a757b749 100644
+--- a/tests/rpmgeneral.at
++++ b/tests/rpmgeneral.at
+@@ -14,7 +14,7 @@
+ #
+ #    You should have received a copy of the GNU General Public License
+ #    along with this program; if not, write to the Free Software
+-#    Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
++#    Foundation, 31 Milk Street, # 960789, Boston, MA 02196 USA
+ 
+ AT_BANNER([Basic tests])
+ 
+diff --git a/tests/rpmi.at b/tests/rpmi.at
+index 6c7f27746..9570a023b 100644
+--- a/tests/rpmi.at
++++ b/tests/rpmi.at
+@@ -14,7 +14,7 @@
+ #
+ #    You should have received a copy of the GNU General Public License
+ #    along with this program; if not, write to the Free Software
+-#    Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
++#    Foundation, 31 Milk Street, # 960789, Boston, MA 02196 USA
+ 
+ AT_BANNER([RPM install tests])
+ 
+diff --git a/tests/rpmquery.at b/tests/rpmquery.at
+index 7d3f0456b..920618739 100644
+--- a/tests/rpmquery.at
++++ b/tests/rpmquery.at
+@@ -14,7 +14,7 @@
+ #
+ #    You should have received a copy of the GNU General Public License
+ #    along with this program; if not, write to the Free Software
+-#    Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
++#    Foundation, 31 Milk Street, # 960789, Boston, MA 02196 USA
+ 
+ AT_BANNER([RPM queries])
+ 

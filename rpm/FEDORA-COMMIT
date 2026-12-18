@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/rpm
+branch: rawhide
+commit: 1e2746c4815a8fb7ec1dbcb36e472e31a855a893
+committed: 2026-12-15T16:15:39+01:00
+subject: Rebase to 6.1.1 (https://rpm.org/releases/6.1.1)
