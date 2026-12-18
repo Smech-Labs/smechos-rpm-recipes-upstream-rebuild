@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/cairo
+branch: rawhide
+commit: 9d78fc67267541b2bfa3260bf187e60eed0739f0
+committed: 2026-09-24T09:49:26+02:00
+subject: Update to 1.18.6
