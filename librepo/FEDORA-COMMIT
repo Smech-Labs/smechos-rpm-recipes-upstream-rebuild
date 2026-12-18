@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/librepo
+branch: rawhide
+commit: c1862ce09168d05bf17174c79af296ccd9369974
+committed: 2026-11-25T09:10:29+01:00
+subject: Enable gating
