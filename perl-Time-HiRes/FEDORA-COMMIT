@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/perl-Time-HiRes
+branch: rawhide
+commit: 5de655f28773c58c3fc7b1719dca108758bf90d3
+committed: 2026-07-22T12:19:42+02:00
+subject: Increase release to favour standalone package
