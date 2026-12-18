@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/thrift
+branch: rawhide
+commit: fbe2023ff3b5448db09d8b1a113c16acb2f00a11
+committed: 2026-10-02T08:26:51-04:00
+subject: thrift 0.25.0 GA
