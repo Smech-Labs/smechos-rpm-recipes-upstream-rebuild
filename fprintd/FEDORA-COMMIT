@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/fprintd
+branch: rawhide
+commit: e72af79b65bfa15c3c20ef07ea6a4feb746e21c9
+committed: 2026-07-15T23:24:28+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
