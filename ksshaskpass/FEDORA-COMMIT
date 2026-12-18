@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/ksshaskpass
+branch: rawhide
+commit: 50f15ae800d3e39437943f28135e133c65aeeebf
+committed: 2026-12-01T18:35:19-05:00
+subject: 6.8.4
