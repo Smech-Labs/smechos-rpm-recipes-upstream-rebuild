@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/kde-connect
+branch: rawhide
+commit: 77faa4f395a99062d4d1d9c4153d4277b43d5d70
+committed: 2026-12-09T18:39:00-05:00
+subject: 26.12.0
