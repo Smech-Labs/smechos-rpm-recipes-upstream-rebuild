@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libvpx
+branch: rawhide
+commit: 1b40b6e9406c7d4627d94fc827f1080a9d323660
+committed: 2026-08-27T09:59:35-04:00
+subject: 1.17.0
