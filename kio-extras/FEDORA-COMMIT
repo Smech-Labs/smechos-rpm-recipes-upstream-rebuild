@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/kio-extras
+branch: rawhide
+commit: 154c78f33f732b5520f691eb326bcdc76acff867
+committed: 2026-12-09T18:43:49-05:00
+subject: 26.12.0
