@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libmaxminddb
+branch: rawhide
+commit: 2af2ebb7fbc4faea73075d834ce6f999392be989
+committed: 2026-09-19T22:08:07+02:00
+subject: Upgrade to 1.14.1 (#2536861)
