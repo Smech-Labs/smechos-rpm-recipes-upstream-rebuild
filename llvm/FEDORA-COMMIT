@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/llvm
+branch: rawhide
+commit: 46d25e60b25db66a5718d31f10ccf3bfba2ab212
+committed: 2026-12-16T12:20:19+01:00
+subject: Update to 23.1.8
