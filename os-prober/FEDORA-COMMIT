@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/os-prober
+branch: rawhide
+commit: fc28df1125d36203fd73fdf4c575ebe600a0be93
+committed: 2026-11-14T12:56:40-06:00
+subject: Rework the Shell finding code to work correctly
