@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/filelight
+branch: rawhide
+commit: cf988c68bf30d5830a5cf2024e3c7c65e488bbb5
+committed: 2026-12-09T18:34:11-05:00
+subject: 26.12.0
