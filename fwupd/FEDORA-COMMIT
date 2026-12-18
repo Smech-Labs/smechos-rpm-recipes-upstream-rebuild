@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/fwupd
+branch: rawhide
+commit: 25534b6c57a3f8d4b7782f6f7f63eed1483aa8a6
+committed: 2026-11-16T10:11:01+00:00
+subject: New upstream release
