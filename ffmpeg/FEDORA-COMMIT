@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/ffmpeg
+branch: rawhide
+commit: b2e962341552e4dc3b55b54893a135d810d7349c
+committed: 2026-12-02T11:15:59+01:00
+subject: update to 9.0.3 (resolves rhbz#2577545)
