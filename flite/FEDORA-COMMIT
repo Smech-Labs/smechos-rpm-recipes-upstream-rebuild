@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/flite
+branch: rawhide
+commit: 78043195d55b8c7494ee7d15966a1da35dff9440
+committed: 2026-07-15T23:15:40+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
