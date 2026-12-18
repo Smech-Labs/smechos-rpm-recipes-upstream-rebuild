@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libXft
+branch: rawhide
+commit: 19d20fb518dc5ddd7f6805fb6e7359875cf0b9b6
+committed: 2026-07-16T05:38:14+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
