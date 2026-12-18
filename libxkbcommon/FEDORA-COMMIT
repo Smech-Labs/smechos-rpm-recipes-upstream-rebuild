@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libxkbcommon
+branch: rawhide
+commit: 87c0d29da5312b74222b727f6d28b5834e8394f7
+committed: 2026-09-11T00:32:40+02:00
+subject: Rebuilt for libxml-2.5.4
