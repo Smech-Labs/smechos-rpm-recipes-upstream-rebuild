@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/wireless-regdb
+branch: rawhide
+commit: d9aa0acc73774f0f68f5793ee1457faaa1150c30
+committed: 2026-09-03T08:18:38-05:00
+subject: 2026.09.03
