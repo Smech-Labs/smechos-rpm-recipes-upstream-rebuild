@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/kf6-qqc2-desktop-style
+branch: rawhide
+commit: d80e02b43f97364e3a199da4987404b2ebac051c
+committed: 2026-12-08T10:58:25+01:00
+subject: Rebuild (qt6)
