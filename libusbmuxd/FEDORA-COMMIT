@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libusbmuxd
+branch: rawhide
+commit: 3871941270155f442c7fe49fa965a1d6b20408fe
+committed: 2026-07-16T06:54:12+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
