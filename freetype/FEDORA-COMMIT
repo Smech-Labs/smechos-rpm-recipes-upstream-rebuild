@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/freetype
+branch: rawhide
+commit: 09a3f369fc7e83cccae963d1572957dde503a5e2
+committed: 2026-10-23T12:23:07+02:00
+subject: Add ftinspect as the optional freetype-qt-demos subpackage (Qt 6)
