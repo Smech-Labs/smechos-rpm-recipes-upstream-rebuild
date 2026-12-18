@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/kdenetwork-filesharing
+branch: rawhide
+commit: f46453edf6bbc1972d49876039dfb1b4743867ae
+committed: 2026-12-09T18:39:49-05:00
+subject: 26.12.0
