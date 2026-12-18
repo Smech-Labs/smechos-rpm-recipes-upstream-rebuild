@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/fedora-release
+branch: rawhide
+commit: a99cc879b068cb94c180bb9248aa1d6ab20f34d1
+committed: 2026-08-11T17:51:38+00:00
+subject: Rawhide is now F46
