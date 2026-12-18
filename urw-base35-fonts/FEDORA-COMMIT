@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/urw-base35-fonts
+branch: rawhide
+commit: 2f974d01245c1caab0db5b2b6723ab39ddcb3ff2
+committed: 2026-07-17T08:15:35+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
