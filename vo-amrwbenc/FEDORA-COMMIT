@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/vo-amrwbenc
+branch: rawhide
+commit: cc3a98d9f96249ea1a6fbee0ce45624a2e886e73
+committed: 2026-07-17T08:35:59+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
