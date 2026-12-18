@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/rust-dolby_vision
+branch: rawhide
+commit: 98a21954d939889224bebfdb479465aee3f988bf
+committed: 2026-11-23T23:12:39+01:00
+subject: update to 3.4.0 (resolves rhbz#2514582)
