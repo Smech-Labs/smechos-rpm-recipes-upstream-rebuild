@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/color-filesystem
+branch: rawhide
+commit: fc404404efeae29917fd472d00051a12b5422393
+committed: 2026-07-15T21:03:16+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
