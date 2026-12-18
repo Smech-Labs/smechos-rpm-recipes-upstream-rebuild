@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/adobe-mappings-cmap
+branch: rawhide
+commit: 46565c26f744121b54a6e6517a069865630d3e0d
+committed: 2026-07-15T19:12:20+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
