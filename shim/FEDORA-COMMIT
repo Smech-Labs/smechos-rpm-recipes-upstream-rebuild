@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/shim
+branch: rawhide
+commit: 86bdb4b1e6d4ff58bd2d04c1c49eab2ffc4052a4
+committed: 2026-11-24T19:37:30+00:00
+subject: rpmmacros: add alternative dependency on systemd-boot-signed-$arch
