@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libevdev
+branch: rawhide
+commit: 4e9b4ac72763eae0cc55c5d7fd66bc8439d64967
+committed: 2026-10-07T17:30:38+10:00
+subject: libevdev 1.14.0
