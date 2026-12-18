@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libasyncns
+branch: rawhide
+commit: 0743e651083d48cb739a71ddddc2700a8e4a5c99
+committed: 2026-07-16T05:42:41+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
