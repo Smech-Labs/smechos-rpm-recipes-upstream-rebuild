@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/qt6-qtnetworkauth
+branch: rawhide
+commit: e417997a086ebffb8219f3d2caa7a7c870a5e207
+committed: 2026-12-04T11:23:34+01:00
+subject: 6.12.1
