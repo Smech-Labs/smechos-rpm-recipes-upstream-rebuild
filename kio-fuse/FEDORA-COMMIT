@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/kio-fuse
+branch: rawhide
+commit: 8f6e1e8febc2dade126b4db8a747f5aa79e809c7
+committed: 2026-11-02T23:50:40+01:00
+subject: Verify source signatures with openpgpverify
