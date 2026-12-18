@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/xcb-util-keysyms
+branch: rawhide
+commit: a587c4382558406b9f582ab31f29b197aa45ac1b
+committed: 2026-07-17T09:03:24+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
