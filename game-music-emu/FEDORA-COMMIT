@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/game-music-emu
+branch: rawhide
+commit: 263c41ce1b9c5297743f78a96105099e647d5bf1
+committed: 2026-12-09T10:52:23+01:00
+subject: New release 0.6.6 (rhbz#2585745)
