@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libspectre
+branch: rawhide
+commit: 231dc7eaf858181c9af8fecc62c0c93bd29d685c
+committed: 2026-07-16T06:45:26+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
