@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/vim
+branch: rawhide
+commit: d2ffd8e7142fb063e6ffe527e589ea003eebab71
+committed: 2026-12-11T12:35:07+01:00
+subject: - patchlevel 1514
