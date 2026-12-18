@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/ilbc
+branch: rawhide
+commit: d08b8f05c21d1f8b1d88317f3443e3082e3031ac
+committed: 2026-09-25T20:42:14+01:00
+subject: Rebuilt for abseil-cpp 20260817.0
