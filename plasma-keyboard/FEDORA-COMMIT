@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/plasma-keyboard
+branch: rawhide
+commit: 41cfb82e0aef9a83b0c397129c6b5063134581d8
+committed: 2026-12-08T14:04:39+01:00
+subject: Rebuild (qt6)
