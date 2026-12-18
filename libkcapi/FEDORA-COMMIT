@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libkcapi
+branch: rawhide
+commit: af20f4943914f131f03b8b26e864d929976690b5
+committed: 2026-08-20T08:42:46+02:00
+subject: Apply pending upstream patch to fix the auxiliary test
