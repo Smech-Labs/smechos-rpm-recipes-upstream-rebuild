@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/adwaita-icon-theme
+branch: rawhide
+commit: 0127f39232cf279a870ce8e45fa12903df441197
+committed: 2026-09-17T10:51:16+02:00
+subject: Update to 51.0
