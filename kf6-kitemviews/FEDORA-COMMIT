@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/kf6-kitemviews
+branch: rawhide
+commit: 11c2e849ec553db72af3715a501bb799411f3c48
+committed: 2026-12-05T11:05:58-05:00
+subject: 6.33.0
