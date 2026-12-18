@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/bash
+branch: rawhide
+commit: 089036c4d025cc87efd1d84dd0a2ca32383eb120
+committed: 2026-11-03T15:11:31+01:00
+subject: Add message to syslog if user gets logged out
