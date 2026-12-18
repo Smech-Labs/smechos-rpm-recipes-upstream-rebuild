@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libpwquality
+branch: rawhide
+commit: 25ca6c50b3b7e529dd99f71d9641f23054d60e6e
+committed: 2026-07-22T10:41:57+02:00
+subject: Rebuilt for Python 3.15.0b4 ABI change
