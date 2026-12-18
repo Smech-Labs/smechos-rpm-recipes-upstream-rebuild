@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libaio
+branch: rawhide
+commit: c363b3e05edc02782ee372178ca720bced60907c
+committed: 2026-07-16T05:40:58+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
