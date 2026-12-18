@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libreswan
+branch: rawhide
+commit: e1e00cd282574a0fd355b26a8c7f1cd701ca43e2
+committed: 2026-11-16T13:54:36-08:00
+subject: Upgrade to 5.4.2 for CVE-2026-110339 and CVE-2026-115846
