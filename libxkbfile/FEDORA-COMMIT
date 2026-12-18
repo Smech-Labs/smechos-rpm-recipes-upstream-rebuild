@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libxkbfile
+branch: rawhide
+commit: 81b3b98d4e63e84c1c190cd7b4c1416aca4206f6
+committed: 2026-07-16T07:06:24+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
