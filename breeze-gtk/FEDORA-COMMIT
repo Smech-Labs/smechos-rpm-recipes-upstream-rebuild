@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/breeze-gtk
+branch: rawhide
+commit: a37dba3e0a0ea0b6fe3655808aef55987dcf8597
+committed: 2026-12-01T18:32:28-05:00
+subject: 6.8.4
