@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/c-ares
+branch: rawhide
+commit: bef6ca815bcd3bd2dd91be01cc18aa2598c1083d
+committed: 2026-11-17T17:25:07-05:00
+subject: 1.34.9
