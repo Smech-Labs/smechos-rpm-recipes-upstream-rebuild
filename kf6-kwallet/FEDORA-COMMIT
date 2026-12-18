@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/kf6-kwallet
+branch: rawhide
+commit: e49876f204e40d50dda19b57b02894ebe4275e22
+committed: 2026-12-05T11:08:34-05:00
+subject: 6.33.0
