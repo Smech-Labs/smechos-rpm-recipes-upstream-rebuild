@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libva
+branch: rawhide
+commit: 3f81c404ece45bdfe1b4080c626db22cef077352
+committed: 2026-07-16T06:54:47+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
