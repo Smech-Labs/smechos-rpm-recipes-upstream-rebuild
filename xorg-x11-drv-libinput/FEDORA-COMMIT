@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/xorg-x11-drv-libinput
+branch: rawhide
+commit: df802ca3d67e2dbc28c8ed5a905e38c15397184d
+committed: 2026-07-17T09:21:59+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
