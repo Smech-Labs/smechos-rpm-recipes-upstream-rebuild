@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/curl
+branch: rawhide
+commit: 3a208f955e26f056ea804c3c5190ad3c91abceb7
+committed: 2026-12-09T13:59:32+01:00
+subject: new upstream release - 8.24.0
