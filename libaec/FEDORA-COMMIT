@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libaec
+branch: rawhide
+commit: b9366ad3a267394648f797f069a223abc79d068c
+committed: 2026-11-04T09:48:30-07:00
+subject: Update to v1.1.8
