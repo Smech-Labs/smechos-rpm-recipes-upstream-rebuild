@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/gsettings-desktop-schemas
+branch: rawhide
+commit: c1f40f31856067f866a5328d2a4065ce927eedf3
+committed: 2026-09-15T14:56:35+02:00
+subject: Update to 51.0
