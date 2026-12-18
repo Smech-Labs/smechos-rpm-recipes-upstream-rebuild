@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libepoxy
+branch: rawhide
+commit: 5a85931ca908dd8b20ca4ebd85011023c5d93b6b
+committed: 2026-07-16T05:57:08+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
