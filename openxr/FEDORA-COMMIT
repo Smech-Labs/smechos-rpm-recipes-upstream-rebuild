@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/openxr
+branch: rawhide
+commit: d1fdfb7c9c99442a9d561a30b9f8d68b4ac8ef63
+committed: 2026-10-16T22:03:10+00:00
+subject: Update to 1.1.65 upstream release
