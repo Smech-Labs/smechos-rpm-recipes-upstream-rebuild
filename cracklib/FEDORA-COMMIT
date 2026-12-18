@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/cracklib
+branch: rawhide
+commit: d0e69299935c280ffa8b963132ec9079251f08f9
+committed: 2026-07-15T21:18:59+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
