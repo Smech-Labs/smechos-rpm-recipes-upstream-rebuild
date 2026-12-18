@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libtevent
+branch: rawhide
+commit: ffb22bfc7302cd0037e3a15da3057e987cd1b602
+committed: 2026-12-13T18:46:32+01:00
+subject: Rebuild for Samba 4.25.3
