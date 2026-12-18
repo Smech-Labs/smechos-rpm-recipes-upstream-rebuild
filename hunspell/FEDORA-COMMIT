@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/hunspell
+branch: rawhide
+commit: 7520a3e657ea9c267cd7336017c2c6a679fe853c
+committed: 2026-10-28T13:19:55-05:00
+subject: 1.7.6
