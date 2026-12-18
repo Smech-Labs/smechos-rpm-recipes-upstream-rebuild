@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/qaccessibilityclient
+branch: rawhide
+commit: 1b98969eb379f1a5a61ba342f434ca9ab7296812
+committed: 2026-07-16T22:50:12+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
