@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/mtdev
+branch: rawhide
+commit: 9aeee12a72bc8f41124e0c53fe299a9d94999263
+committed: 2026-07-16T09:07:14+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
