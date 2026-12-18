@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libsamplerate
+branch: rawhide
+commit: 9b8f90cbcecc24679b985ee32bbfec9caa7c488a
+committed: 2026-07-16T06:40:44+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
