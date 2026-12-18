@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/lpcnetfreedv
+branch: rawhide
+commit: 5511588e8317a390fe799e43f790baaaebffd1ca
+committed: 2026-07-16T07:23:59+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
