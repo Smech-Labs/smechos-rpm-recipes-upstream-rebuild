@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/ocl-icd
+branch: rawhide
+commit: b5daa7828ec06154317b44259da1214efbce25cc
+committed: 2026-07-20T22:19:15+02:00
+subject: Update to 2.3.5
