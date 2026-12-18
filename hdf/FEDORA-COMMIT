@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/hdf
+branch: rawhide
+commit: 0492b672df74c4316e4aa1fec3a5d4bb016b8c1b
+committed: 2026-07-16T03:10:59+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
