@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/perl-libnet
+branch: rawhide
+commit: fecdf3378296182e42b2956bd2f0df8bab37426e
+committed: 2026-12-15T15:58:54+01:00
+subject: 3.18 bump (rhbz#2597385)
