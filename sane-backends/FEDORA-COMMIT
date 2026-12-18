@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/sane-backends
+branch: rawhide
+commit: 12a8bf2b769135b7a09d81f0a6a836674a3fd8a5
+committed: 2026-09-11T01:29:47+02:00
+subject: Rebuilt for libxml-2.5.4
