@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/nftables
+branch: rawhide
+commit: ed2ec8e36de344f0c3bdf28047e74a4baf860e10
+committed: 2026-10-23T15:59:45+02:00
+subject: Verify source signatures with openpgpverify
