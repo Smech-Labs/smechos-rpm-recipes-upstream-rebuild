@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/shadow-utils
+branch: rawhide
+commit: d7e6aa5172b576d29d7843610922cfb607c16e30
+committed: 2026-12-16T16:04:24+01:00
+subject: - Rebase to version 4.20.5   Resolves: #2581364   Resolves: #2599628
