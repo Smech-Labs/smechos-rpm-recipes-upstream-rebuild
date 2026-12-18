@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/qt6-qttools
+branch: rawhide
+commit: 0296305d61291869b7d082ecefa479f8e58ed3fb
+committed: 2026-12-04T11:23:23+01:00
+subject: 6.12.1
