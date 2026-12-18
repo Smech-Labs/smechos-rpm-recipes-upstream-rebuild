@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/wayland
+branch: rawhide
+commit: 6ab43ff73a4f9a8def6881c720c0f74b7efa48a3
+committed: 2026-11-04T18:17:54+01:00
+subject: Verify source signatures with openpgpverify
