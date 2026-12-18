@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/mesa
+branch: rawhide
+commit: 1b6a33e450ebefd1968ec25f6a2705bc2e9acba5
+committed: 2026-12-17T21:07:37-05:00
+subject: BuildRequires: python3-setuptools for bundled meson
