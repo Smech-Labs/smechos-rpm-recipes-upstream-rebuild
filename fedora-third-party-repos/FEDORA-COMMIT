@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/fedora-third-party-repos
+branch: rawhide
+commit: dc47496ddde44195e907b72f5e7ffe5d348a784d
+committed: 2026-10-07T15:35:36-04:00
+subject: Bump fedora-third-party dependency to 0.11+
