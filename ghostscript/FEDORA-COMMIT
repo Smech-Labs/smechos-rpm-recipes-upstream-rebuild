@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/ghostscript
+branch: rawhide
+commit: fd31b220c7c7a89550a7f7c59e0e26dcc71f3ea4
+committed: 2026-11-30T16:13:20+01:00
+subject: rebuilt for cups 2.4.20
