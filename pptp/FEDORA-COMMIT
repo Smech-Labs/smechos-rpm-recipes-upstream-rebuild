@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/pptp
+branch: rawhide
+commit: 1a3c5e9fd7f252533cd1a158ab97213aabb888a6
+committed: 2026-11-02T20:07:04+01:00
+subject: Rebuilt for new ppp
