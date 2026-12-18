@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libshout
+branch: rawhide
+commit: 59be7852435b15d6db285a2fbe37424812a8b7e1
+committed: 2026-07-16T06:42:59+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
