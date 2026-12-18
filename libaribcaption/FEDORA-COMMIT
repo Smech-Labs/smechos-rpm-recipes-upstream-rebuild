@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libaribcaption
+branch: rawhide
+commit: 3a00091c4c2d8e8d48ef7d9e071687d018b61202
+committed: 2026-07-16T05:41:52+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
