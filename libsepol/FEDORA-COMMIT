@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libsepol
+branch: rawhide
+commit: 0679a0b6e15aa79bbedb8e322ea7e215315580d3
+committed: 2026-12-15T12:36:51+01:00
+subject: SELinux userspace 3.12.1 release

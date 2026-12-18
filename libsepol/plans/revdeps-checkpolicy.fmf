@@ -1,0 +1,6 @@
+summary: Rebuild checkopolicy and run its tests
+plan:
+    import:
+      url: https://src.fedoraproject.org/tests/selinux
+      ref: main
+      name: /plans/revdeps-checkpolicy
