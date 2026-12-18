@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/xxhash
+branch: rawhide
+commit: 701c7fd6b6736c152ceaa5cbbd9edeb3a914cb4d
+committed: 2026-10-23T11:56:15+02:00
+subject: Define MOREFLAGS and DISPATCH also during make check and make install
