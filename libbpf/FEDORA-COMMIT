@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libbpf
+branch: rawhide
+commit: ef90702ba6d9ec0876579f77e0939926c4748ba5
+committed: 2026-10-14T07:49:09+02:00
+subject: release v1.8.0-1
