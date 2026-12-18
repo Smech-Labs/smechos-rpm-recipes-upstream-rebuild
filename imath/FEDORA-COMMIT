@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/imath
+branch: rawhide
+commit: c1465703ad8209513b76cfa6a39a019ff0a19c98
+committed: 2026-07-22T11:02:17+02:00
+subject: Rebuilt for Python 3.15.0b4 ABI change
