@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libyaml
+branch: rawhide
+commit: d412177520b3f3c2912f4c77ad56dd3fe08fa9a7
+committed: 2026-12-08T17:03:29-05:00
+subject: Update to 0.2.7 upstream release
