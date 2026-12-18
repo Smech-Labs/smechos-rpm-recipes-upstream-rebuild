@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/kf6-knotifications
+branch: rawhide
+commit: 29646bb9db36dd7a42ab37b765d043973c9f1c0c
+committed: 2026-12-11T08:49:43+01:00
+subject: Rebuild (qt6)
