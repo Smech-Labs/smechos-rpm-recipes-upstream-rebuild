@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/spectacle
+branch: rawhide
+commit: 6a746956315235e212932efde7a3206534e09315
+committed: 2026-12-08T14:09:55+01:00
+subject: Rebuild (qt6)
