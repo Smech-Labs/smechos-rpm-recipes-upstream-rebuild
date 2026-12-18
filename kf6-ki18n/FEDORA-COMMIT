@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/kf6-ki18n
+branch: rawhide
+commit: d2d552870300e69cd3022d8cd1647df759008a14
+committed: 2026-12-05T11:05:08-05:00
+subject: 6.33.0
