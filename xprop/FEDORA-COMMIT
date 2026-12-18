@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/xprop
+branch: rawhide
+commit: 5b44b378c09b0f6f381352098c9a94ec818fbe4f
+committed: 2026-07-17T09:25:05+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
