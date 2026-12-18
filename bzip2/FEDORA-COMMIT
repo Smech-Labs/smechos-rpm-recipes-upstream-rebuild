@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/bzip2
+branch: rawhide
+commit: 3cb467ae5194debb8f955c73e06cbbb8bea92ac9
+committed: 2026-11-30T10:02:36+01:00
+subject: Verify source signatures with openpgpverify
