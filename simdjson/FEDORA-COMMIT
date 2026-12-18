@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/simdjson
+branch: rawhide
+commit: 675997418c9fc93cb4b570ee092419e219d0e948
+committed: 2026-10-02T09:02:11+03:00
+subject: Update to 5.0.1

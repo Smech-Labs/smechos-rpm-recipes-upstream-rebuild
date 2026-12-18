@@ -1,0 +1,3 @@
+# simdjson
+
+The simdjson package
