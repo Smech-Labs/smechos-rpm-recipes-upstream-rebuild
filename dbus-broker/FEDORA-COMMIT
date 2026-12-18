@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/dbus-broker
+branch: rawhide
+commit: 52dedae8f7dff859a84af7aad5bf9eb0d2f554ec
+committed: 2026-07-15T21:35:14+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
