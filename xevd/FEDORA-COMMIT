@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/xevd
+branch: rawhide
+commit: 7ef6a6c19b0b7863ace8df80ce8ce42f489e7599
+committed: 2026-10-15T21:42:37+02:00
+subject: Update to 0.8.0
