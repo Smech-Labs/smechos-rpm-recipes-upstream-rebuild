@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/xorg-x11-drv-nouveau
+branch: rawhide
+commit: ad8b1cf0ce177068263fa95966c1a81b4030870d
+committed: 2026-07-17T09:22:05+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
