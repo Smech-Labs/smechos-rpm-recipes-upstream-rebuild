@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libeconf
+branch: rawhide
+commit: 3997425a539bda58d47a6138f270c6810a353fed
+committed: 2026-11-04T17:51:52-05:00
+subject: Rebase to 0.8.6
