@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/sound-theme-freedesktop
+branch: rawhide
+commit: 6d21db61b431a993c4bec07545b4625307863172
+committed: 2026-07-17T06:48:18+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
