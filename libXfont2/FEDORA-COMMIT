@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libXfont2
+branch: rawhide
+commit: 00cd58ee6bc77c073369e1ad77906f8ceb34cf94
+committed: 2026-11-18T11:09:53+10:00
+subject: libXfont2 2.0.10 (CVE-2026-109909, CVE-2026-109920)
