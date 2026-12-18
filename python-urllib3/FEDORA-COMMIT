@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/python-urllib3
+branch: rawhide
+commit: 4fbd81368d4c997b887e092a614bf10ad9d72a7d
+committed: 2026-12-15T20:19:19+00:00
+subject: Update to 2.8.1 (close RHBZ#2599344)
