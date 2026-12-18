@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/krdp
+branch: rawhide
+commit: d3d2bf3fc86012b1ca7a8b28c4108b802e39c749
+committed: 2026-12-08T14:00:37+01:00
+subject: Rebuild (qt6)
