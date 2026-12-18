@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/kdegraphics-thumbnailers
+branch: rawhide
+commit: 881f481e3997c1d994e8bfe2fa786017d1a104a1
+committed: 2026-12-09T18:39:35-05:00
+subject: 26.12.0
