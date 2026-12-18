@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/pkcs11-helper
+branch: rawhide
+commit: 36918040db703a54f9cf74cebe87addb85832659
+committed: 2026-07-16T17:17:31+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
