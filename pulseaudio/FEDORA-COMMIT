@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/pulseaudio
+branch: rawhide
+commit: c739e36fb0910060ded8fd580a6d257db0185c7f
+committed: 2026-07-16T17:48:22+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
