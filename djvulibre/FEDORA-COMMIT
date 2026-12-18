@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/djvulibre
+branch: rawhide
+commit: b8ea7b3a4f6b6593e4c440a6ba6bd259da97c75f
+committed: 2026-07-15T21:50:37+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
