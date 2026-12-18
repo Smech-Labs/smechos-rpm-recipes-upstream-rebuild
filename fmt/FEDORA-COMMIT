@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/fmt
+branch: rawhide
+commit: afe9f0d365275686ef0f08f9764db0c54e893b74
+committed: 2026-07-15T23:18:43+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
