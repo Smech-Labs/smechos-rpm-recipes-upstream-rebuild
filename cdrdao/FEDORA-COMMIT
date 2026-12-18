@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/cdrdao
+branch: rawhide
+commit: 3602f13bdd74d193137fab3ebe6afc07af5a1b0b
+committed: 2026-10-18T20:47:39-03:00
+subject: Split gcdmaster related files in a sub-package
