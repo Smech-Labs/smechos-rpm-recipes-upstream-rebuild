@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/qqc2-breeze-style
+branch: rawhide
+commit: cf9948a6f79374a4ceac86231257d770f151d478
+committed: 2026-12-08T14:09:23+01:00
+subject: Rebuild (qt6)
