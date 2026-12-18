@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/xapian-core
+branch: rawhide
+commit: 1d4031b5914997d3a23c9c211587a767a8c22d05
+committed: 2026-10-11T09:15:29+02:00
+subject: Version 1.4.32 closes RHBZ#2521816
