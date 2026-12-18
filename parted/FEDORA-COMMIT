@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/parted
+branch: rawhide
+commit: c176e26cefaf1d4b7d0cfe8be610a3aef5490b3b
+committed: 2026-12-16T09:00:55-08:00
+subject: - Remove included patches - New upstream release v3.8.14 - sun: accept a label whose geometry covers the device (bogdan) - libparted: Fix an index underflow in mac_partition_set_name (bcl)
