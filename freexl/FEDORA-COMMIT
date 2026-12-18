@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/freexl
+branch: rawhide
+commit: 5928d86784278aa632a62c520c8dff8b1f9d5771
+committed: 2026-09-08T18:28:53+01:00
+subject: Simplify .gitignore
