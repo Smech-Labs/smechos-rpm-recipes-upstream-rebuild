@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libwmf
+branch: rawhide
+commit: dea87707b970b24d8992903197c8a6ba6700a50d
+committed: 2026-10-16T14:47:15-05:00
+subject: 0.2.17
