@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libgta
+branch: rawhide
+commit: e91d4469bfe88d744dfa469867bb935ba0e8889e
+committed: 2026-07-16T06:06:39+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
