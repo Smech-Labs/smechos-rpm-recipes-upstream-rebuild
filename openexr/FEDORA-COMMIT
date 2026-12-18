@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/openexr
+branch: rawhide
+commit: b109515ceb692ddcde0dbda83f9eecd92ba42295
+committed: 2026-10-30T16:40:40-04:00
+subject: Build with bundled libdeflate on RHEL
