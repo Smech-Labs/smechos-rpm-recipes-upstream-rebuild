@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/rsync
+branch: rawhide
+commit: 337c62dc45a9a2ce5ae6378a7b7cdf6b01b20f82
+committed: 2026-11-06T17:34:18+01:00
+subject: Adding a fix for a regression in 3.5.2
