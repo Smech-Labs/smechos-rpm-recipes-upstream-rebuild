@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/kmscon
+branch: rawhide
+commit: b0e1ed891a783ba3ef3b207d4d56ac1cf76c9249
+committed: 2026-12-18T00:28:54+01:00
+subject: Update to v11.0.0-rc.1
