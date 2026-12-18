@@ -1,0 +1,174 @@
+--- a/tool/mksqlite3c-noext.tcl
++++ b/tool/mksqlite3c-noext.tcl
+@@ -164,6 +164,10 @@
+   global seen_hdr available_hdr varonly_hdr cdecllist out
+   global addstatic linemacros useapicall
+   set ln 0
++  set lfile $filename
++  set lline 1
++  set cont 0
++  set pending 0
+   set tail [file tail $filename]
+   section_comment "Begin file $tail"
+   if {$linemacros} {puts $out "#line 1 \"$filename\""}
+@@ -177,7 +181,11 @@
+   while {![eof $in]} {
+     set line [gets $in]
+     incr ln
+-    if {[regexp {^\s*#\s*include\s+["<]([^">]+)[">]} $line all hdr]} {
++    set nextfile $lfile
++    set nextline [expr {$lline+1}]
++    set directive [expr {!$cont && [regexp {^\s*#} $line]}]
++    if {$directive
++        && [regexp {^\s*#\s*include\s+["<]([^">]+)[">]} $line all hdr]} {
+       if {[info exists available_hdr($hdr)]} {
+         if {$available_hdr($hdr)} {
+           if {$hdr!="os_common.h" && $hdr!="hwtime.h"} {
+@@ -186,7 +194,7 @@
+           section_comment "Include $hdr in the middle of $tail"
+           copy_file tsrc/$hdr
+           section_comment "Continuing where we left off in $tail"
+-          if {$linemacros} {puts $out "#line [expr {$ln+1}] \"$filename\""}
++          if {$linemacros} {puts $out "#line $nextline \"$nextfile\""}
+         } else {
+           # Comment out the entire line, replacing any nested comment
+           # begin/end markers with the harmless substring "**".
+@@ -206,11 +214,22 @@
+         # begin/end markers with the harmless substring "**".
+         puts $out "/* [string map [list /* ** */ **] $line] */"
+       }
+-    } elseif {[regexp {^#ifdef __cplusplus} $line]} {
++    } elseif {$directive && [regexp {^#ifdef __cplusplus} $line]} {
+       puts $out "#if 0"
+-    } elseif {!$linemacros && [regexp {^#line} $line]} {
++    } elseif {$linemacros && $directive
++              && [regexp {^\s*#\s*(endif|else|elif)([^A-Za-z0-9_]|$)} $line]} {
++      # Emit a fresh #line after each conditional boundary so that any
++      # include expansion skipped with a false branch cannot cause drift.
++      # Defer the #line if the directive continues on the next line.
++      puts $out $line
++      if {[string match {*\\} $line]} {
++        set pending 1
++      } else {
++        puts $out "#line $nextline \"$nextfile\""
++      }
++    } elseif {$directive && !$linemacros && [regexp {^#line} $line]} {
+       # Skip #line directives.
+-    } elseif {$addstatic
++    } elseif {!$cont && $addstatic
+                && ![regexp {^(static|typedef|SQLITE_PRIVATE)} $line]} {
+       # Skip adding the SQLITE_PRIVATE or SQLITE_API keyword before
+       # functions if this header file does not need it.
+@@ -264,6 +283,18 @@
+     } else {
+       puts $out $line
+     }
++    if {$linemacros && $pending && ![string match {*\\} $line]} {
++      puts $out "#line $nextline \"$nextfile\""
++      set pending 0
++    }
++    if {$directive && $linemacros
++        && [regexp {^\s*#\s*line\s+([0-9]+)(?:\s+"([^"]*)")?} $line all nl nf]} {
++      set nextline $nl
++      if {$nf ne ""} {set nextfile $nf}
++    }
++    set cont [expr {[string match {*\\} $line]}]
++    set lfile $nextfile
++    set lline $nextline
+   }
+   close $in
+   section_comment "End of $tail"
+--- a/tool/mksqlite3c.tcl
++++ b/tool/mksqlite3c.tcl
+@@ -247,6 +247,10 @@
+   global seen_hdr available_hdr varonly_hdr cdecllist out
+   global addstatic linemacros useapicall srcdir
+   set ln 0
++  set lfile $filename
++  set lline 1
++  set cont 0
++  set pending 0
+   set tail [file tail $filename]
+   section_comment "Begin file $tail"
+   if {$linemacros} {puts $out "#line 1 \"$filename\""}
+@@ -260,14 +264,18 @@
+   while {![eof $in]} {
+     set line [string trimright [gets $in]]
+     incr ln
+-    if {[regexp {^\s*#\s*include\s+["<]([^">]+)[">]} $line all hdr]} {
++    set nextfile $lfile
++    set nextline [expr {$lline+1}]
++    set directive [expr {!$cont && [regexp {^\s*#} $line]}]
++    if {$directive
++        && [regexp {^\s*#\s*include\s+["<]([^">]+)[">]} $line all hdr]} {
+       if {[info exists available_hdr($hdr)]} {
+         if {$available_hdr($hdr)} {
+           set available_hdr($hdr) 0
+           section_comment "Include $hdr in the middle of $tail"
+           copy_file $srcdir/$hdr
+           section_comment "Continuing where we left off in $tail"
+-          if {$linemacros} {puts $out "#line [expr {$ln+1}] \"$filename\""}
++          if {$linemacros} {puts $out "#line $nextline \"$nextfile\""}
+         } else {
+           # Comment out the entire line, replacing any nested comment
+           # begin/end markers with the harmless substring "**".
+@@ -287,11 +295,24 @@
+         # begin/end markers with the harmless substring "**".
+         puts $out "/* [string map [list /* ** */ **] $line] */"
+       }
+-    } elseif {[regexp {^#ifdef __cplusplus} $line]} {
++    } elseif {$directive && [regexp {^#ifdef __cplusplus} $line]} {
+       puts $out "#if 0"
+-    } elseif {!$linemacros && [regexp {^#line} $line]} {
++    } elseif {$linemacros && $directive
++              && [regexp {^\s*#\s*(endif|else|elif)([^A-Za-z0-9_]|$)} $line]} {
++      # The restore #line directive emitted after a conditional include is
++      # itself inside the conditional, so it is skipped when the branch is
++      # not taken.  Emit a fresh #line after each conditional boundary so
++      # that skipped lines do not cause line-number drift.  If the directive
++      # continues on the next physical line, defer the #line until its end.
++      puts $out $line
++      if {[string match {*\\} $line]} {
++        set pending 1
++      } else {
++        puts $out "#line $nextline \"$nextfile\""
++      }
++    } elseif {$directive && !$linemacros && [regexp {^#line} $line]} {
+       # Skip #line directives.
+-    } elseif {$addstatic
++    } elseif {!$cont && $addstatic
+                && ![regexp {^(static|typedef|SQLITE_PRIVATE)} $line]} {
+       # Skip adding the SQLITE_PRIVATE or SQLITE_API keyword before
+       # functions if this header file does not need it.
+@@ -354,6 +375,18 @@
+     } else {
+       puts $out $line
+     }
++    if {$linemacros && $pending && ![string match {*\\} $line]} {
++      puts $out "#line $nextline \"$nextfile\""
++      set pending 0
++    }
++    if {$directive && $linemacros
++        && [regexp {^\s*#\s*line\s+([0-9]+)(?:\s+"([^"]*)")?} $line all nl nf]} {
++      set nextline $nl
++      if {$nf ne ""} {set nextfile $nf}
++    }
++    set cont [expr {[string match {*\\} $line]}]
++    set lfile $nextfile
++    set lline $nextline
+   }
+   close $in
+   section_comment "End of $tail"
+@@ -364,10 +397,11 @@
+ # of EOL whitespace.
+ #
+ proc copy_file_verbatim {filename} {
+-  global out
++  global out linemacros
+   set in [open $filename rb]
+   set tail [file tail $filename]
+   section_comment "Begin EXTRA_SRC file $tail"
++  if {$linemacros} {puts $out "#line 1 \"$filename\""}
+   while {![eof $in]} {
+     set line [string trimright [gets $in]]
+     puts $out $line

@@ -1,0 +1,114 @@
+--- a/main.mk
++++ b/main.mk
+@@ -2421,7 +2421,8 @@
+ 
+ 
+ shell.c:	$(SHELL_DEP) $(TOP)/tool/mkshellc.tcl $(B.tclsh)
+-	$(B.tclsh) $(TOP)/tool/mkshellc.tcl shell.c
++	$(B.tclsh) $(TOP)/tool/mkshellc.tcl \
++		$(filter --linemacros%,$(AMALGAMATION_GEN_FLAGS)) shell.c
+ 
+ #
+ # Rules to build the extension objects.
+--- a/tool/mkshellc.tcl
++++ b/tool/mkshellc.tcl
+@@ -10,14 +10,29 @@
+ # and $DIR/../ext/misc.
+ #
+ set topdir [file dir [file dir [file normal $argv0]]]
++set linemacros 0
++set output_file {}
++for {set i 0} {$i<[llength $argv]} {incr i} {
++  set x [lindex $argv $i]
++  if {[regexp {^-?-linemacros(?:=([01]))?$} $x ma ulm]} {
++    if {$ulm == ""} {set ulm 1}
++    set linemacros $ulm
++  } elseif {[regexp {^-?-((help)|\?)$} $x]} {
++    puts "Usage: tclsh mkshellc.tcl \[--linemacros=?\] \[OUTPUT-FILE\]"
++    exit 0
++  } elseif {[regexp {^-?-} $x]} {
++    error "unknown command-line option: $x"
++  } elseif {$output_file eq ""} {
++    set output_file $x
++  } else {
++    error "unexpected argument: $x"
++  }
++}
+ set out stdout
+ fconfigure stdout -translation binary
+-if {[lindex $argv 0]!=""} {
+-  set output_file [lindex $argv 0]
++if {$output_file ne ""} {
+   file delete -force $output_file
+   set out [open $output_file wb]
+-} else {
+-  set output_file {}
+ }
+ 
+ ############################## FIRST PASS ################################
+@@ -97,6 +112,7 @@
+ */}
+ seek $in 0 start
+ puts $out "/************************* Begin src/shell.c.in ******************/"
++if {$linemacros} {puts $out "#line 1 \"src/shell.c.in\""}
+ proc omit_redundant_typedefs {line} {
+   global typedef_seen
+   if {[regexp {^typedef .* ([a-zA-Z0-9_]+);} $line all typename]} {
+@@ -109,11 +125,14 @@
+   return $line
+ }
+ set iLine 0
++set cont 0
++set pending 0
+ while {1} {
+   set lx [omit_redundant_typedefs [gets $in]]
+   if {[eof $in]} break;
+   incr iLine
+-  if {[regexp {^INCLUDE } $lx]} {
++  set directive [expr {!$cont && [regexp {^\s*#} $lx]}]
++  if {!$cont && [regexp {^INCLUDE } $lx]} {
+     set cfile [lindex $lx 1]
+     if {[string match ../* $cfile]} {
+       set xfile [string range $cfile 3 end]
+@@ -121,7 +140,7 @@
+       set xfile "src/$cfile"
+     }
+     puts $out "/************************* Begin $xfile ******************/"
+-#   puts $out "#line 1 \"$xfile\""
++    if {$linemacros} {puts $out "#line 1 \"$xfile\""}
+     set in2 [open $topdir/$xfile]
+     fconfigure $in2 -translation binary
+     while {![eof $in2]} {
+@@ -137,12 +156,30 @@
+     }
+     close $in2
+     puts $out "/************************* End $xfile ********************/"
+-#   puts $out "#line [expr $iLine+1] \"shell.c.in\""
+-  } elseif {[regexp {^INSERT-USAGE-TEXT-HERE} $lx]} {
++    if {$linemacros} {
++      puts $out "#line [expr {$iLine+1}] \"src/shell.c.in\""
++    }
++  } elseif {!$cont && [regexp {^INSERT-USAGE-TEXT-HERE} $lx]} {
+     generate_usage $out
++    if {$linemacros} {
++      puts $out "#line [expr {$iLine+1}] \"src/shell.c.in\""
++    }
++  } elseif {$linemacros && $directive
++            && [regexp {^\s*#\s*(endif|else|elif)([^A-Za-z0-9_]|$)} $lx]} {
++    puts $out $lx
++    if {[string match {*\\} $lx]} {
++      set pending 1
++    } else {
++      puts $out "#line [expr {$iLine+1}] \"src/shell.c.in\""
++    }
+   } else {
+     puts $out $lx
+   }
++  if {$linemacros && $pending && ![string match {*\\} $lx]} {
++    puts $out "#line [expr {$iLine+1}] \"src/shell.c.in\""
++    set pending 0
++  }
++  set cont [expr {[string match {*\\} $lx]}]
+ }
+ puts $out "/************************* End src/shell.c.in ******************/"
+ close $in

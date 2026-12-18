@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/sqlite
+branch: rawhide
+commit: e25c70c6120ec1dad3511b72a2088bed746cdc0e
+committed: 2026-12-09T13:00:15+01:00
+subject: Update to 3.55.0 upstream release

@@ -1,0 +1,32 @@
+--- a/ext/fts5/tool/mkfts5c.tcl
++++ b/ext/fts5/tool/mkfts5c.tcl
+@@ -3,6 +3,20 @@
+ exec tclsh "$0" "$@"
+ 
+ set srcdir [file dirname [file dirname [file normalize [info script]]]]
++set topdir [file dirname [file dirname $srcdir]]
++
++# Return the path to use in #line directives.  Paths inside the source
++# tree are made relative to its root so that the generated file does
++# not embed an absolute build path.
++#
++proc fts5c_source_name {zIn} {
++  global topdir
++  if {[string first "$topdir/" $zIn] == 0} {
++    return [string range $zIn [expr {[string length $topdir]+1}] end]
++  }
++  return $zIn
++}
++
+ set G(src) [string map [list %dir% $srcdir] {
+   %dir%/fts5.h
+   %dir%/fts5Int.h
+@@ -105,7 +119,7 @@
+   global G
+   set data [readfile $zIn]
+   set zTail [file tail $zIn]
+-  puts $G(fd) "#line 1 \"$zTail\""
++  puts $G(fd) "#line 1 \"[fts5c_source_name $zIn]\""
+ 
+   set sub_map [list --FTS5-SOURCE-ID-- [fts5_source_id $::srcdir]]
+   if {$zTail=="fts5parse.c"} {

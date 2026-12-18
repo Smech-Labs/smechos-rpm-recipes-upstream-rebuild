@@ -1,0 +1,28 @@
+--- a/main.mk
++++ b/main.mk
+@@ -1689,7 +1689,9 @@
+   $(TOP)/src/tclsqlite.c
+ 
+ tclsqlite-ex.c:	$(TCLSQLITEEX) $(TOP)/tool/mkcombo.tcl $(B.tclsh)
+-	$(B.tclsh) $(TOP)/tool/mkcombo.tcl $(TCLSQLITEEX) -o $@
++	$(B.tclsh) $(TOP)/tool/mkcombo.tcl \
++		$(filter --linemacros%,$(AMALGAMATION_GEN_FLAGS)) \
++		$(TCLSQLITEEX) -o $@
+ 
+ tclsqlite3.c:	sqlite3.c tclsqlite-ex.c
+ 	echo '#ifndef USE_SYSTEM_SQLITE' >tclsqlite3.c
+--- a/tool/mkcombo.tcl
++++ b/tool/mkcombo.tcl
+@@ -82,10 +82,11 @@
+ # of EOL whitespace.
+ #
+ proc copy_file_verbatim {filename} {
+-  global out
++  global out linemacros
+   set in [open $filename rb]
+   set tail [file tail $filename]
+   section_comment "Begin file $tail"
++  if {$linemacros} {puts $out "#line 1 \"$filename\""}
+   while {![eof $in]} {
+     set line [string trimright [gets $in]]
+     puts $out $line
