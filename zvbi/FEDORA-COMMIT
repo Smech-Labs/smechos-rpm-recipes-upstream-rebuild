@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/zvbi
+branch: rawhide
+commit: 248fd3065aa8d1657ed23b425d8648d0acefffd4
+committed: 2026-10-22T22:59:44+02:00
+subject: Update to 0.2.46 (RHBZ#2559223)
