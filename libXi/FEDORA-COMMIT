@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libXi
+branch: rawhide
+commit: 1b3c52b15ea14793237fbf44d62ef08a7f674743
+committed: 2026-10-21T16:40:52+10:00
+subject: libXi 1.8.4
