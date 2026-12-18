@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/gpgmepp
+branch: rawhide
+commit: ab687b206e281959fc71f73f4e50377cee3f70f0
+committed: 2026-10-14T00:15:58+02:00
+subject: updated to 2.2.0
