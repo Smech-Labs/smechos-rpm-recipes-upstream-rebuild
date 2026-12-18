@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/perl-podlators
+branch: rawhide
+commit: c1155534939c1ab355723db41687aad4a7d93657
+committed: 2026-09-10T13:50:32+02:00
+subject: 6.1.1 bump (rhbz#2531235)
