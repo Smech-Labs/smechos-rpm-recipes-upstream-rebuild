@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libpaper
+branch: rawhide
+commit: bbb3b3476f5679f348ae99ccb16b0df195cf6a81
+committed: 2026-09-28T16:55:28-04:00
+subject: 2.3.0
