@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/tinysparql
+branch: rawhide
+commit: ffec16c5b53c7b07988dc5d039790f1d40a7f38b
+committed: 2026-09-22T19:56:18+02:00
+subject: Update to 3.12.0
