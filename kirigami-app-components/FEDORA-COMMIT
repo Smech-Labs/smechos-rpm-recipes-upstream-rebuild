@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/kirigami-app-components
+branch: rawhide
+commit: d449b8a2c0b4aeb57799c995bffcd3872391a983
+committed: 2026-11-16T21:38:16-05:00
+subject: 1.1.1
