@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libsecret
+branch: rawhide
+commit: a72be68853e730ba8ad93bc47531bfcd0ddd3417
+committed: 2026-09-18T10:17:58+02:00
+subject: Add more BuildRequires for the tests to run
