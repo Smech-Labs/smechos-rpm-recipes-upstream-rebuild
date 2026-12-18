@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libkmahjongg
+branch: rawhide
+commit: 1e6b1fc259ca55f348a7961a9d1e7a7e3ac89059
+committed: 2026-12-09T18:54:10-05:00
+subject: 26.12.0
