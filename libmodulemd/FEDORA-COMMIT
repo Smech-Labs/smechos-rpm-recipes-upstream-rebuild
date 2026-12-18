@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libmodulemd
+branch: rawhide
+commit: 72088d2cf42055cb024463459da2e888dace9969
+committed: 2026-11-06T17:15:45+01:00
+subject: 2.15.4 bump
