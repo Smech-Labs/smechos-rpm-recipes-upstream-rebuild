@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/freerdp
+branch: rawhide
+commit: fa219c82d881e0112f6792a73b64f640f897d9d8
+committed: 2026-12-08T09:38:22+00:00
+subject: Update to 3.34.2
