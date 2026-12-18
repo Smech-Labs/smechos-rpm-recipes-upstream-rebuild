@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/kolourpaint
+branch: rawhide
+commit: 78ae0fdb09a3c9b00e548dbe44cc33fa56dd4577
+committed: 2026-12-09T18:47:20-05:00
+subject: 26.12.0
