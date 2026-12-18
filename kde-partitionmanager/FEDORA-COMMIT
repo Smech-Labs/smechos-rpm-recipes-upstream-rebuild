@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/kde-partitionmanager
+branch: rawhide
+commit: 31e7e0b51b5241e11ab20eef5785521bdeeb52ee
+committed: 2026-12-09T18:40:02-05:00
+subject: 26.12.0
