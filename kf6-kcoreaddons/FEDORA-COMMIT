@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/kf6-kcoreaddons
+branch: rawhide
+commit: 955713b2807e51df111dc449a34f71177b79da5e
+committed: 2026-12-11T08:49:08+01:00
+subject: Rebuild (qt6)
