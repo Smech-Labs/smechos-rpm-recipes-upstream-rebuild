@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libthai
+branch: rawhide
+commit: fbd61f0dbec642f31047fc17bb6d4405f9a22728
+committed: 2026-07-16T06:48:55+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
