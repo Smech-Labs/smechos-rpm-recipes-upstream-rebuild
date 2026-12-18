@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/diffutils
+branch: rawhide
+commit: f5bfb31c883d73fddbe99dc5ac8d254f700af008
+committed: 2026-07-15T21:47:04+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
