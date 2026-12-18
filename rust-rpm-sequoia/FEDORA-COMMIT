@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/rust-rpm-sequoia
+branch: rawhide
+commit: 9c0009eeae3ff6b7c0d88322eff9ae7a762a72e9
+committed: 2026-11-30T16:41:42+01:00
+subject: Rebuild for sequoia-openpgp v2.5.0
