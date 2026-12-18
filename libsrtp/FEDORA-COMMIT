@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libsrtp
+branch: rawhide
+commit: 33eef91c35a4ec0a61104a195500bba6ac4cf3d0
+committed: 2026-12-08T11:49:31-05:00
+subject: 2.8.3
