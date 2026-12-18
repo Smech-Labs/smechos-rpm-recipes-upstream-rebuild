@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/cxx-rust-cssparser
+branch: rawhide
+commit: ded9303b1bd20ff6ee2ec6549aebe36603f378f6
+committed: 2026-09-12T07:51:26-04:00
+subject: 1.1.0
