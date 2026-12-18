@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/ntfs-3g
+branch: rawhide
+commit: 2928e5e6373cabda0cc11e814aa4a77241f7302d
+committed: 2026-12-17T12:36:35-05:00
+subject: sources
