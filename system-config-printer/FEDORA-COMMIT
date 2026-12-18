@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/system-config-printer
+branch: rawhide
+commit: 9f3522f2b99c3d0cbdddfcf1b4d341a3db61c9bd
+committed: 2026-11-30T21:32:42+01:00
+subject: rebuilt for cups 2.4.20
