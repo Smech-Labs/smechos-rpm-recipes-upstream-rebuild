@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/ark
+branch: rawhide
+commit: 7bdfbcaf113815bd06d19c4de1284d8f3b0433b5
+committed: 2026-12-09T18:31:43-05:00
+subject: 26.12.0
