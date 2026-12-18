@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/bluez
+branch: rawhide
+commit: 3b75a5cf3c4db526b28772cf11fb180c157f3aab
+committed: 2026-11-07T20:15:13+00:00
+subject: Rebuild for libical 4.x
