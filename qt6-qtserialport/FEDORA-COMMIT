@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/qt6-qtserialport
+branch: rawhide
+commit: d543eb22492ddae19f1d9e1629b97c2c15025d25
+committed: 2026-12-04T11:23:43+01:00
+subject: 6.12.1
