@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libvpl
+branch: rawhide
+commit: 88e5b4b38a2f950f783e7fcd42c0c8c96284e4db
+committed: 2026-07-16T07:02:23+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
