@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libnvme
+branch: rawhide
+commit: 84f2011c917096bfe17a0494d8a9910037ec07e7
+committed: 2026-12-04T11:12:10-05:00
+subject: Remove the unused BR on python3-sphinx_rtd_theme
