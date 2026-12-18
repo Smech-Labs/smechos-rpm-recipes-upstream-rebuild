@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/bolt
+branch: rawhide
+commit: 259d6ba6e4142756848040e0e9eae38c105cdb49
+committed: 2026-07-15T20:18:31+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
