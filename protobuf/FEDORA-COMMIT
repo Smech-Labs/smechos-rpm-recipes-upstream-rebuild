@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/protobuf
+branch: rawhide
+commit: c2f5f9229d854a0cd00b4aa1405dceac372d744e
+committed: 2026-09-25T07:01:12+01:00
+subject: Rebuilt for abseil-cpp 20260817.0
