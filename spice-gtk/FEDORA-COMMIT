@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/spice-gtk
+branch: rawhide
+commit: ecb89d1506707b054dbd02ed38cdf92aa41b2ed3
+committed: 2026-09-17T10:59:01+04:00
+subject: spice-widget: update cairo scale when output scale changes

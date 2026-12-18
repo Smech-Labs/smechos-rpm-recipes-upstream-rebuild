@@ -1,0 +1,55 @@
+From 9fe5884a22761b84ed408fda327f2b4b7fe0c02e Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Marc-Andr=C3=A9=20Lureau?= <marcandre.lureau@redhat.com>
+Date: Wed, 3 Jun 2026 17:38:10 +0400
+Subject: [PATCH spice-gtk] build-sys: fix spice-version.h generation
+
+Move version_data configuration right after parsing the project
+version, before the foreach loops that reuse the same variable names
+for generating SPICE_GTK_VERSION macros.
+
+Also strip git suffixes (e.g. '-dirty') from the minor version
+component, matching what was already done for micro.
+
+Co-Authored-By: Claude Opus 4.6 <noreply@anthropic.com>
+---
+ src/meson.build | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
+
+diff --git a/src/meson.build b/src/meson.build
+index 4dc58011..7289f8da 100644
+--- a/src/meson.build
++++ b/src/meson.build
+@@ -12,13 +12,18 @@ if meson.project_version().startswith('UNKNOWN')
+ else
+   version_info = meson.project_version().split('.')
+   major = '@0@'.format(version_info[0])
+-  minor = '@0@'.format(version_info[1])
++  minor = '@0@'.format(version_info[1].split('-')[0])
+   micro = '0'
+   if version_info.length() > 2
+     micro = version_info[2].split('-')[0]
+   endif
+ endif
+ 
++version_data = configuration_data()
++version_data.set('SPICE_GTK_MAJOR_VERSION', major)
++version_data.set('SPICE_GTK_MINOR_VERSION', minor)
++version_data.set('SPICE_GTK_MICRO_VERSION', micro)
++
+ script = ''
+ # versions, [major, minimum_minor, maximum_minor]
+ versions = [[ 0, 1, 43 ]]
+@@ -62,10 +67,6 @@ foreach version: versions
+ '''.format('0', version, script)
+ endforeach
+ 
+-version_data = configuration_data()
+-version_data.set('SPICE_GTK_MAJOR_VERSION', major)
+-version_data.set('SPICE_GTK_MINOR_VERSION', minor)
+-version_data.set('SPICE_GTK_MICRO_VERSION', micro)
+ version_data.set('SPICE_VERSION_MACROS', script)
+ spice_version_h = configure_file(input : 'spice-version.h.in',
+                                  output : 'spice-version.h',
+-- 
+2.54.0
+
