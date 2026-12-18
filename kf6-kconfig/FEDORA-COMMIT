@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/kf6-kconfig
+branch: rawhide
+commit: e73b3920a6a2f3574f7791cc5b3a9813ff35baf4
+committed: 2026-12-05T11:02:58-05:00
+subject: 6.33.0
