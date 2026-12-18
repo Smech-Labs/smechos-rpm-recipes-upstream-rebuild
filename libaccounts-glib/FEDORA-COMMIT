@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libaccounts-glib
+branch: rawhide
+commit: 2004a8d6b269e92a6853a6ade3f6cab3b7ccf7d4
+committed: 2026-09-10T23:23:04+02:00
+subject: Rebuilt for libxml-2.5.4

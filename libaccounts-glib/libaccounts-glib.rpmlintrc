@@ -1,0 +1,6 @@
+# man pages for utilities are no longer built with meson
+addFilter("W: no-manual-page-for-binary ag-*")
+
+# documentation is shipped in the main and the -docs package
+addFilter("W: no-documentation*")
+
