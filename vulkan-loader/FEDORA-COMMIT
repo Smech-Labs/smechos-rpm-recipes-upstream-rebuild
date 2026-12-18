@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/vulkan-loader
+branch: rawhide
+commit: d06964f973c96b0bf8f07034c30e46e7a900d348
+committed: 2026-12-17T07:53:27-06:00
+subject: Update to 1.4.370.0 SDK
