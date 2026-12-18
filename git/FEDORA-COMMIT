@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/git
+branch: rawhide
+commit: b6bd5fe2337d8d7d5e36f21e8b5ad3ebb0ad4621
+committed: 2026-12-09T16:15:41+01:00
+subject: Remove unused patches
