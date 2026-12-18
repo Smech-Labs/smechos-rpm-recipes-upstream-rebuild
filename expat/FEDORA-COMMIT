@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/expat
+branch: rawhide
+commit: 7a81b8239fae14428576ae3e89474324ea976077
+committed: 2026-12-11T11:20:07+01:00
+subject: Rebase to 2.11.0
