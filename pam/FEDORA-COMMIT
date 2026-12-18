@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/pam
+branch: rawhide
+commit: b3719c92aba8f527a080497d7eca5a2bb34c75ee
+committed: 2026-07-16T10:44:57+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
