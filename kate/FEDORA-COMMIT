@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/kate
+branch: rawhide
+commit: e8e9649e25ffc5b6565f29548c9e819744a4e876
+committed: 2026-12-09T18:37:22-05:00
+subject: 26.12.0
