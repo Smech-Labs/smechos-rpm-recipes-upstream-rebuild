@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/gobject-introspection
+branch: rawhide
+commit: c999e8019efd6a45bc42cdbbdc677a56c76673ca
+committed: 2026-08-17T07:55:27+02:00
+subject: Fix compatibility with setuptools 84
