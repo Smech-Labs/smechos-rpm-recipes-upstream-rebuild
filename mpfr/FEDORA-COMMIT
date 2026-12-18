@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/mpfr
+branch: rawhide
+commit: c88ec6c9d0e884f2e4d9286f753cf560520f9906
+committed: 2026-07-16T09:02:36+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
