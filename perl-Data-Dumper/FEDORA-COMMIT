@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/perl-Data-Dumper
+branch: rawhide
+commit: 1cc7c1886f8496589513a5bd2f9e3cfbcd86e16f
+committed: 2026-12-10T16:02:45+01:00
+subject: Set sub-package to noarch
