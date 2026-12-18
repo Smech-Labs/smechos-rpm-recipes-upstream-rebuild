@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/kf6-syndication
+branch: rawhide
+commit: 00cc355f912dde4549cb7879855d3ebbc2424663
+committed: 2026-12-05T11:10:04-05:00
+subject: 6.33.0
