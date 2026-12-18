@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libnice
+branch: rawhide
+commit: cf54685fa3e2af90b39c942975b5830c6e817461
+committed: 2026-07-16T06:25:36+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
