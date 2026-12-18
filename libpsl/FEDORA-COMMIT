@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libpsl
+branch: rawhide
+commit: c16e91f1d15988756ea1d3667986478c791f51aa
+committed: 2026-08-14T17:16:44+00:00
+subject: Update to 0.23.3 upstream release
