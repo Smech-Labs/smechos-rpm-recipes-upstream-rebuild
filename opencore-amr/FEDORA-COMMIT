@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/opencore-amr
+branch: rawhide
+commit: bc2ff8f46e3afb4a89788316013c03a5468b74e4
+committed: 2026-07-16T10:25:23+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
