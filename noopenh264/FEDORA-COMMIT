@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/noopenh264
+branch: rawhide
+commit: cbfe0360d0d6d7f562a90300f7616892c55920ea
+committed: 2026-07-16T09:41:03+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
