@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/colord-kde
+branch: rawhide
+commit: 527da8b3ec1568f7ee6e5eee91d9e6e8e7f4318b
+committed: 2026-12-09T18:33:14-05:00
+subject: 26.12.0
