@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/kwayland
+branch: rawhide
+commit: af64dea55f65c750c2508edefe060ef2652e5a15
+committed: 2026-12-08T14:01:46+01:00
+subject: Rebuild (qt6)
