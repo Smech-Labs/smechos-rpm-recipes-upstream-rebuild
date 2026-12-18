@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/perl-IO-Socket-SSL
+branch: rawhide
+commit: 5c4e9a98f342dca1e91f2168976f74b3eca63b0b
+committed: 2026-07-16T13:27:02+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
