@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/at-spi2-core
+branch: rawhide
+commit: 7ee59791a06d0ca722c50b7a25739dce4fc28d6d
+committed: 2026-11-26T10:37:20+01:00
+subject: Update to 2.62.2
