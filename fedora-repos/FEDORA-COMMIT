@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/fedora-repos
+branch: rawhide
+commit: f9d00c6f0ca1ef5c4c64b3f074973e35d166a5f1
+committed: 2026-08-19T23:13:11-04:00
+subject: Fix GPG key lookup path for OSTree remotes
