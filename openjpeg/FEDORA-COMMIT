@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/openjpeg
+branch: rawhide
+commit: d356e889ec350478f3ddefbb175cc8a2388ed98f
+committed: 2026-10-28T23:14:24+01:00
+subject: Apply proposed fix for CVE-2026-107080
