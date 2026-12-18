@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libudfread
+branch: rawhide
+commit: d55350673727a8f91dd13a261eeedc5b05f9b2d8
+committed: 2026-07-16T06:52:13+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
