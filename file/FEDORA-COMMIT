@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/file
+branch: rawhide
+commit: 776a81bc8a85b2cdf9834f928381584308258c96
+committed: 2026-09-01T22:31:06+02:00
+subject: Simplify %pyproject macro usage
