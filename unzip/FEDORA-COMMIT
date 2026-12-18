@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/unzip
+branch: rawhide
+commit: 5787660118b7f462b8ff39151b773bf64fec6400
+committed: 2026-07-27T11:44:42+02:00
+subject: Port several downstream patches from rhel
