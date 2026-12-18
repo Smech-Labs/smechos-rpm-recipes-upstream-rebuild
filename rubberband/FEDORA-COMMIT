@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/rubberband
+branch: rawhide
+commit: 44de35b4c6dbd99c9f4897b6ea48feaadf35bb63
+committed: 2026-07-16T23:46:51+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
