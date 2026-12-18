@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/dconf
+branch: rawhide
+commit: 6ca92c45907e6c87ad92a3c1c48d06b6777f8091
+committed: 2026-09-15T15:13:06+02:00
+subject: Update to 51.0
