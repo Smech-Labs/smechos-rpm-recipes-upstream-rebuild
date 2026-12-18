@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libsoup3
+branch: rawhide
+commit: 5588d91775b74eebcc6565a6c67c70188f65a158
+committed: 2026-12-15T13:56:41-06:00
+subject: Disable 32 bit tests
