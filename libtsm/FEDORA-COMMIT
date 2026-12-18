@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libtsm
+branch: rawhide
+commit: 2d703aed50ce51bb0327b8e87124c2d5c3d9926f
+committed: 2026-12-02T10:57:50+01:00
+subject: Update to 4.8.1
