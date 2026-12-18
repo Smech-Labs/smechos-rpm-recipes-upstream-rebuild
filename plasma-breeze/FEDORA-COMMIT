@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/plasma-breeze
+branch: rawhide
+commit: 5762cb931b5421c1c91365c2d7c49903fb91a152
+committed: 2026-12-01T18:37:19-05:00
+subject: 6.8.4
