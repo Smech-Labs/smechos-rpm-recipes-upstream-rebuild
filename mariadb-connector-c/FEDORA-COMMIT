@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/mariadb-connector-c
+branch: rawhide
+commit: 2c6797589929cd71486257bb06660b179ba5acc4
+committed: 2026-12-14T23:28:00+01:00
+subject: Rebase to 3.4.12
