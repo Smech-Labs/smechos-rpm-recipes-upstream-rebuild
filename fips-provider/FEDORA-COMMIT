@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/fips-provider
+branch: rawhide
+commit: b36a0d03f2a5311ed5da6a70b4792abdd1d609c6
+committed: 2026-12-15T19:56:54-05:00
+subject: Workaround for power10 crashes

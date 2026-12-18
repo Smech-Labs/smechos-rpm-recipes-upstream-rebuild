@@ -1,0 +1,87 @@
+From 6365ac377e54c07c7fad39ececd19c52336c2b0a Mon Sep 17 00:00:00 2001
+From: Jeremy Cline <jeremycline@microsoft.com>
+Date: Mon, 7 Dec 2026 10:02:56 -0500
+Subject: [PATCH] deps: bump asn1 to v0.25
+
+This comes with an API breaking change as functions now accept a depth
+parameter. I don't believe any of the implementations need to care about
+it, but I didn't thoroughly investigate each type either.
+
+Signed-off-by: Jeremy Cline <jeremycline@microsoft.com>
+---
+ Cargo.toml             |  2 +-
+ src/kasn1/mod.rs       | 10 ++++++++--
+ src/kasn1/pyca/pkcs.rs | 12 +++++++++---
+ 3 files changed, 18 insertions(+), 6 deletions(-)
+
+diff --git a/Cargo.toml b/Cargo.toml
+index a3ed0eeed..d1481cc5c 100644
+--- a/Cargo.toml
++++ b/Cargo.toml
+@@ -53,7 +53,7 @@ test = true
+ bindgen = "0.72"
+ 
+ [dependencies]
+-asn1 = "0.24"
++asn1 = "0.25"
+ bimap = "0.6.3"
+ bitflags = "2.4.1"
+ constant_time_eq = "0.6.1"
+diff --git a/src/kasn1/mod.rs b/src/kasn1/mod.rs
+index 8e66e86b5..4db865d84 100644
+--- a/src/kasn1/mod.rs
++++ b/src/kasn1/mod.rs
+@@ -96,7 +96,10 @@ impl Drop for DerEncBigUint<'_> {
+ impl<'a> asn1::SimpleAsn1Readable<'a> for DerEncBigUint<'a> {
+     const TAG: asn1::Tag = asn1::BigUint::TAG;
+     /// Parses a DerEncBigUint from a data stream
+-    fn parse_data(data: &'a [u8]) -> asn1::ParseResult<Self> {
++    fn parse_data(
++        data: &'a [u8],
++        _depth: asn1::Depth,
++    ) -> asn1::ParseResult<Self> {
+         match DerEncBigUint::new(data) {
+             Ok(x) => Ok(x),
+             Err(_) => {
+@@ -155,7 +158,10 @@ impl Drop for DerEncOctetString<'_> {
+ impl<'a> asn1::SimpleAsn1Readable<'a> for DerEncOctetString<'a> {
+     const TAG: asn1::Tag = asn1::Tag::primitive(0x04);
+     /// Parses a DerEncOctetString from a data stream
+-    fn parse_data(data: &'a [u8]) -> asn1::ParseResult<Self> {
++    fn parse_data(
++        data: &'a [u8],
++        _depth: asn1::Depth,
++    ) -> asn1::ParseResult<Self> {
+         match DerEncOctetString::new(data) {
+             Ok(x) => Ok(x),
+             Err(_) => {
+diff --git a/src/kasn1/pyca/pkcs.rs b/src/kasn1/pyca/pkcs.rs
+index 2b34d6e58..b47d9f10c 100644
+--- a/src/kasn1/pyca/pkcs.rs
++++ b/src/kasn1/pyca/pkcs.rs
+@@ -363,8 +363,11 @@ impl<'a, T: asn1::SimpleAsn1Readable<'a>, U> asn1::SimpleAsn1Readable<'a>
+     for Asn1ReadableOrWritable<T, U>
+ {
+     const TAG: asn1::Tag = T::TAG;
+-    fn parse_data(data: &'a [u8]) -> asn1::ParseResult<Self> {
+-        Ok(Self::new_read(T::parse_data(data)?))
++    fn parse_data(
++        data: &'a [u8],
++        depth: asn1::Depth,
++    ) -> asn1::ParseResult<Self> {
++        Ok(Self::new_read(T::parse_data(data, depth)?))
+     }
+ }
+ 
+@@ -677,7 +680,10 @@ impl<'a> UnvalidatedVisibleString<'a> {
+ impl<'a> asn1::SimpleAsn1Readable<'a> for UnvalidatedVisibleString<'a> {
+     const TAG: asn1::Tag =
+         <asn1::VisibleString<'_> as asn1::SimpleAsn1Readable>::TAG;
+-    fn parse_data(data: &'a [u8]) -> asn1::ParseResult<Self> {
++    fn parse_data(
++        data: &'a [u8],
++        _depth: asn1::Depth,
++    ) -> asn1::ParseResult<Self> {
+         Ok(UnvalidatedVisibleString(
+             std::str::from_utf8(data).map_err(|_| {
+                 asn1::ParseError::new(asn1::ParseErrorKind::InvalidValue)
