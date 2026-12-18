@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libssh
+branch: rawhide
+commit: 249267596bcd0072a154037afd9ddec12ec6b362
+committed: 2026-10-23T15:21:05+02:00
+subject: Verify source signatures with openpgpverify
