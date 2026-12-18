@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/fedora-logos
+branch: rawhide
+commit: ce9a797ebfd1491dd08870386f32396756edd6b3
+committed: 2026-11-20T08:26:29+01:00
+subject: Update to 46.1.0
