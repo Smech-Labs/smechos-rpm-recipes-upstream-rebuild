@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/perl-Term-Cap
+branch: rawhide
+commit: 1e5bbdc01943375193edae8342b36647114dbf06
+committed: 2026-07-22T12:17:32+02:00
+subject: Increase release to favour standalone package
