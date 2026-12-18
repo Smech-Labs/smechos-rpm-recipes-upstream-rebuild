@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/kmines
+branch: rawhide
+commit: 8ef19dd5985a5240c3c5e98dc026a6b2fe07b5ba
+committed: 2026-12-09T18:46:02-05:00
+subject: 26.12.0
