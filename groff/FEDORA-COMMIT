@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/groff
+branch: rawhide
+commit: 0047e4ca88fa597fdfe8810ada838d75e5496adb
+committed: 2026-09-30T09:48:21+02:00
+subject: Rebased to 1.24.2 as it contains some new security fixes
