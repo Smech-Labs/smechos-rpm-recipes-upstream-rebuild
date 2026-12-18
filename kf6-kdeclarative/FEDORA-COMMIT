@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/kf6-kdeclarative
+branch: rawhide
+commit: 06dfc95e8e1eff737d917293dbe5f9cf547d3090
+committed: 2026-12-08T10:50:56+01:00
+subject: Rebuild (qt6)
