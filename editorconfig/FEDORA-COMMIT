@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/editorconfig
+branch: rawhide
+commit: e0e1034aab6b664ce5f743b7b28dc53317a56dd9
+committed: 2026-07-15T22:14:02+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
