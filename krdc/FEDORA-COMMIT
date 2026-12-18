@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/krdc
+branch: rawhide
+commit: 736a902399526452e2f46fc818063c02b0b98b6a
+committed: 2026-12-09T21:13:07-05:00
+subject: Removed unneeded patches
