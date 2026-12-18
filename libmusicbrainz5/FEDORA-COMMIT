@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libmusicbrainz5
+branch: rawhide
+commit: 43eaf47b38c132c5e0fafafeb7c94ae9a32fc03f
+committed: 2026-09-10T23:39:50+02:00
+subject: Rebuilt for libxml-2.5.4
