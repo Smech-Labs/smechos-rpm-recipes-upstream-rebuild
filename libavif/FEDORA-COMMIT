@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libavif
+branch: rawhide
+commit: a1ec1295c91be4e9684fbf74c1257244187c41ec
+committed: 2026-09-12T10:43:24+02:00
+subject: Ignore test failures on s390x
