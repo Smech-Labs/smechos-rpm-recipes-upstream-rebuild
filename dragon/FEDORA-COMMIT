@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/dragon
+branch: rawhide
+commit: f439fa4b4717cb1cd5e492ca9b419373837701d4
+committed: 2026-12-09T18:33:35-05:00
+subject: 26.12.0
