@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libXrender
+branch: rawhide
+commit: 280db7022b9777acfad3c307ee947485768a55b9
+committed: 2026-07-16T05:39:04+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
