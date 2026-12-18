@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/inih
+branch: rawhide
+commit: b5df543ead559e5d6f5a2389f0e293ab26612354
+committed: 2026-11-02T15:28:47+01:00
+subject: Update to 63
