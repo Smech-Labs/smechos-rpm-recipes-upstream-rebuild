@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/findutils
+branch: rawhide
+commit: 05405650d77c9b2eebdeeee05318f1ee65b89d11
+committed: 2026-07-15T23:10:07+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
