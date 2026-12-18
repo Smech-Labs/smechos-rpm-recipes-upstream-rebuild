@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/pcsc-lite
+branch: rawhide
+commit: 7a0ddbe44921b15a0fcfc0cfd625680501a161e7
+committed: 2026-12-16T09:09:09+01:00
+subject: Drop python dependency on main package (#2599629)
