@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/python-psutil
+branch: rawhide
+commit: ebc18ecd6638877cc7ad0cab8aa3c530d9d53552
+committed: 2026-09-16T14:02:39-04:00
+subject: Fix RHEL build with latest pytest
