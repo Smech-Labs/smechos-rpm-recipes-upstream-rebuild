@@ -1,0 +1,56 @@
+From 14a9259b9239297d2293e5495ac50c71421cb783 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Lum=C3=ADr=20Balhar?= <frenzy.madness@gmail.com>
+Date: Mon, 23 Nov 2026 11:20:36 +0000
+Subject: [PATCH] Classify empty-basic-section A-labels as non-canonical
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+An A-label whose Punycode payload is a lone leading delimiter, such as
+`xn---bbk` (payload `-bbk`), has no basic code points before the
+delimiter. The Punycode encoder never emits a delimiter in that case, so
+these are always non-canonical "fake A-labels" (RFC 5890 §2.3.2.1).
+
+Until now `ulabel()` relied on the Punycode decoder accepting such input
+and then rejected it via the re-encoding check, raising
+`non_canonical_alabel`. CPython 3.16 makes the decoder reject a leading
+delimiter outright (https://github.com/python/cpython/issues/161090), so
+the decode raises `UnicodeError` first and the label was misclassified as
+`invalid_alabel` instead.
+
+Detect this case explicitly before decoding (last hyphen at index 0) and
+raise `non_canonical_alabel` directly, so the classification is identical
+on all Python versions. Valid labels whose basic section merely starts
+with a hyphen (e.g. `xn----4-p16k` -> `齙--4`) are unaffected, as their
+delimiter is not at index 0.
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>
+---
+ idna/core.py | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
+
+diff --git a/idna/core.py b/idna/core.py
+index 6d5a25f..dd61bf6 100644
+--- a/idna/core.py
++++ b/idna/core.py
+@@ -591,6 +591,20 @@ def ulabel(label: str | bytes | bytearray) -> str:
+             raise IDNAError("Malformed A-label, no Punycode eligible content found", code="invalid_alabel")
+         if label_bytes.endswith(b"-"):
+             raise IDNAError("A-label must not end with a hyphen", code="invalid_alabel")
++        if label_bytes.rfind(b"-") == 0:
++            # The Punycode delimiter (the last hyphen) sits at the start, so the
++            # basic code point section is empty. The encoder never emits a
++            # delimiter in that case, so such a label (e.g. ``xn---bbk``) is
++            # always a non-canonical "fake A-label" (RFC 5890 §2.3.2.1). On
++            # Python < 3.16 it would Punycode-decode and be rejected by the
++            # re-encoding check below; Python 3.16 makes the decoder reject a
++            # leading delimiter outright
++            # (https://github.com/python/cpython/issues/161090), which would
++            # otherwise misclassify it as an invalid rather than non-canonical
++            # A-label. Classify it consistently across versions here.
++            raise IDNAError(
++                "A-label is not the canonical Punycode encoding of its U-label", code="non_canonical_alabel"
++            )
+     else:
+         check_label(label_bytes)
+         return label_bytes.decode("ascii")

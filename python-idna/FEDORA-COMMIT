@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/python-idna
+branch: rawhide
+commit: f8ef80763ee88068d42a749fba787d0a93c73e9a
+committed: 2026-12-16T08:52:21+01:00
+subject: Use %{python3_pkgversion} macro to bring Fedora spec file closer to RHEL
