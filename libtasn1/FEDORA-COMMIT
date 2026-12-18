@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libtasn1
+branch: rawhide
+commit: 08c4e005fc9359163e5d2c99073da06788cbf3b2
+committed: 2026-11-05T18:32:01+01:00
+subject: Verify source signatures with openpgpverify
