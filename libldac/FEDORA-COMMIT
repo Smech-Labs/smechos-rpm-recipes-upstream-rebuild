@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libldac
+branch: rawhide
+commit: 4d534d818d898487fe933e91e76a37e3d9a8b9d0
+committed: 2026-07-19T19:09:44+02:00
+subject: 2.0.2.6
