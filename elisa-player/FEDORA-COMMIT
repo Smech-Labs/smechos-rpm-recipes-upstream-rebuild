@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/elisa-player
+branch: rawhide
+commit: cffcd4e037249eac235767bffb9308c3915ecd3f
+committed: 2026-12-09T18:33:42-05:00
+subject: 26.12.0
