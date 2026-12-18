@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libidn2
+branch: rawhide
+commit: a8f9c84c3fb14d94095554e70cfd757422829bd9
+committed: 2026-12-06T20:35:52+01:00
+subject: Update PGP key from keys.openpgp.org
