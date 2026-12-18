@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/iptables
+branch: rawhide
+commit: 4edd7edaab7796125bb1dc48028438828b917bf2
+committed: 2026-10-23T16:58:35+02:00
+subject: Verify source signatures with openpgpverify
