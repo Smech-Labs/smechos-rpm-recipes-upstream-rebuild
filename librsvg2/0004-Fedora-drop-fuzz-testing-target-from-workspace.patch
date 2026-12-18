@@ -1,0 +1,24 @@
+From 73ad7a219057d665c08193aad4c886752cd1096e Mon Sep 17 00:00:00 2001
+From: Fabio Valentini <decathorpe@gmail.com>
+Date: Tue, 15 Sep 2026 20:11:46 +0200
+Subject: [PATCH 4/5] Fedora: drop fuzz testing target from workspace
+
+---
+ Cargo.toml | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/Cargo.toml b/Cargo.toml
+index f0ada53..91c3641 100644
+--- a/Cargo.toml
++++ b/Cargo.toml
+@@ -21,7 +21,6 @@ overflow-checks = true
+ [workspace]
+ members = [
+     "ci",
+-    "fuzz",
+     "gdk-pixbuf-loader",
+     "librsvg-c",
+     "librsvg-rebind/librsvg-rebind",
+-- 
+2.56.0
+

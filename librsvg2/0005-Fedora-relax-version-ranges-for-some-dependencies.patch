@@ -1,0 +1,67 @@
+From 674458d0a204a84a5552dd48fcf8813c915a2c21 Mon Sep 17 00:00:00 2001
+From: Fabio Valentini <decathorpe@gmail.com>
+Date: Tue, 15 Sep 2026 20:12:57 +0200
+Subject: [PATCH 5/5] Fedora: relax version ranges for some dependencies
+
+- widen nalgebra "^0.35" to ">=0.34,<0.36"
+- widen string_cache "^0.9" to ">=0.9,<0.11"
+- widen system-deps "^7" to ">=7,<10"
+---
+ Cargo.toml                                   | 6 +++---
+ librsvg-rebind/librsvg-rebind/sys/Cargo.toml | 2 +-
+ pango-examples/Cargo.toml                    | 2 +-
+ 3 files changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/Cargo.toml b/Cargo.toml
+index 91c3641..1beeda8 100644
+--- a/Cargo.toml
++++ b/Cargo.toml
+@@ -66,7 +66,7 @@ locale_config = "0.3.0"                                   # not "*" as per the d
+ lopdf = "0.44"
+ markup5ever = "0.39.0"
+ matches = "0.1"
+-nalgebra = "0.35.0"
++nalgebra = ">=0.34,<0.36"
+ num-traits = "0.2"
+ pango = "0.22.0"
+ pangocairo = "0.22.0"
+@@ -84,8 +84,8 @@ selectors = "0.40.0"
+ serde = "1.0"
+ serde_json = "1.0"
+ shell-words = "1.1"
+-string_cache = "0.10.0"
+-system-deps = "9.0.0"
++string_cache = ">=0.9,<0.11"
++system-deps = ">=7,<10"
+ tempfile = "3"
+ tinyvec = "1.2.0"
+ url = "2"
+diff --git a/librsvg-rebind/librsvg-rebind/sys/Cargo.toml b/librsvg-rebind/librsvg-rebind/sys/Cargo.toml
+index cdf8d66..399a3b3 100644
+--- a/librsvg-rebind/librsvg-rebind/sys/Cargo.toml
++++ b/librsvg-rebind/librsvg-rebind/sys/Cargo.toml
+@@ -47,7 +47,7 @@ workspace = true
+ workspace = true
+ 
+ [build-dependencies]
+-system-deps = "9"
++system-deps = ">=7,<10"
+ 
+ [dev-dependencies]
+ shell-words.workspace = true
+diff --git a/pango-examples/Cargo.toml b/pango-examples/Cargo.toml
+index 880f7a2..e9fe2bc 100644
+--- a/pango-examples/Cargo.toml
++++ b/pango-examples/Cargo.toml
+@@ -9,7 +9,7 @@ pango = { version = "0.21", features = ["v1_54"] }
+ pangocairo = "0.21"
+ 
+ [build-dependencies]
+-system-deps = "7.0.0"
++system-deps = ">=7,<10"
+ 
+ [package.metadata.system-deps]
+ cairo = "1.18"
+-- 
+2.56.0
+

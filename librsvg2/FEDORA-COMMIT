@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/librsvg2
+branch: rawhide
+commit: 437743218f8bdbbec2799b46a6f56521dcd33071
+committed: 2026-11-11T12:23:20+01:00
+subject: Update to 2.63.4
