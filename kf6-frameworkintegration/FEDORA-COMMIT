@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/kf6-frameworkintegration
+branch: rawhide
+commit: ea6d80a82507fd4edd709396df087cade2a683d6
+committed: 2026-12-05T11:01:42-05:00
+subject: 6.33.0
