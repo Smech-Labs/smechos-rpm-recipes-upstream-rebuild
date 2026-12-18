@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libsodium
+branch: rawhide
+commit: f37bdb885868d4466dcf815e4817148edf523d2d
+committed: 2026-07-16T06:44:45+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
