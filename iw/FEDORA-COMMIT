@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/iw
+branch: rawhide
+commit: afe88e586306ab34c1df1e0d0fabb53ee7bb33f4
+committed: 2026-07-30T15:15:46+02:00
+subject: disable build on i686
