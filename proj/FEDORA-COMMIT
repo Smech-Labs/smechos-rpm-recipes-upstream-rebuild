@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/proj
+branch: rawhide
+commit: f8f36cad7f8b609d217d631396b27ba6d64319e2
+committed: 2026-12-15T22:09:37+01:00
+subject: Update sources
