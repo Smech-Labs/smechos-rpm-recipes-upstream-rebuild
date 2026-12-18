@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/phonon
+branch: rawhide
+commit: cb9c335338ddd29c48d5acae4bbc435e23b14a4c
+committed: 2026-07-16T16:33:25+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
