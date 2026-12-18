@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/kf6-bluez-qt
+branch: rawhide
+commit: 50de4f20b72e9c43b49f5bf55a438ff661ebdeda
+committed: 2026-12-08T10:49:30+01:00
+subject: Rebuild (qt6)
