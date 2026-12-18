@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libmodplug
+branch: rawhide
+commit: bb00acf49494dcfb3ddc0c18350f05e5748e989f
+committed: 2026-11-15T11:19:58+01:00
+subject: Security fix release 0.8.9.2 | Switch to CMake method
