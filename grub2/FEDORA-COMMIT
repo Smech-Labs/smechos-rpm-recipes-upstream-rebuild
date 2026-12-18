@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/grub2
+branch: rawhide
+commit: c2013e1b0926f02902009ee3228c0a80a61c874d
+committed: 2026-11-26T11:09:32-06:00
+subject: tpm: include tpm module in aarch64 arch
