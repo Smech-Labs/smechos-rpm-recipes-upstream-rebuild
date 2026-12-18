@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libcap
+branch: rawhide
+commit: e0b09e4b0b953cf5d9ed93905a8116d5b09ae2e7
+committed: 2026-07-16T05:46:20+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
