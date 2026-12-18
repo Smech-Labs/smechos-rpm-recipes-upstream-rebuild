@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libopenmpt
+branch: rawhide
+commit: 7d19e0250156c1d04f181c3a4f10566a998b881d
+committed: 2026-11-02T21:38:04+01:00
+subject: fix incorrect RPM %{?_isa} macro usage for EPEL builds
