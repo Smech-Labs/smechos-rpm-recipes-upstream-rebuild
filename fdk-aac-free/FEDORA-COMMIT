@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/fdk-aac-free
+branch: rawhide
+commit: 827a29f5cca86bb4549951b29dc7bf70c76b0810
+committed: 2026-07-15T22:58:13+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
