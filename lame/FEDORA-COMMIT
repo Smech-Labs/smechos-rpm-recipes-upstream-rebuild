@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/lame
+branch: rawhide
+commit: 7728fce40b1d5a766ec6caa68986884977d1ef54
+committed: 2026-08-20T15:12:52-04:00
+subject: Update to 4.0
