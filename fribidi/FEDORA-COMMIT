@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/fribidi
+branch: rawhide
+commit: 11c60d8dc00f1d09eb6b4db9e90f794de9fb5149
+committed: 2026-11-05T18:26:42+09:00
+subject: New upstream release
