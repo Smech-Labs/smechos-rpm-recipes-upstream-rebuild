@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/toolbox
+branch: rawhide
+commit: 41505a4532c43f4e5271208274f57580087b20d2
+committed: 2026-11-28T01:34:01+01:00
+subject: Update to 0.4
