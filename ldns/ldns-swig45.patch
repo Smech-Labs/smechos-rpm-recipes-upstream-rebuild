@@ -1,0 +1,12 @@
+diff -up ldns-1.9.2/contrib/python/ldns.i.swig45 ldns-1.9.2/contrib/python/ldns.i
+--- ldns-1.9.2/contrib/python/ldns.i.swig45	2026-07-28 12:30:04.741529232 +0200
++++ ldns-1.9.2/contrib/python/ldns.i	2026-07-28 12:33:31.997732285 +0200
+@@ -151,7 +151,7 @@ int Python_str_Check(PyObject *o) {
+ #if PY_VERSION_HEX>=0x03000000
+   return PyUnicode_Check(o);
+ #else
+-  return PyString_Check(o);
++  return PyBytes_Check(o);
+ #endif
+ }
+ %}

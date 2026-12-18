@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/ldns
+branch: rawhide
+commit: 7f9b2192c83e9ba8d4c8110b9040443d6ba031c7
+committed: 2026-10-23T16:57:21+02:00
+subject: Verify source signatures with openpgpverify
