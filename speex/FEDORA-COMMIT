@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/speex
+branch: rawhide
+commit: 624c53d9e70e688e3875e8328bf21d54f63619af
+committed: 2026-07-17T06:53:08+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
