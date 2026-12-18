@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libblockdev
+branch: rawhide
+commit: 75d71991fe41920b2fc15c3ddda65ef98697eaa1
+committed: 2026-11-11T12:04:00+00:00
+subject: Update to 3.6.0 upstream release
