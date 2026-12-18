@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libexif
+branch: rawhide
+commit: 4495ac1fdc6b69789f12e9d1f1e280699aefe59c
+committed: 2026-07-16T05:58:44+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
