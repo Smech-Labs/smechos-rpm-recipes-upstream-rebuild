@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libfakekey
+branch: rawhide
+commit: 9f29f3fadc87ea3d66425600e6e671a395c522f7
+committed: 2026-09-09T10:07:10+01:00
+subject: Simplify .gitignore
