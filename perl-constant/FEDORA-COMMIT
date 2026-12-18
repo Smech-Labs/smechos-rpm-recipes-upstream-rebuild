@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/perl-constant
+branch: rawhide
+commit: 2df913e9cf2965a6e920e382541aabbfd6d0b9cb
+committed: 2026-07-23T16:35:05+02:00
+subject: Perl 5.44 re-rebuild of bootstrapped packages
