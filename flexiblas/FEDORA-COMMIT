@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/flexiblas
+branch: rawhide
+commit: a2159e0eb5932ccb165561b50c71b1879dd86b66
+committed: 2026-12-16T15:01:17+01:00
+subject: Update to 3.6.0
