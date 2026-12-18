@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/kf6-kfilemetadata
+branch: rawhide
+commit: f2198a8270e8aeae05a9f8e730c2fedf19daff50
+committed: 2026-12-05T11:04:35-05:00
+subject: 6.33.0
