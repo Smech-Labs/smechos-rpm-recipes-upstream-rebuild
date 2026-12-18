@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/assimp
+branch: rawhide
+commit: 649294e08793dbe1193b53bcbfc9729815d4b024
+committed: 2026-11-13T12:57:36+01:00
+subject: Fix test build
