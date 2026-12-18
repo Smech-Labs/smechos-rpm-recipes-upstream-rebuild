@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/mokutil
+branch: rawhide
+commit: 792347d8d84487c87fac94ed876d93367a395179
+committed: 2026-07-16T08:55:21+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
