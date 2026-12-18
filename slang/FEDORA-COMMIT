@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/slang
+branch: rawhide
+commit: 354e9920fa876d53ab95bf82747481306976bb51
+committed: 2026-07-17T06:39:18+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
