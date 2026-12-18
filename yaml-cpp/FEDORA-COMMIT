@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/yaml-cpp
+branch: rawhide
+commit: db6c2dc0cd537bc9b9fe00f5b4f80f550d8560d1
+committed: 2026-07-17T09:32:30+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
