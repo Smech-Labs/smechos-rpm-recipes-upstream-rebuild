@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libcacard
+branch: rawhide
+commit: 3e0186d9f86d5d6bdf80b1cd681083f48f9cb4aa
+committed: 2026-07-16T05:45:38+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
