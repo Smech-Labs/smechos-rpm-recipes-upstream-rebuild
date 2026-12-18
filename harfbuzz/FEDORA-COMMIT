@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/harfbuzz
+branch: rawhide
+commit: 2d9f4191bbcda827ad5ccce555a265d88537508b
+committed: 2026-11-23T08:42:24+05:30
+subject: Update to 15.2.0 version (#2577518)
