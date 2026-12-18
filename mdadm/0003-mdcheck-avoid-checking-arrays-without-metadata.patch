@@ -1,0 +1,33 @@
+From aa7d11a2731776d50d4e892fd5987d60589c08d1 Mon Sep 17 00:00:00 2001
+From: Corey Hickey <bugfood-c@fatooh.org>
+Date: Thu, 12 Nov 2026 20:10:36 -0800
+Subject: [PATCH] mdcheck: avoid checking arrays without metadata
+
+For these arrays, mdadm returns a zeroed-out UUID. The kernel does
+provide a UUID via sysfs, but this UUID is regenerated each time the
+array is built, so is not valid for tracking.
+
+Signed-off-by: Corey Hickey <bugfood-c@fatooh.org>
+---
+ misc/mdcheck | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/misc/mdcheck b/misc/mdcheck
+index 839ca6a1..8d1c3675 100644
+--- a/misc/mdcheck
++++ b/misc/mdcheck
+@@ -184,6 +184,14 @@ do
+ 
+ 	sys=${sync_act%/md/*}
+ 	dev=$(devname "$sys") || continue
++
++	read -r metadata_version < "$sys/md/metadata_version"
++	if [[ "$metadata_version" = none ]] ; then
++		# Do not check arrays without metadata; they do not have a
++		# stable UUID, so cannot be tracked properly.
++		continue
++	fi
++
+ 	BINDIR/mdadm --detail --export "$dev" | grep '^MD_UUID=' > $tmp || continue
+ 	source $tmp
+ 	[[ "$MD_UUID" ]] || continue

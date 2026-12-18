@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/mdadm
+branch: rawhide
+commit: d50d69a16b5bd62b9aeabf28fce2bdb45571b717
+committed: 2026-11-26T11:10:54+01:00
+subject: Fix raid6check man page installation, drop unused mandoc and gnupg2 build deps.

@@ -1,0 +1,40 @@
+From 9acc99f67f4422aeed1fb92a37f9eb8c343c2a80 Mon Sep 17 00:00:00 2001
+From: Peter Rajnoha <prajnoha@redhat.com>
+Date: Thu, 12 Nov 2026 14:10:50 +0100
+Subject: [PATCH 2/2] tests: don't stop running arrays when check_env refuses
+ to run
+
+do_setup() installed the cleanup EXIT trap before calling check_env.
+When check_env detected MD arrays that were already set up on the
+system before the tests were started, and then exited, the trap ran
+"mdadm -Ssq", stopping those existing arrays, and removed the IMSM
+systemd environment variables.
+
+Call check_env before installing the traps so that an early refusal
+leaves the pre-existing arrays and the system untouched.
+
+Signed-off-by: Peter Rajnoha <prajnoha@redhat.com>
+---
+ tests/func.sh | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/tests/func.sh b/tests/func.sh
+index 8c444543..2971d456 100644
+--- a/tests/func.sh
++++ b/tests/func.sh
+@@ -258,10 +258,11 @@ clean_systemd_env() {
+ }
+ 
+ do_setup() {
++	check_env
++
+ 	trap cleanup 0 1 3 15
+ 	trap ctrl_c 2
+ 
+-	check_env
+ 	setup_systemd_env
+ 	[ -d $logdir ] || mkdir -p $logdir
+ 
+-- 
+2.56.1
+
