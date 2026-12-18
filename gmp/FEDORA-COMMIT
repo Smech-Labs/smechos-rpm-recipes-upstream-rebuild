@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/gmp
+branch: rawhide
+commit: 87918fbfa761744ca26b5be5bb9b187f466a84c5
+committed: 2026-10-16T11:22:40-04:00
+subject: Disable FIPS on RHEL
