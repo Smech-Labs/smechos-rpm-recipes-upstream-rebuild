@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/kcolorpicker
+branch: rawhide
+commit: df7d0bd7ab2efee1766a0667703b9a3d1de00a8b
+committed: 2026-07-16T04:33:30+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
