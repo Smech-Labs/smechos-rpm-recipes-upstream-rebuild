@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/pipewire
+branch: rawhide
+commit: 45080b07433460b98d9080568067461bb565d012
+committed: 2026-11-26T13:25:10+01:00
+subject: Update version to 1.6.12
