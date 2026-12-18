@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/fedora-third-party
+branch: rawhide
+commit: 53c85a6a0dfe39d778589c459fad552483f68796
+committed: 2026-10-06T13:08:43-04:00
+subject: Version 0.11
