@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libqalculate
+branch: rawhide
+commit: 09b491fdc461539ba806d1abd7b1776c53a52bcd
+committed: 2026-09-10T23:41:53+02:00
+subject: Rebuilt for libxml-2.5.4
