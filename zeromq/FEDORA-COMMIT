@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/zeromq
+branch: rawhide
+commit: 66502dc4c7a5db0ccbcc06b135610dba3b42efd0
+committed: 2026-10-31T14:42:18+01:00
+subject: [badfuncs] Replace deprecated raw UDP IPv4 conversion functions
