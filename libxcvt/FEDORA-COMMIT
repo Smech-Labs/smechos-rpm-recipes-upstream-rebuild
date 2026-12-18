@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libxcvt
+branch: rawhide
+commit: 27245553cecb9de30ccc95e32247a9d70286ad94
+committed: 2026-07-16T07:05:31+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
