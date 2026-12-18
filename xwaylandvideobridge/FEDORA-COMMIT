@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/xwaylandvideobridge
+branch: rawhide
+commit: 66eb5ec5dabaeca7af7bb80218e20d811f2465c2
+committed: 2026-10-23T09:49:23+02:00
+subject: Drop unused BR: qt6-qtbase-private-devel
