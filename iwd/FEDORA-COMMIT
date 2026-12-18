@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/iwd
+branch: rawhide
+commit: a4b3fa900dfacba2961ef7e65f816789c31e816e
+committed: 2026-07-16T04:05:34+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
