@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/perl-Getopt-Long
+branch: rawhide
+commit: 36b43bd05fcb61ba0466a6771bb7c6a61c51142b
+committed: 2026-07-22T12:09:43+02:00
+subject: Increase release to favour standalone package
