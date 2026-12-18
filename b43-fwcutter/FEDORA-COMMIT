@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/b43-fwcutter
+branch: rawhide
+commit: a1b4cbd2b891123a0b77888d459ab62584e5f8e8
+committed: 2026-11-06T09:09:07+01:00
+subject: Verify source signatures with openpgpverify
