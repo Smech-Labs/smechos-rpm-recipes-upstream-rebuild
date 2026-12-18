@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/xdpyinfo
+branch: rawhide
+commit: 8dae1dd553bd508714c2d4b40ffa0c98fc27ebae
+committed: 2026-07-31T17:01:29-03:00
+subject: simplify .gitignore file

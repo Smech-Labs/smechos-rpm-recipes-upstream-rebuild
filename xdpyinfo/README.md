@@ -1,0 +1,3 @@
+# xdpyinfo
+
+The xdpyinfo package
