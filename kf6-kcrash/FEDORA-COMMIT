@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/kf6-kcrash
+branch: rawhide
+commit: b93ef7f6e3d72498a5d8f7d33dadcb2ef3070355
+committed: 2026-12-05T11:03:30-05:00
+subject: 6.33.0
