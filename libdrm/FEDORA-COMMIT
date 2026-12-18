@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libdrm
+branch: rawhide
+commit: f372001636d10e5492ba826b7d8be0c5179f5fa0
+committed: 2026-07-16T05:54:24+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
