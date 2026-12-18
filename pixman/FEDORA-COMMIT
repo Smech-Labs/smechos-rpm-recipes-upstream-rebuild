@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/pixman
+branch: rawhide
+commit: bf83d145a32e97973e2cf3afb4971e8cc8cbfa99
+committed: 2026-07-31T17:03:53-03:00
+subject: drop unused patches
