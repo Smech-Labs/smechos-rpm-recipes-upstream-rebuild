@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/signon-plugin-oauth2
+branch: rawhide
+commit: 538a02ffbf1e6d4f91874fa947ab8006198bd662
+committed: 2026-07-17T06:31:33+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
