@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/xdg-desktop-portal-kde
+branch: rawhide
+commit: a5ff501140731b418f04486ecb0636cc33d71be0
+committed: 2026-12-08T14:10:12+01:00
+subject: Rebuild (qt6)
