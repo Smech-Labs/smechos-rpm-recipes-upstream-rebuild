@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libdvdread
+branch: rawhide
+commit: d2b90c039bd40b4d1f7f52836c52652d4e345448
+committed: 2026-07-26T19:10:43+02:00
+subject: update to 7.1.1 (resolves rhbz#2502695)
