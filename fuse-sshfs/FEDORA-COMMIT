@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/fuse-sshfs
+branch: rawhide
+commit: 3e2dd41cf76161c3863c7e158f0319cedb6feb01
+committed: 2026-11-02T23:50:15+01:00
+subject: Verify source signatures with openpgpverify
