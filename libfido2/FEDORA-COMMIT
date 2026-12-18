@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libfido2
+branch: rawhide
+commit: 8d0ebb7d871c153d09fbb1b8bf111c4129987da2
+committed: 2026-11-18T02:29:24+00:00
+subject: Rebuilt for libcbor 0.15.0
