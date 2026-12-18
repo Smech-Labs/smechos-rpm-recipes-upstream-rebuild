@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/vid.stab
+branch: rawhide
+commit: 76d525456b0ec5c35444f64e097b1fa84c4d6265
+committed: 2026-07-17T08:28:25+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
