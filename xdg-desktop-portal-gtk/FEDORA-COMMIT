@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/xdg-desktop-portal-gtk
+branch: rawhide
+commit: a52cf8c3754e1e89a5886128f448b2b8beed8fd7
+committed: 2026-07-17T09:05:33+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
