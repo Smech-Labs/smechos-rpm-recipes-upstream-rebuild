@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/npth
+branch: rawhide
+commit: d2da1540521f28211668304e2b5c2ec69c220d2c
+committed: 2026-10-23T15:43:04+02:00
+subject: switch from gpgverify to openpgpgverify
