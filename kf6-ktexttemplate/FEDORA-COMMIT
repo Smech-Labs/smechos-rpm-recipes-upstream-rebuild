@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/kf6-ktexttemplate
+branch: rawhide
+commit: 062e54d1b502cc6f2f9dd43eaafb5ae16d179f46
+committed: 2026-12-05T11:08:04-05:00
+subject: 6.33.0
