@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/xorg-x11-drv-qxl
+branch: rawhide
+commit: 0a9b17d73d8038a8f0ff8207986beedca29f4dfa
+committed: 2026-07-17T09:22:16+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
