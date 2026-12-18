@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/perl-Net-SSLeay
+branch: rawhide
+commit: 0b682b92e316198786e1eb2f6523e6d3ee55f99e
+committed: 2026-07-22T18:54:26+02:00
+subject: Perl 5.44 rebuild
