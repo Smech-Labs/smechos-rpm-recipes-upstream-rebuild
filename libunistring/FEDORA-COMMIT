@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libunistring
+branch: rawhide
+commit: 3512b9276e2c9a0e7b9c07003a386bd73128d27c
+committed: 2026-07-16T06:53:13+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
