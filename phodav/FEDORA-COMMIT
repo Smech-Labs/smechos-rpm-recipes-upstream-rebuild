@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/phodav
+branch: rawhide
+commit: c95e711ea9c8ba41fd4b3e08827afcb50a2c5902
+committed: 2026-10-28T16:10:17+04:00
+subject: Update to 3.2
