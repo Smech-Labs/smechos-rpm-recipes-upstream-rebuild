@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/ddcutil
+branch: rawhide
+commit: 06e2caacd958d061383d702d0c9378743c31e236
+committed: 2026-09-25T21:49:53+02:00
+subject: Update to 3.0.2
