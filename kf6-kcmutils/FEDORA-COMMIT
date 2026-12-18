@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/kf6-kcmutils
+branch: rawhide
+commit: 944486c61bd56b2a29e564f4799531611ffc4d67
+committed: 2026-12-08T10:49:49+01:00
+subject: Rebuild (qt6)
