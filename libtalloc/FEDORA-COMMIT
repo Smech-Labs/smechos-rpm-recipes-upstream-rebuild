@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libtalloc
+branch: rawhide
+commit: 90498fbc9dfc2c34103688e261302e2484a7c523
+committed: 2026-12-17T16:14:44+01:00
+subject: rhbz#2601800 - libtalloc-2.6.0 is available
