@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/aha
+branch: rawhide
+commit: ea4307d74d7c0b29a4cb0e7e69942ab0e00f33e5
+committed: 2026-07-15T19:16:46+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
