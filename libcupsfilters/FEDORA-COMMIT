@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libcupsfilters
+branch: rawhide
+commit: 38d6af3f5392337aec33d4a24dace814d2e00404
+committed: 2026-12-11T13:23:34+01:00
+subject: - write full raster lines with banded output in cfFilterPWGToRaster()
