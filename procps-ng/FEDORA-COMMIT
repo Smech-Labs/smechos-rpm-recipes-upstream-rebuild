@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/procps-ng
+branch: rawhide
+commit: b63c2efc06b621d9d7e1e36e36b48abedd810e3b
+committed: 2026-08-17T13:00:54+02:00
+subject: Orphaned patches and legacy docs cleanup
