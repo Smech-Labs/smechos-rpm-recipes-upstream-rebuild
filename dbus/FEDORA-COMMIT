@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/dbus
+branch: rawhide
+commit: 4d524edd22e3142c8b8f4b87d9984429a63c8519
+committed: 2026-12-10T09:03:59+01:00
+subject: Update to 1.16.6
