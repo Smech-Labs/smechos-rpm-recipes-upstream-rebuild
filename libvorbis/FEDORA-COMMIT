@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libvorbis
+branch: rawhide
+commit: e5544dddd37f085c638655ac80a0619b918f6204
+committed: 2026-07-16T07:01:58+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
