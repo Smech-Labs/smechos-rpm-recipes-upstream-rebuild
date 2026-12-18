@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/perl-Pod-Simple
+branch: rawhide
+commit: c7bbc6fe9c8fdc0c89fd27811509745af7632b51
+committed: 2026-07-22T12:16:10+02:00
+subject: Increase release to favour standalone package
