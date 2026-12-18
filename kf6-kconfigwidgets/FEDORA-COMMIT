@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/kf6-kconfigwidgets
+branch: rawhide
+commit: b4967d4bef64cf22bfe00caf6f06e2cf547cea19
+committed: 2026-12-08T10:50:22+01:00
+subject: Rebuild (qt6)
