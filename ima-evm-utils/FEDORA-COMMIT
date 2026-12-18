@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/ima-evm-utils
+branch: rawhide
+commit: 3230172b4c390bc01c3091aa9b997ad10ff3e053
+committed: 2026-11-30T11:00:30+08:00
+subject: Disable building compatible libimaevm.so.5
