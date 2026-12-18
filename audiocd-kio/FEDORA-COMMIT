@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/audiocd-kio
+branch: rawhide
+commit: 2223e230cfe498a6c52c4309cd8ccf5612109f4f
+committed: 2026-12-09T18:32:04-05:00
+subject: 26.12.0
