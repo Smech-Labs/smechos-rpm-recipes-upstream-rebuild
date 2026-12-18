@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/openvpn
+branch: rawhide
+commit: 9b4357f0b3575f502a53fd50167fb65a3a74c61c
+committed: 2026-12-03T15:43:50+00:00
+subject: Still trying to fix build with CMocka 2.0.3
