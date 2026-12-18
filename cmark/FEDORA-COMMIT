@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/cmark
+branch: rawhide
+commit: 3222c8155662368af83f2c5ca7cc365960b1b1e4
+committed: 2026-07-15T20:57:34+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
