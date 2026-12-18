@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/librist
+branch: rawhide
+commit: 145b69539d2c3469eda70af20540dd2195914f73
+committed: 2026-12-07T00:31:34-05:00
+subject: Update to 0.2.20
