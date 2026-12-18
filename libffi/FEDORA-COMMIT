@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libffi
+branch: rawhide
+commit: 125f9b14d207448cd24f840c50a359e186ba7a9e
+committed: 2026-09-15T22:06:14-04:00
+subject: Update to libffi-3.8.0
