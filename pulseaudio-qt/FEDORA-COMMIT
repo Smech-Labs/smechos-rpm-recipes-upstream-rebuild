@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/pulseaudio-qt
+branch: rawhide
+commit: 7dc0e404740dddd2691c281200003ba8f0f05251
+committed: 2026-10-30T14:10:56-07:00
+subject: Remove BuildRequires: kf5-rpm-macros, it should have been removed with qt5
