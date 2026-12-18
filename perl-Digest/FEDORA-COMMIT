@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/perl-Digest
+branch: rawhide
+commit: a5aa8fc3855e10f0c1d9545e1089591b091dd74b
+committed: 2026-07-22T12:05:44+02:00
+subject: Increase release to favour standalone package
