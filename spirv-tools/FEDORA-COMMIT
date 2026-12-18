@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/spirv-tools
+branch: rawhide
+commit: 4fd8a527ce55b0ead2d37ce1a5503fca5d58d489
+committed: 2026-12-17T07:53:19-06:00
+subject: Update to 1.4.370.0 SDK
