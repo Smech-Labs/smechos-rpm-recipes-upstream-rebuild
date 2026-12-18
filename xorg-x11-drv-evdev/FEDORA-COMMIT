@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/xorg-x11-drv-evdev
+branch: rawhide
+commit: 6b2309c2f8edb4f37988f5da88c00286480f48ae
+committed: 2026-07-17T09:21:47+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
