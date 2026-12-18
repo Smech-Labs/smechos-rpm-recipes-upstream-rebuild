@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libXaw
+branch: rawhide
+commit: 308b944f4b55dbffc4a4496556327304e4f7ea34
+committed: 2026-07-21T07:40:31+02:00
+subject: Remove stale 'xmlto' and 'lynx' BuildRequires
