@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/kf6-ktextwidgets
+branch: rawhide
+commit: 434ab1934c1a7ce11dafcda5848e57de9afc5f1d
+committed: 2026-12-05T11:08:12-05:00
+subject: 6.33.0
