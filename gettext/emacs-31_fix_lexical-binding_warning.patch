@@ -1,0 +1,27 @@
+diff -ur gettext-1.0.orig/gettext-tools/emacs/po-compat.el gettext-1.0/gettext-tools/emacs/po-compat.el
+--- gettext-1.0.orig/gettext-tools/emacs/po-compat.el	2026-01-27 10:36:19.000000000 +0530
++++ gettext-1.0/gettext-tools/emacs/po-compat.el	2026-12-01 00:46:42.276228699 +0530
+@@ -1,4 +1,4 @@
+-;;; po-compat.el --- basic support of PO translation files -*- coding: latin-1; -*-
++;;; po-compat.el --- basic support of PO translation files -*- coding: latin-1; lexical-binding: t; -*-
+ 
+ ;; Copyright (C) 1995-2026 Free Software Foundation, Inc.
+ ;;
+diff -ur gettext-1.0.orig/gettext-tools/emacs/po-mode.el gettext-1.0/gettext-tools/emacs/po-mode.el
+--- gettext-1.0.orig/gettext-tools/emacs/po-mode.el	2026-01-27 10:29:01.000000000 +0530
++++ gettext-1.0/gettext-tools/emacs/po-mode.el	2026-12-01 00:47:44.125220680 +0530
+@@ -1,4 +1,4 @@
+-;;; po-mode.el --- major mode for GNU gettext PO files
++;;; po-mode.el --- major mode for GNU gettext PO files  -*- lexical-binding: t; -*-
+ 
+ ;; Copyright (C) 1995-2026 Free Software Foundation, Inc.
+ ;;
+diff -ur gettext-1.0.orig/gettext-tools/emacs/start-po.el gettext-1.0/gettext-tools/emacs/start-po.el
+--- gettext-1.0.orig/gettext-tools/emacs/start-po.el	2026-01-27 10:35:51.000000000 +0530
++++ gettext-1.0/gettext-tools/emacs/start-po.el	2026-12-01 00:48:36.368058594 +0530
+@@ -1,4 +1,4 @@
+-;;; start-po.el --- autoload definitions for viewing and editing PO files
++;;; start-po.el --- autoload definitions for viewing and editing PO files  -*- lexical-binding: t; -*-
+ 
+ ;; Copyright (C) 1995-2004, 2016, 2019 Free Software Foundation, Inc.
+ ;;

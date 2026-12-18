@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/gettext
+branch: rawhide
+commit: d74cd9a8b5a8a92467656443bfb1e5d013ecad9d
+committed: 2026-12-15T23:57:33-05:00
+subject: Skip xgettext-git-1 test

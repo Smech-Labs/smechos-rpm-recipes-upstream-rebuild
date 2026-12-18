@@ -1,0 +1,56 @@
+From cf11be732f4e4517153a40f923de70f1a71ea05b Mon Sep 17 00:00:00 2001
+From: gemmaro <gemmaro.dev@gmail.com>
+Date: Tue, 17 Mar 2026 17:54:07 +0900
+Subject: [PATCH] po-mode: Define po-subedit-mode-map before major mode.
+
+* gettext-tools/emacs/po-mode.el (po-subedit-mode): Previously,
+po-subedit-mode-map was defined after the call to define-derived-mode,
+so the mode did not pick up the keymap variable.  According to the
+"(elisp) Derived Modes", define-derived-mode uses an existing
+variant-map only when it is already set at the time the mode is
+defined; otherwise it silently creates a fresh sparse keymap.  Move
+the defvar earlier so that define-derived-mode finds the keymap and
+installs it as the mode's keymap as intended.
+---
+ gettext-tools/emacs/po-mode.el | 18 ++++++++++--------
+ 1 file changed, 10 insertions(+), 8 deletions(-)
+
+diff --git a/gettext-tools/emacs/po-mode.el b/gettext-tools/emacs/po-mode.el
+index 13ea77a13..789fab9fa 100644
+--- a/gettext-tools/emacs/po-mode.el
++++ b/gettext-tools/emacs/po-mode.el
+@@ -1004,14 +1004,6 @@ all reachable through 'M-x customize', in group 'Emacs.Editing.I18n.Po'."
+   (run-mode-hooks 'po-mode-hook)
+   (message (_"You may type 'h' or '?' for a short PO mode reminder.")))
+ 
+-(define-derived-mode po-subedit-mode text-mode
+-  ; The mode name is taken from the menu string in po-subedit-mode-menu-layout.
+-  "PO-Edit"
+-  "PO subedit mode."
+-  :group 'po
+-  (easy-menu-define po-subedit-mode-menu po-subedit-mode-map ""
+-    po-subedit-mode-menu-layout))
+-
+ (defvar po-subedit-mode-map
+   ;; Use (make-keymap) because (make-sparse-keymap) does not work on Demacs.
+   (let ((po-subedit-mode-map (make-keymap)))
+@@ -1021,6 +1013,16 @@ all reachable through 'M-x customize', in group 'Emacs.Editing.I18n.Po'."
+     (define-key po-subedit-mode-map "\C-c\C-k" 'po-subedit-abort)
+     po-subedit-mode-map)
+   "Keymap while editing a PO mode entry (or the full PO file).")
++
++(define-derived-mode po-subedit-mode text-mode
++  ;; The mode name is taken from the menu string in po-subedit-mode-menu-layout.
++  "PO-Edit"
++  "PO subedit mode.
++\\{po-subedit-mode-map}"
++  :group 'po
++  (easy-menu-define po-subedit-mode-menu po-subedit-mode-map ""
++    po-subedit-mode-menu-layout))
++
+ 
+ ;;; Window management.
+ 
+-- 
+2.52.0
+
