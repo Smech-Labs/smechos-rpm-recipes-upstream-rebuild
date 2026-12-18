@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/muParser
+branch: rawhide
+commit: 3c1fbf1f84c4bf3df8b3a322c28c28451b2ad3b6
+committed: 2026-07-16T09:07:55+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
