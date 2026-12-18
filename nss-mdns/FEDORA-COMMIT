@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/nss-mdns
+branch: rawhide
+commit: d228810eb1891be7547f28ce245d6fe999c004f6
+committed: 2026-07-16T09:44:31+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
