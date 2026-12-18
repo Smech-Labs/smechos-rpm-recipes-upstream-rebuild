@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/baloo-widgets
+branch: rawhide
+commit: 1cf59845bcb454e6d3976b01ea3db07f7a24d2fb
+committed: 2026-12-09T18:32:17-05:00
+subject: 26.12.0
