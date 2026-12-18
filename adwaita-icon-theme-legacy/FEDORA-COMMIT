@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/adwaita-icon-theme-legacy
+branch: rawhide
+commit: 438bbb4531b3233a5d58b57549e4af67909b042b
+committed: 2026-07-15T19:14:37+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
