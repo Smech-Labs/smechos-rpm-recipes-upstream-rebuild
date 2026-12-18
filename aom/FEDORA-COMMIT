@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/aom
+branch: rawhide
+commit: bcd3ed7374788ea38e4067581600e4de63344077
+committed: 2026-11-03T22:30:10+01:00
+subject: Update to version 3.15.3; Fixes RHBZ#2564338
