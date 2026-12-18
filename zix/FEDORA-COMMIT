@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/zix
+branch: rawhide
+commit: 1a8fd15a00c730abe3a55ad5b3eac070b7057545
+committed: 2026-11-21T15:02:28+01:00
+subject: Update to 0.8.2
