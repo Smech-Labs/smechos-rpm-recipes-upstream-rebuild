@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/unixODBC
+branch: rawhide
+commit: 0a5cad1351484bf7b60c01b685bf486cbf9c0896
+committed: 2026-11-03T15:54:33-05:00
+subject: Fix odbcinst-generate for flatpaks
