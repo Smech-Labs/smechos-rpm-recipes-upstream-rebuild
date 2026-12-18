@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/fuse3
+branch: rawhide
+commit: 23a2264a45de15e362b5b3134fa0d55a214ed1a9
+committed: 2026-09-17T23:39:00+02:00
+subject: 3.18.3
