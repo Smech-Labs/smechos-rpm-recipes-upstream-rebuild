@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libvisual
+branch: rawhide
+commit: ac34b4b7caed8a79f9855cb0507a68953133251c
+committed: 2026-01-16T19:45:26+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_44_Mass_Rebuild
