@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libproxy
+branch: rawhide
+commit: c632ddeb9fe2cf050db735518b0998dd3c24915e
+committed: 2026-07-16T06:33:45+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
