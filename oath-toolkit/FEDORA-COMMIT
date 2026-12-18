@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/oath-toolkit
+branch: rawhide
+commit: ecd6e9496f01ed5ddbfa7a247d29a7a0dd2a43fb
+committed: 2026-11-05T18:32:15+01:00
+subject: Verify source signatures with openpgpverify
