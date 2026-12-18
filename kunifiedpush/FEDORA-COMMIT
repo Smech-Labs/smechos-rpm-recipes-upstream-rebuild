@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/kunifiedpush
+branch: rawhide
+commit: fc1f05af875c5fea9fdb88baf57dd793d2cc437f
+committed: 2026-12-09T18:52:23-05:00
+subject: 26.12.0
