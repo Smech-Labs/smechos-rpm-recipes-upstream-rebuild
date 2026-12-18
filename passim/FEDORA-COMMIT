@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/passim
+branch: rawhide
+commit: b4e423dbba37e3611f00e12ee5beeba6f21c31fb
+committed: 2026-11-10T14:01:13+00:00
+subject: New upstream release
