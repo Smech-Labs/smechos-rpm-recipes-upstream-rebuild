@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/gzip
+branch: rawhide
+commit: 484fc32523629f031b34b673c45ffa64970d757a
+committed: 2026-10-07T12:13:39+02:00
+subject: Rebase to version 1.15
