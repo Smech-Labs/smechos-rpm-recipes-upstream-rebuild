@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/qt6-qtdeclarative
+branch: rawhide
+commit: 3e7b68d655a4f3a17882f8f8acc7ac60186865cf
+committed: 2026-12-07T10:53:28+01:00
+subject: Drop unused patch
