@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/perl-URI
+branch: rawhide
+commit: d6f98f7cf53c63dbb2c324881fde118e20947d24
+committed: 2026-10-21T23:14:58+02:00
+subject: Add rpmlint rules
