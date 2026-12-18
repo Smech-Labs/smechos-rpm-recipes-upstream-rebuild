@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/clinfo
+branch: rawhide
+commit: 92f4f462b66936e58320681308b12a17103efd85
+committed: 2026-09-26T11:05:02+00:00
+subject: Update to 3.1.26.09.26 upstream release
