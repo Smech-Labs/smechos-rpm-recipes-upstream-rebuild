@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/flatpak-kcm
+branch: rawhide
+commit: 1ea25d0ec077900063e87dc85d08c58393969433
+committed: 2026-12-01T18:32:37-05:00
+subject: 6.8.4
