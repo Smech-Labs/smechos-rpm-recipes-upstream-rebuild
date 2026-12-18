@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/langpacks
+branch: rawhide
+commit: b7ed1ad6156dce8e2e546d4b8337ff5cbbb05111
+committed: 2026-11-23T15:20:39+09:00
+subject: langpacks-fonts-ar, langpacks-fonts-he, langpacks-fonts-ur: Add cascadia-mono-fonts as default monospace.
