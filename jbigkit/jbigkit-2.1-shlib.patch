@@ -1,0 +1,174 @@
+diff --git a/Makefile b/Makefile
+index 79f7ba5..398d910 100644
+--- a/Makefile
++++ b/Makefile
+@@ -4,25 +4,26 @@
+ CC = gcc
+ 
+ # Options for the compiler: A high optimization level is suggested
+-CFLAGS = -O2 -W
++CFLAGS = $(RPM_OPT_FLAGS) -W -Wno-unused-result
+ # CFLAGS = -O -g -W -Wall -ansi -pedantic # -DDEBUG
+ 
+ export CC CFLAGS
+ 
+ VERSION=2.2
++export VERSION
+ 
+ all: lib pbm
+ 	@echo "Enter 'make test' in order to start some automatic tests."
+ 
+ lib:
+-	cd libjbig && $(MAKE) -e
++	make -C libjbig
+ 
+ pbm: lib
+-	cd pbmtools && $(MAKE) -e
++	make -C pbmtools
+ 
+ test: lib pbm
+-	cd libjbig  && $(MAKE) test
+-	cd pbmtools && $(MAKE) test
++	LD_LIBRARY_PATH=`pwd`/libjbig make -C libjbig test
++	LD_LIBRARY_PATH=`pwd`/libjbig make -C pbmtools test
+ 
+ analyze:
+ 	cd libjbig  && $(MAKE) analyze
+@@ -30,8 +31,8 @@ analyze:
+ 
+ clean:
+ 	rm -f *~ core
+-	cd libjbig  && $(MAKE) clean
+-	cd pbmtools && $(MAKE) clean
++	make -C libjbig clean
++	make -C pbmtools clean
+ 
+ distribution:
+ 	rm -rf jbigkit-$(VERSION)
+diff --git a/libjbig/Makefile b/libjbig/Makefile
+index 10362bc..c841cf4 100644
+--- a/libjbig/Makefile
++++ b/libjbig/Makefile
+@@ -4,29 +4,30 @@
+ CC = gcc
+ 
+ # Options for the compiler: A high optimization level is suggested
+-CFLAGS = -g -O -W -Wall -ansi -pedantic # --coverage
++CFLAGS = $(RPM_OPT_FLAGS) -W -Wall -ansi -pedantic # --coverage
++PICFLAGS := -fPIC -DPIC
+ 
+-all: libjbig.a libjbig85.a tstcodec tstcodec85 tstjoint
++all: libjbig.so.$(VERSION) tstcodec tstcodec85 tstjoint
+ 
+-tstcodec: tstcodec.o jbig.o jbig_ar.o
+-	$(CC) $(LDFLAGS) $(CFLAGS) -o tstcodec tstcodec.o jbig.o jbig_ar.o
++tstcodec: tstcodec.o libjbig.so
++	$(CC) $(LDFLAGS) $(CFLAGS) -o tstcodec $< -L. -ljbig
+ 
+-tstcodec85: tstcodec85.o jbig85.o jbig_ar.o
+-	$(CC) $(LDFLAGS) $(CFLAGS) -o tstcodec85 tstcodec85.o jbig85.o jbig_ar.o
++tstcodec85: tstcodec85.o libjbig85.so
++	$(CC) $(LDFLAGS) $(CFLAGS) -o tstcodec85 $< -L. -ljbig85
+ 
+-tstjoint: tstjoint.o jbig.o jbig85.o jbig_ar.o
+-	$(CC) $(LDFLAGS) $(CFLAGS) -o tstjoint \
+-	  tstjoint.o jbig.o jbig85.o jbig_ar.o
++tstjoint: tstjoint.o libjbig.so libjbig85.so
++	$(CC) $(LDFLAGS) $(CFLAGS) -o tstjoint $< -L. -ljbig -ljbig85
+ 
+-libjbig.a: jbig.o jbig_ar.o
+-	rm -f libjbig.a
+-	ar rc libjbig.a jbig.o jbig_ar.o
+-	-ranlib libjbig.a
++%.so: %.so.$(VERSION)
++	ln -sf $< $@
+ 
+-libjbig85.a: jbig85.o jbig_ar.o
+-	rm -f libjbig85.a
+-	ar rc libjbig85.a jbig85.o jbig_ar.o
+-	-ranlib libjbig85.a
++libjbig.so.$(VERSION): jbig.o jbig_ar.o
++	$(CC) $(LDFLAGS) $(CFLAGS) -shared -Wl,-soname,$@ -o $@ $^
++
++libjbig85.so.$(VERSION): jbig85.o jbig_ar.o
++	$(CC) $(LDFLAGS) $(CFLAGS) -shared -Wl,-soname,$@ -o $@ $^
++
++jbig.o jbig85.o jbig_ar.o: CFLAGS += $(PICFLAGS)
+ 
+ jbig.o: jbig.c jbig.h jbig_ar.h
+ jbig85.o: jbig85.c jbig85.h jbig_ar.h
+@@ -47,12 +48,12 @@ analyze:
+ 	clang --analyze *.c
+ 
+ test: tstcodec tstcodec85 tstjoint
+-	./tstcodec
+-	./tstcodec85
+-	./tstjoint
++	LD_LIBRARY_PATH=`pwd` ./tstcodec
++	LD_LIBRARY_PATH=`pwd` ./tstcodec85
++	LD_LIBRARY_PATH=`pwd` ./tstjoint
+ 
+ t82test.pbm: tstcodec
+-	./tstcodec $@
++	LD_LIBRARY_PATH=`pwd` ./tstcodec $@
+ 
+ clean:
+ 	rm -f *.o *.gcda *.gcno *.gcov *.plist *~ core gmon.out dbg_d\=??.pbm
+diff --git a/pbmtools/Makefile b/pbmtools/Makefile
+index 16285e0..0802bb8 100644
+--- a/pbmtools/Makefile
++++ b/pbmtools/Makefile
+@@ -6,28 +6,28 @@
+ CC = gcc
+ 
+ # Options for the compiler
+-CFLAGS = -g -O -W -Wall -ansi -pedantic # --coverage
++CFLAGS = $(RPM_OPT_FLAGS) -W -Wall -ansi -pedantic # --coverage
+ CPPFLAGS = -I../libjbig
+-LDFLAGS = -L../libjbig
++LDFLAGS = -L../libjbig $(RPM_LD_FLAGS)
+ 
+ .PHONY: txt pdf test test82 test85 clean
+ 
+-all: pbmtojbg jbgtopbm pbmtojbg85 jbgtopbm85 txt
++all: pbmtojbg jbgtopbm pbmtojbg85 jbgtopbm85 # txt
+ 
+ txt: pbmtojbg.txt jbgtopbm.txt pbm.txt pgm.txt
+ 
+ pdf: pbmtojbg.pdf jbgtopbm.pdf pbm.pdf pgm.pdf
+ 
+-pbmtojbg: pbmtojbg.o ../libjbig/libjbig.a
++pbmtojbg: pbmtojbg.o ../libjbig/libjbig.so
+ 	$(CC) $(LDFLAGS) $(CFLAGS) -o pbmtojbg pbmtojbg.o -ljbig
+ 
+-jbgtopbm: jbgtopbm.o ../libjbig/libjbig.a
++jbgtopbm: jbgtopbm.o ../libjbig/libjbig.so
+ 	$(CC) $(LDFLAGS) $(CFLAGS) -o jbgtopbm jbgtopbm.o -ljbig
+ 
+-pbmtojbg85: pbmtojbg85.o ../libjbig/libjbig85.a
++pbmtojbg85: pbmtojbg85.o ../libjbig/libjbig85.so
+ 	$(CC) $(LDFLAGS) $(CFLAGS) -o pbmtojbg85 pbmtojbg85.o -ljbig85
+ 
+-jbgtopbm85: jbgtopbm85.o ../libjbig/libjbig85.a
++jbgtopbm85: jbgtopbm85.o ../libjbig/libjbig85.so
+ 	$(CC) $(LDFLAGS) $(CFLAGS) -o jbgtopbm85 jbgtopbm85.o -ljbig85
+ 
+ jbgtopbm.o: jbgtopbm.c ../libjbig/jbig.h
+@@ -35,13 +35,13 @@ pbmtojbg.o: pbmtojbg.c ../libjbig/jbig.h
+ jbgtopbm85.o: jbgtopbm85.c ../libjbig/jbig85.h
+ pbmtojbg85.o: pbmtojbg85.c ../libjbig/jbig85.h
+ 
+-../libjbig/libjbig.a: ../libjbig/jbig.c ../libjbig/jbig.h \
++../libjbig/libjbig.so: ../libjbig/jbig.c ../libjbig/jbig.h \
+ 	../libjbig/jbig_ar.c ../libjbig/jbig_ar.h
+-	$(MAKE) -C ../libjbig libjbig.a
++	$(MAKE) -C ../libjbig libjbig.so
+ 
+-../libjbig/libjbig85.a: ../libjbig/jbig85.c ../libjbig/jbig85.h \
++../libjbig/libjbig85.so: ../libjbig/jbig85.c ../libjbig/jbig85.h \
+ 	../libjbig/jbig_ar.c ../libjbig/jbig_ar.h
+-	$(MAKE) -C ../libjbig libjbig85.a
++	$(MAKE) -C ../libjbig libjbig85.so
+ 
+ analyze:
+ 	clang $(CPPFLAGS) --analyze *.c

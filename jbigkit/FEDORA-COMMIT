@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/jbigkit
+branch: rawhide
+commit: 6867673453c77c069b578df8c8370932777b1086
+committed: 2026-12-01T10:39:46+01:00
+subject: 2.2 (fedora#2548928)
