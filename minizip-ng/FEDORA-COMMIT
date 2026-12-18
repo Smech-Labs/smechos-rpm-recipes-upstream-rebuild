@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/minizip-ng
+branch: rawhide
+commit: 7095c1c285601461df1cb9feae7edc2f431898d4
+committed: 2026-07-16T08:45:05+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
