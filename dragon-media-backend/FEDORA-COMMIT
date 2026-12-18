@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/dragon-media-backend
+branch: rawhide
+commit: 1f284b6edf22ec974b60603ec2e74240f9546dbc
+committed: 2026-11-16T21:14:00-05:00
+subject: 0.90.0
