@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/graphite2
+branch: rawhide
+commit: 3697c751ad9dd237ca7c9040baed7cf6fc728fd7
+committed: 2026-07-20T08:16:32+05:30
+subject: Set CMAKE_POLICY_VERSION_MINIMUM to 3.5 which fixes rawhide FTBFS
