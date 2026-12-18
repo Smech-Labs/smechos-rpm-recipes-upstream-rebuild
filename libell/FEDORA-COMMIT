@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libell
+branch: rawhide
+commit: 4eef73d6390c72617d779cceb4d20063cbbe6dcc
+committed: 2026-07-16T05:56:50+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
