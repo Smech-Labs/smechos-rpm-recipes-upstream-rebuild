@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libspatialite
+branch: rawhide
+commit: 94be6b3ee43f23f0d5e94c70951920895e234fa4
+committed: 2026-09-28T09:19:47+02:00
+subject: Bump
