@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libksane
+branch: rawhide
+commit: 2f45f864848fff34d6555dadde5c2a17513009cc
+committed: 2026-12-09T18:54:24-05:00
+subject: 26.12.0
