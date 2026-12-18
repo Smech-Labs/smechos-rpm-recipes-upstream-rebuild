@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/udisks2
+branch: rawhide
+commit: 8c9abd0bcc023a9bb38b6f22bc210a8b40537cb1
+committed: 2026-12-10T15:55:43+01:00
+subject: Version 2.12.0
