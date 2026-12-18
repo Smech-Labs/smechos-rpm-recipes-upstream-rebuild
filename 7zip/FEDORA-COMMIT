@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/7zip
+branch: rawhide
+commit: 92b6b9d91a33a0684d3fb1834ac6c24c80309206
+committed: 2026-11-16T14:25:05+00:00
+subject: Update to version 26.06; Resolves: rhbz#2568594
