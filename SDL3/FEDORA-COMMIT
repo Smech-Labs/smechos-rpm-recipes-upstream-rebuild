@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/SDL3
+branch: rawhide
+commit: f8c829c88ee04e33bda5f395cea6b3ef108aede1
+committed: 2026-12-02T11:45:39+01:00
+subject: Update to v3.4.22
