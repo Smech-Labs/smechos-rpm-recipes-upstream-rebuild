@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/rust-rav1e
+branch: rawhide
+commit: 56d32cb38ec15b6444d350f2caeb356a25d456d2
+committed: 2026-09-03T12:24:10+02:00
+subject: Rebuild with latest Rust compiler to enable SHSTK support
