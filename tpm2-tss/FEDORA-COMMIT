@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/tpm2-tss
+branch: rawhide
+commit: d16f0e5e600a26006597fcb6e4eb46673480ff92
+committed: 2026-11-27T17:28:22+00:00
+subject: 4.2.3
