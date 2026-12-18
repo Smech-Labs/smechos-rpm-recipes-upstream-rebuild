@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/gupnp-igd
+branch: rawhide
+commit: c5e82144ae7fba58c3369440cfe28dc0e8620c67
+committed: 2026-07-16T03:04:11+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
