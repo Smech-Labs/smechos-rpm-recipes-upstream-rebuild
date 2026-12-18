@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/librttopo
+branch: rawhide
+commit: e594c0547dbbe67ae4f62547f8ee5393408d497e
+committed: 2026-07-16T06:40:14+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
