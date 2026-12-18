@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/neochat
+branch: rawhide
+commit: d6a5362cd306b80c3d3c3cc5f841d717ba031ca0
+committed: 2026-12-09T18:56:12-05:00
+subject: 26.12.0
