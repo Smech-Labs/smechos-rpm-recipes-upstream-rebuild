@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libpfm
+branch: rawhide
+commit: 2049e49fa791f22fa3fcb7b03c5a52208297c5a8
+committed: 2026-10-13T19:54:31-04:00
+subject: 4.14.1-2
