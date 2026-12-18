@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/kde-cli-tools
+branch: rawhide
+commit: 487ecf097c28ca5eebf47a51970e29dd25da3fc2
+committed: 2026-12-08T13:59:19+01:00
+subject: Rebuild (qt6)
