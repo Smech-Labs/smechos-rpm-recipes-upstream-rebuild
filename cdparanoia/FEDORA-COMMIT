@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/cdparanoia
+branch: rawhide
+commit: f74e5e9730dd329fb004942811e9cdb69959771e
+committed: 2026-07-15T20:40:49+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
