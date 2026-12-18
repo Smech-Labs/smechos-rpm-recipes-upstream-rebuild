@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/kf6-kdoctools
+branch: rawhide
+commit: 6aac40f3e8821cb7dfbdc70d7afbb1a1abcccb93
+committed: 2026-12-05T11:04:24-05:00
+subject: 6.33.0
