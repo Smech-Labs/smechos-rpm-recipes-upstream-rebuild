@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/mpg123
+branch: rawhide
+commit: e4e8f13e82bfc69eaff419bfcd9a93ff5a7f6d09
+committed: 2026-07-16T09:02:41+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
