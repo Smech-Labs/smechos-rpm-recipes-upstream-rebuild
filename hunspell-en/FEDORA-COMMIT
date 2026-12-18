@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/hunspell-en
+branch: rawhide
+commit: 04c05f872cff094fb5bf16719a49849797f219b8
+committed: 2026-07-16T03:25:15+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
