@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/gnulib-l10n
+branch: rawhide
+commit: 938561ae15fc715ddfbffa75afaa18f6e52f3f82
+committed: 2026-10-23T17:22:43+02:00
+subject: Verify source signatures with openpgpverify
