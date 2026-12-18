@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/logrotate
+branch: rawhide
+commit: cc90b3134b9e5d9119c934dc65eada11b19ff9c6
+committed: 2026-10-23T16:14:54+02:00
+subject: Verify source signatures with openpgpverify
