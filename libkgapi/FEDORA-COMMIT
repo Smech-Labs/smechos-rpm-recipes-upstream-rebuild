@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libkgapi
+branch: rawhide
+commit: b310a4721873dab518be65df2154bb58a5d32723
+committed: 2026-12-09T18:53:56-05:00
+subject: 26.12.0
