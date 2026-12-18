@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/google-noto-color-emoji-fonts
+branch: rawhide
+commit: 9e3bd172a755ebe32c84cdb9219d9de2c8060376
+committed: 2026-09-21T11:25:22+02:00
+subject: Update to 2.057 for Unicode 18.0.0 support
