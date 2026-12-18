@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/xorg-x11-server-Xwayland
+branch: rawhide
+commit: 4142655a75c34fed55e4e787a69bba8ac9352577
+committed: 2026-12-16T15:11:10+01:00
+subject: xwayland-26.1.0
