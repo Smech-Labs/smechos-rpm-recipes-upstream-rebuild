@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/kmouth
+branch: rawhide
+commit: 8d5649b9148003c8a266213f331f2c22ef8d5420
+committed: 2026-12-09T18:46:23-05:00
+subject: 26.12.0
