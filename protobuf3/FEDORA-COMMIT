@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/protobuf3
+branch: rawhide
+commit: 2686b7340f335b05763d700d5e6b7a6e0a5570a3
+committed: 2026-11-09T18:08:00+01:00
+subject: Clear upgrade path to Fedora 45+ when python3-proto-plus is installed
