@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/bubblewrap
+branch: rawhide
+commit: 2d48c2ff6ea7b5feb7589426f7b0178a8bb4c784
+committed: 2026-10-15T08:59:03+01:00
+subject: Update to 0.13.1 (#2537824)
