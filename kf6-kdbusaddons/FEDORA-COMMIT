@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/kf6-kdbusaddons
+branch: rawhide
+commit: adf068273dca17618b28286520d8e010d8f3441b
+committed: 2026-12-08T10:50:40+01:00
+subject: Rebuild (qt6)
