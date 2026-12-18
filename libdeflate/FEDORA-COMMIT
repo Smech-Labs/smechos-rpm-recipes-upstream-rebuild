@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libdeflate
+branch: rawhide
+commit: 6afa721e2d0cc5bf30ad63999dd31881e7c1a73c
+committed: 2026-12-12T22:16:37+00:00
+subject: Use a targeted patch for test discrepancy on s390x with DFLTCC

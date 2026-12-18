@@ -1,0 +1,37 @@
+From 1afda0f3993dcff8975d8c342c3dfb78a41d53b1 Mon Sep 17 00:00:00 2001
+From: "Benjamin A. Beasley" <code@musicinmybrain.net>
+Date: Sat, 12 Dec 2026 09:15:08 +0000
+Subject: [PATCH] Loosen test expectations on s390x
+
+On z/Architecture, if zlib is zlib-ng-compat, zlib-ng may have been
+built with support for the DFLTCC hardware deflate implementation
+introduced in z15. In this case, the streams accepted differ from those
+accepted by software implementations. See
+https://github.com/zlib-ng/zlib-ng/issues/2578 and
+https://github.com/ebiggers/libdeflate/issues/506.
+
+Suggested by Eric Biggers <ebiggers@google.com> in
+https://github.com/ebiggers/libdeflate/issues/506#issuecomment-7658527818.
+
+Fixes #506.
+---
+ programs/test_invalid_streams.c | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/programs/test_invalid_streams.c b/programs/test_invalid_streams.c
+index 290e740c..224e9097 100644
+--- a/programs/test_invalid_streams.c
++++ b/programs/test_invalid_streams.c
+@@ -88,7 +88,12 @@ assert_decompression_error(const u8 *in, size_t in_nbytes)
+ 	z.next_out = large_out;
+ 	z.avail_out = 16384;
+ 	zres = inflate(&z, Z_FINISH);
++#if defined(__s390x__) || defined(__zarch__) || defined(__SYSC_ZARCH__)
++	/* zlib-ng uses DFLTCC, which accepts some invalid streams. */
++	(void) zres;
++#else
+ 	ASSERT(zres == Z_DATA_ERROR);
++#endif
+ 	inflateEnd(&z);
+ 	free(large_out);
+ }
