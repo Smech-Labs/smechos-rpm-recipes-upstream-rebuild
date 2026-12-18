@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/kdegraphics-mobipocket
+branch: rawhide
+commit: 459739ff8b3cab638f43eec303fd143564d89f65
+committed: 2026-12-09T18:39:28-05:00
+subject: 26.12.0
