@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/dnf5
+branch: rawhide
+commit: edbcc58ef04a1e2c698c8875b524b7f0ddaf0d89
+committed: 2026-12-15T08:49:31+00:00
+subject: Update to 5.4.10.0 upstream release
