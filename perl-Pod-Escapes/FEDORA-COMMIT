@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/perl-Pod-Escapes
+branch: rawhide
+commit: af65a49907c5670ce2c3417d34a5f3d32e340318
+committed: 2026-07-22T12:15:48+02:00
+subject: Increase release to favour standalone package
