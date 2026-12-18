@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/gsm
+branch: rawhide
+commit: 618ebc6a03ca7393ba7b989e3db8928930cca23c
+committed: 2026-07-16T02:52:39+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
