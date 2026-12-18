@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/gupnp
+branch: rawhide
+commit: b5ca73eed097b1067ca2196eceee5cdb6423abec
+committed: 2026-09-10T23:07:04+02:00
+subject: Rebuilt for libxml-2.5.4
