@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/kaccounts-providers
+branch: rawhide
+commit: b95676c02bfef750d3052c7d1465194732667537
+committed: 2026-12-09T18:35:44-05:00
+subject: 26.12.0
