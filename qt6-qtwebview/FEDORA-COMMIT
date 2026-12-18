@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/qt6-qtwebview
+branch: rawhide
+commit: 1f517523ebf21c8d986d33f07a7c75e69ecad2cb
+committed: 2026-12-09T08:11:08-08:00
+subject: Tests are not properly cleaned in EPEL.  Clean manually
