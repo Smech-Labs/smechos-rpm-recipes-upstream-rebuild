@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/xmessage
+branch: rawhide
+commit: 80c8c6d9b4167ef26f2755e01f1cef5ba041155a
+committed: 2026-11-11T19:36:59+00:00
+subject: Slightly better license-expression formatting in the spec file
