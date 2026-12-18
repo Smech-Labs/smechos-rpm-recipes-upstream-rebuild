@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/qt6-qtlocation
+branch: rawhide
+commit: 2197df378dce809e5d87aa5d807d38515e94cda7
+committed: 2026-12-04T11:23:32+01:00
+subject: 6.12.1
