@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libmnl
+branch: rawhide
+commit: 3158ca2c5efb07d43361d711326ca3e2cf99c319
+committed: 2026-10-23T16:50:24+02:00
+subject: Verify source signatures with openpgpverify
