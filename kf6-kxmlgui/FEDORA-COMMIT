@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/kf6-kxmlgui
+branch: rawhide
+commit: c0bc7b9d43edb12260705c1e9da2fb7ba79198e0
+committed: 2026-12-08T10:54:08+01:00
+subject: Rebuild (qt6)
