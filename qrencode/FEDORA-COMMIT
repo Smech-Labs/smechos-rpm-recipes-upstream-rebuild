@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/qrencode
+branch: rawhide
+commit: fcb1ab5bbbdca9e20a2cbb335dcaf9241646d98f
+committed: 2026-10-31T22:23:14+00:00
+subject: Add a build conditional for SDL, default on
