@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/fftw
+branch: rawhide
+commit: 5c2f00701a04df920771732420e2555c9a593a55
+committed: 2026-10-27T11:57:51+01:00
+subject: Rebuilt for mpich-5.0.2
