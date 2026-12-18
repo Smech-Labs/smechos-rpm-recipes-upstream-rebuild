@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/crypto-policies
+branch: rawhide
+commit: e1a065f6cd59b66c724b1f63f38f54ad7be40586
+committed: 2026-12-11T22:21:33+01:00
+subject: Update from upstream (CNSA-1.0, ML-DSA, MLDSA44-ED25519, ...)
