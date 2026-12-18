@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/cups-filters
+branch: rawhide
+commit: e4b52b52769b69d4d51d20dfcc27e8d6f22c0b74
+committed: 2026-11-30T16:16:53+01:00
+subject: rebuilt for cups 2.4.20
