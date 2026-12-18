@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libheif
+branch: rawhide
+commit: 1243608e6de1147809d8c4e36248dd9d579e9bd6
+committed: 2026-10-26T16:15:40+00:00
+subject: Update to 1.23.7 upstream release
