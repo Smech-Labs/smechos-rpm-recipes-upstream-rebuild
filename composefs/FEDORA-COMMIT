@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/composefs
+branch: rawhide
+commit: 1a4ddae43166534edc7fe50e74984f70989b7fe1
+committed: 2026-07-15T21:06:15+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
