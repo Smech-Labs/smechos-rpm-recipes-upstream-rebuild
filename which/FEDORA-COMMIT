@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/which
+branch: rawhide
+commit: b56b75f99156fcc530998bd55998af8908d40ee2
+committed: 2026-12-14T10:13:53+01:00
+subject: rhbz#2585778, Update tp 2.26, fix two low priority bugs found by AI
