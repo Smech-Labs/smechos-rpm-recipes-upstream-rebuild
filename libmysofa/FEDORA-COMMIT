@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libmysofa
+branch: rawhide
+commit: 27111b300b88946ce57287536dd603b7ac3c2689
+committed: 2026-09-11T16:13:35+02:00
+subject: Update to 1.3.5
