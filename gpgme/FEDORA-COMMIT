@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/gpgme
+branch: rawhide
+commit: ee011d7d66161e70d5a049222debd887349cdf92
+committed: 2026-11-23T22:36:57+01:00
+subject: updated to 2.3.1 (#2578026)
