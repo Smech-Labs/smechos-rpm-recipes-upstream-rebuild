@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/console-setup
+branch: rawhide
+commit: 6d172b6332272cf52a87d9f1f512d67992b857a0
+committed: 2026-10-05T11:38:56+02:00
+subject: Update to latest upstream version
