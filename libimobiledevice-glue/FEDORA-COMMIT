@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libimobiledevice-glue
+branch: rawhide
+commit: 20039d6d294bca5e832bf4351db30aea86b462d2
+committed: 2026-07-16T06:10:07+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
