@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/qcoro
+branch: rawhide
+commit: e1ffb07ceb836c0dbfa2bdeebe0a445b27737dc9
+committed: 2026-10-23T09:20:54+02:00
+subject: Rebuild (qt6)
