@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/utf8proc
+branch: rawhide
+commit: f50817db2b8c5c6e5993744829ca48664e676b67
+committed: 2026-07-17T08:18:11+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
