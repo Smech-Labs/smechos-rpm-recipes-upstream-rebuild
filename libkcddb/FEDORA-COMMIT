@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libkcddb
+branch: rawhide
+commit: 264a1da478c7e109740d1a29fbd84d1433c1220a
+committed: 2026-12-09T18:53:14-05:00
+subject: 26.12.0
