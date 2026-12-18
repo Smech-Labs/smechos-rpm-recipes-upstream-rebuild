@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/highway
+branch: rawhide
+commit: 0ab2ff786db0b47aa52da7ca9b3e008f5170e272
+committed: 2026-07-16T03:15:08+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
