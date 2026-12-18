@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/polkit-qt-1
+branch: rawhide
+commit: 5f7eb611626d706d83e7ad57b02ee83c4de7964c
+committed: 2026-07-16T17:31:34+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
