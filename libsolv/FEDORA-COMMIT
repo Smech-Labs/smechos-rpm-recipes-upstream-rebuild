@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libsolv
+branch: rawhide
+commit: 66390bc0ba2c5688d47334e18e2b0685acd6ef4a
+committed: 2026-10-26T11:58:58+01:00
+subject: 0.7.41 bump
