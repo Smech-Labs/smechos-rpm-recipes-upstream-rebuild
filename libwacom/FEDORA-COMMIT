@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libwacom
+branch: rawhide
+commit: 8598dc156e1863991e46bf5ac97c7ad52cb807f9
+committed: 2026-11-30T15:49:12+10:00
+subject: libwacom 2.20.1
