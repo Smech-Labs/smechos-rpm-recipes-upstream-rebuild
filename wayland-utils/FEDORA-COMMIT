@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/wayland-utils
+branch: rawhide
+commit: 1d4f38d576b63f87aee061f4d9ada0b0fbee3b85
+committed: 2026-07-17T08:42:59+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
