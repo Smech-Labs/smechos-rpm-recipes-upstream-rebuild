@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/fonts-rpm-macros
+branch: rawhide
+commit: 3b55ba3659c55926526ecff22b7164d5f73b614b
+committed: 2026-07-15T23:20:37+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
