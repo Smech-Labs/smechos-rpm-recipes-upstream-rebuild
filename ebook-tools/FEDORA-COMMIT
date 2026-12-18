@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/ebook-tools
+branch: rawhide
+commit: 66fa74f10ae60872a6b8957c53d2bc48bbd0f89c
+committed: 2026-09-10T22:32:18+02:00
+subject: Rebuilt for libxml-2.5.4
