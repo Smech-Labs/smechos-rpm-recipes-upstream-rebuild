@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libXfixes
+branch: rawhide
+commit: 88ddb80cc358e3ba5a255e5c5e9c20ba473d9cb0
+committed: 2026-07-16T05:37:55+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
