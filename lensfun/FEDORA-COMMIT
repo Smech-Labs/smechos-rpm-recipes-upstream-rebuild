@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/lensfun
+branch: rawhide
+commit: 2ac7e084ad5f0473b33603ac2cf6efe2fe67e862
+committed: 2026-07-22T11:07:55+02:00
+subject: Rebuilt for Python 3.15.0b4 ABI change
