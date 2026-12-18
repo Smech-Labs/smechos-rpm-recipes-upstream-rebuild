@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/jansson
+branch: rawhide
+commit: 41c8cb98cf0349e94e229d01d965977646f91b41
+committed: 2026-07-16T04:10:17+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
