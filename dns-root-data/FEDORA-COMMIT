@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/dns-root-data
+branch: rawhide
+commit: d3b8743fc9248db14a67207834b216d96949602d
+committed: 2026-07-15T21:53:31+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
