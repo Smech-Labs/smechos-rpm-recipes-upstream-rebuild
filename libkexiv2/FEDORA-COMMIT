@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libkexiv2
+branch: rawhide
+commit: 41a0e859b127d6bfd73feb94ec3b3d1614815faf
+committed: 2026-12-09T18:53:49-05:00
+subject: 26.12.0
