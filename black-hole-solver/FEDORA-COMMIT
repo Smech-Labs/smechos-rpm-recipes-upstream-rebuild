@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/black-hole-solver
+branch: rawhide
+commit: db9d272600874dcac3373a584d6b44d303f414dc
+committed: 2026-07-15T20:13:46+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
