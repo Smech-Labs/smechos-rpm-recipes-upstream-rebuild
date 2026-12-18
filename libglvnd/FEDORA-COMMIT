@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libglvnd
+branch: rawhide
+commit: 8a0f9b02803bc2123387f0bd671d784d72dba6dc
+committed: 2026-07-16T06:04:47+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
