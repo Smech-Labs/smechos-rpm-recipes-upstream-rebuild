@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libkdcraw
+branch: rawhide
+commit: 216e798e51505f0d6954f41e26344c2b8f1e1a67
+committed: 2026-12-09T18:53:21-05:00
+subject: 26.12.0
