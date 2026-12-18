@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/qt6-qtsvg
+branch: rawhide
+commit: 57076949e27d2ca801e72bd524d3a28d619bb7b5
+committed: 2026-12-04T08:02:47+01:00
+subject: 6.12.1
