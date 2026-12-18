@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/liblqr-1
+branch: rawhide
+commit: e2d046aa14fe52f8742884ff0d902031a8f6a0cc
+committed: 2026-07-16T06:18:00+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
