@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/leptonica
+branch: rawhide
+commit: b60407e8091416d24dc860de61147bf24d91e20a
+committed: 2026-07-16T05:33:47+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
