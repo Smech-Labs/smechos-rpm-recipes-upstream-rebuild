@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/twolame
+branch: rawhide
+commit: e129020c2c8e0dbdcb4bd0485ec263a8a34626d0
+committed: 2026-07-17T08:02:42+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
