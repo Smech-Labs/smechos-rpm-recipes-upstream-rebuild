@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libXdmcp
+branch: rawhide
+commit: 88bc51eec4a8c561dcf8af33231b0e5380b81cd6
+committed: 2026-07-21T07:39:51+02:00
+subject: Remove stale 'xmlto' BuildRequires
