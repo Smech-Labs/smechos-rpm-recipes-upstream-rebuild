@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/soundtouch
+branch: rawhide
+commit: 24d56ff3fc69af6ffd0995067994206acc896e1f
+committed: 2026-07-17T06:48:43+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
