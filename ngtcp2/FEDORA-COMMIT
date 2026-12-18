@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/ngtcp2
+branch: rawhide
+commit: 1e43ab6eb4db47e337fb18e1a2b437bd2a043f09
+committed: 2026-12-02T17:51:34+01:00
+subject: Update to 1.26.0 (rhbz#2483614)
