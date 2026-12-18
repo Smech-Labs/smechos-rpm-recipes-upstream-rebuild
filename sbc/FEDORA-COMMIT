@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/sbc
+branch: rawhide
+commit: 56e8396dfbdc470acc16a08ca3d0e57d959ca069
+committed: 2026-11-04T21:14:11+01:00
+subject: Update to v2.2
