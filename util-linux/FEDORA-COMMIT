@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/util-linux
+branch: rawhide
+commit: 6f6fee8a83eb12634280eeb942f23857ad02ade0
+committed: 2026-09-22T11:07:00+02:00
+subject: fix sources upload
