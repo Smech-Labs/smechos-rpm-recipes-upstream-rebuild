@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libXext
+branch: rawhide
+commit: ef20ef23327573efdd7e77cb43e671d8a23ee40e
+committed: 2026-07-21T07:39:51+02:00
+subject: Remove stale 'xmlto' BuildRequires
