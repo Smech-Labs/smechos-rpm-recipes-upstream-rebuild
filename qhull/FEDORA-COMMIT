@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/qhull
+branch: rawhide
+commit: b650f5b051c6d74e288c18efc8e2f69115d86249
+committed: 2026-07-16T22:54:22+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
