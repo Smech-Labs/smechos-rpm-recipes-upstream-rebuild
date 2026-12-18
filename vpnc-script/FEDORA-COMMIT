@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/vpnc-script
+branch: rawhide
+commit: c70c94a2a2ed3e766679c31fb69376801cc3e99c
+committed: 2026-07-17T08:37:57+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
