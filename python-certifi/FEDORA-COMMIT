@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/python-certifi
+branch: rawhide
+commit: 340c718cfcc20b395f499e2dee72c0da852d8be7
+committed: 2026-07-16T18:37:38+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
