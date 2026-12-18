@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libmpcdec
+branch: rawhide
+commit: 074f9da73720e59ca981a29d9f3e06b696a300f8
+committed: 2026-07-16T06:22:34+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
