@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/perl-Text-Tabs+Wrap
+branch: rawhide
+commit: 7b06176ce56086969d0f0958d40a1213bcc6102a
+committed: 2026-07-22T12:18:22+02:00
+subject: Increase release to favour standalone package
