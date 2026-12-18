@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libxml2
+branch: rawhide
+commit: 11d668601290cb1d9c63bd09e2e2342833499b78
+committed: 2026-09-08T22:15:30+02:00
+subject: Update to 2.15.4
