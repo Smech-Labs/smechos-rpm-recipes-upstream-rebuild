@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libksysguard
+branch: rawhide
+commit: 0d20dc3014ef7696eb1754aa559194048839334e
+committed: 2026-12-08T14:02:51+01:00
+subject: Rebuild (qt6)
