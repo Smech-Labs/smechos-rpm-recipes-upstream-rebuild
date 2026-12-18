@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/kdebugsettings
+branch: rawhide
+commit: b429fb4f32fb2add99edf81198800aa336a555eb
+committed: 2026-12-09T18:38:53-05:00
+subject: 26.12.0
