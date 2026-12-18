@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/alsa-sof-firmware
+branch: rawhide
+commit: 692df54204a2d269b9b46f95548c17e6f400e088
+committed: 2026-10-09T15:12:07+02:00
+subject: update to 2026.09.2
