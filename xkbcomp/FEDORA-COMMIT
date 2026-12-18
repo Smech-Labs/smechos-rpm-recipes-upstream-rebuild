@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/xkbcomp
+branch: rawhide
+commit: 074e7f3109a162799dd87d0c4db0ab42aeb62016
+committed: 2026-07-17T09:16:08+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
