@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/tslib
+branch: rawhide
+commit: f0754011463782215317e00bb9ec0d855f673c77
+committed: 2026-07-17T07:58:59+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
