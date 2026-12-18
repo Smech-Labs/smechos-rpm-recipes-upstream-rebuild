@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/xeve
+branch: rawhide
+commit: 421675daded696e402b5a0b24183926bbbe759c1
+committed: 2026-10-15T21:54:36+02:00
+subject: Update to 0.7.1
