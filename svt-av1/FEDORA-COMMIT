@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/svt-av1
+branch: rawhide
+commit: 3bd2f2956b03ad829ad31360c1ea282a100c6d4c
+committed: 2026-07-17T07:12:43+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
