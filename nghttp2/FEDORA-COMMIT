@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/nghttp2
+branch: rawhide
+commit: fe07cbd6f9d1322c1cc6a5b7b5edab2c23e70b46
+committed: 2026-12-03T10:19:20+01:00
+subject: Update to 1.71.0 upstream release
