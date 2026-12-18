@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/redhat-menus
+branch: rawhide
+commit: 35c5e292ea3f383bc1352fed244ae8e53c7f50d2
+committed: 2026-07-16T23:22:26+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
