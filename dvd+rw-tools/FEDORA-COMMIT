@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/dvd+rw-tools
+branch: rawhide
+commit: 814742563aa9012e09f115ce8e56e4f8be67d9c9
+committed: 2026-07-15T22:07:12+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
