@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libverto
+branch: rawhide
+commit: 1039dfcfd68d06cddf0e046b080db19ee218e88b
+committed: 2026-07-16T06:55:22+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
