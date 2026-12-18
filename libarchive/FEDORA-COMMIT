@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libarchive
+branch: rawhide
+commit: a8cfe7b27ca28896432ba7aac3ddc9aba32966ca
+committed: 2026-09-10T23:23:24+02:00
+subject: Rebuilt for libxml-2.5.4
