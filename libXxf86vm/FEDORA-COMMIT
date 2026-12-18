@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libXxf86vm
+branch: rawhide
+commit: fde017f2a0b81cac619d4c5f7c1d9bc8e24a1f26
+committed: 2026-07-16T05:39:54+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
