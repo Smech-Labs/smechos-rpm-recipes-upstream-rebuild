@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/cpio
+branch: rawhide
+commit: 71eb8b05f5018ca52f1e6d25d54b9d54f93349cd
+committed: 2026-07-15T21:15:54+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
