@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/kernel
+branch: rawhide
+commit: 12c7045b6e54430bcc80173d9dbd099fda9d3eaf
+committed: 2026-12-17T12:59:49-07:00
+subject: kernel-7.4.0-0.rc7.261217gdb76e4b3b62c.56
