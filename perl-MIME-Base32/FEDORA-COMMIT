@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/perl-MIME-Base32
+branch: rawhide
+commit: 79f574e7a739571b917a601ac5b4b7e8a4433e2f
+committed: 2026-07-16T13:47:23+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
