@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/setxkbmap
+branch: rawhide
+commit: 976b5d5836130e9e66333548696a6027e6803845
+committed: 2026-07-17T06:26:11+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
