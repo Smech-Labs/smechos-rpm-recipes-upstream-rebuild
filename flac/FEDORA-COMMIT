@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/flac
+branch: rawhide
+commit: 9cb8ed95975bc75c61297219495c4eafa66f3cff
+committed: 2026-07-15T23:12:24+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
