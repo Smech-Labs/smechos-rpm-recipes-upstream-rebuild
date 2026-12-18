@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/librabbitmq
+branch: rawhide
+commit: 88f340b7d4c3976a22225c44985b84b52d1d0d25
+committed: 2026-10-13T07:34:59+02:00
+subject: v0.18.1
