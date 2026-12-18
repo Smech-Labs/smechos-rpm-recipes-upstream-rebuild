@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libbs2b
+branch: rawhide
+commit: f8321fe1ddd71f7d23f745e9a04ac5c9b2125040
+committed: 2026-09-22T19:56:46+02:00
+subject: some spec improvements; no need to trigger new release on this, let it be ready for the future
