@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/lz4
+branch: rawhide
+commit: e5d5e4874c2c2bf1359759ccf4f7720a156653f0
+committed: 2026-07-16T07:41:46+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
