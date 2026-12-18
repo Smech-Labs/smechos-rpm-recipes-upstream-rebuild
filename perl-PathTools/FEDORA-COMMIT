@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/perl-PathTools
+branch: rawhide
+commit: 6b51ed2a74b86848e138e8eee070232f99744cca
+committed: 2026-07-22T12:14:42+02:00
+subject: Increase release to favour standalone package
