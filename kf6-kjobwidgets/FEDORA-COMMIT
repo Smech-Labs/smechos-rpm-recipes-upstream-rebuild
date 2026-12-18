@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/kf6-kjobwidgets
+branch: rawhide
+commit: c3eb2d8d5f41fc9857539e5415e9889557ca498f
+committed: 2026-12-08T10:52:49+01:00
+subject: Rebuild (qt6)
