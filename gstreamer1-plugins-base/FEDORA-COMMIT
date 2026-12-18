@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/gstreamer1-plugins-base
+branch: rawhide
+commit: 0413fecac88fdfa917d5a63354877cf662377940
+committed: 2026-12-11T09:34:11-06:00
+subject: 1.28.10
