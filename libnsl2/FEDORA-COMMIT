@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libnsl2
+branch: rawhide
+commit: d09a74c5b3d7017ad5aeaf7d7b9c67bd34a06de1
+committed: 2026-07-16T06:26:29+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
