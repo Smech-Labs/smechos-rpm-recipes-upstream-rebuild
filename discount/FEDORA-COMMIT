@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/discount
+branch: rawhide
+commit: 4279deecfcf0058f68873035ad301accab641cd0
+committed: 2026-07-15T21:48:52+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
