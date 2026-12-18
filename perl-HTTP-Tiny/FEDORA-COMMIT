@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/perl-HTTP-Tiny
+branch: rawhide
+commit: bafabdcb88de356c64b42a2b89219e810f65af3f
+committed: 2026-07-23T16:52:32+02:00
+subject: Perl 5.44 re-rebuild of bootstrapped packages
