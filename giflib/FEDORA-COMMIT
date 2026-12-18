@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/giflib
+branch: rawhide
+commit: 13450190bbb53b665d49d087e9db8105d9aea6cb
+committed: 2026-07-21T07:41:43+02:00
+subject: Remove stale 'xmlto' BuildRequires
