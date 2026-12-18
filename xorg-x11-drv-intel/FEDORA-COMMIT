@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/xorg-x11-drv-intel
+branch: rawhide
+commit: 11116b6ed74746ba70f9a5408f69240bb3dec2fa
+committed: 2026-07-17T09:21:53+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
