@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/nettle3.10
+branch: rawhide
+commit: 1d94c943c6e62d5479a06245e03ddd240e557400
+committed: 2026-07-27T15:48:28+09:00
+subject: Disable building documentation
