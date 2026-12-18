@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/usb_modeswitch
+branch: rawhide
+commit: d1134f50580081fdd195ea5c9ab24dac6b59f2d9
+committed: 2026-07-17T08:15:41+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
