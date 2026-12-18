@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libxcrypt
+branch: rawhide
+commit: f0022412f16a8ee4665a223cc905eb2dc195c351
+committed: 2026-11-25T11:23:03+01:00
+subject: Verify source signatures with openpgpverify
