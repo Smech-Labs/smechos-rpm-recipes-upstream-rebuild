@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/perl-Term-ANSIColor
+branch: rawhide
+commit: 46754f69e3c1656028d91df5a375f12f167dac60
+committed: 2026-07-23T16:17:53+02:00
+subject: Perl 5.44 re-rebuild of bootstrapped packages
