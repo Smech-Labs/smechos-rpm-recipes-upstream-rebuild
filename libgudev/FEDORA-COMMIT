@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libgudev
+branch: rawhide
+commit: db70f707394233746755c2ed864adc361548f74d
+committed: 2026-07-16T06:06:57+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
