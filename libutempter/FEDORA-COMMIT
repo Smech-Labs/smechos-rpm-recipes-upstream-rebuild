@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libutempter
+branch: rawhide
+commit: 8cd2cefb9ef87574da6fbe925fcd1b7ccd391506
+committed: 2026-07-16T06:54:24+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
