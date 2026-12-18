@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/lcms2
+branch: rawhide
+commit: c0f033adc3aa403736a7d6f9cf2f371fc3803883
+committed: 2026-07-16T05:31:35+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
