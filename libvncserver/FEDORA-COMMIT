@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libvncserver
+branch: rawhide
+commit: bee80f03c3bd74d0a0df15e0feb501d54f935b35
+committed: 2026-09-03T22:08:25+02:00
+subject: Rebuilt for FFmpeg 9
