@@ -1,0 +1,40 @@
+From 92a1b1984e2728fe59c0aedba95fab868e8a26af Mon Sep 17 00:00:00 2001
+From: Yuanxiang Shi <shiyuanx12@connect.hku.hk>
+Date: Wed, 18 Nov 2026 09:57:49 +0800
+Subject: [PATCH] ibacm: bound the resolve_data index against the array
+ capacity
+
+The loop in acm_svr_verify_resolve() walks the resolve request's
+destination entries and writes resolve_data[i] without checking i
+against the array's capacity (ACM_MSG_DATA_LENGTH / ACM_MSG_EP_LENGTH).
+A crafted request with hdr.length exceeding the array capacity writes
+72 bytes per excess entry past the heap-allocated acm_msg.
+
+Bound i before the resolve_data access in the src_out branch.
+
+Verified: the in-bounds control (7 entries) still resolves normally;
+the crafted request (8 entries) now returns ACM_STATUS_ESRCADDR
+cleanly instead of corrupting the heap.
+
+Co-Authored-By: Claude Code <noreply@anthropic.com>
+Signed-off-by: Yuanxiang Shi <shiyuanx12@connect.hku.hk>
+---
+ ibacm/src/acm.c | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/ibacm/src/acm.c b/ibacm/src/acm.c
+index f13617c40..066630835 100644
+--- a/ibacm/src/acm.c
++++ b/ibacm/src/acm.c
+@@ -1044,6 +1044,8 @@ static uint8_t acm_svr_verify_resolve(struct acm_msg *msg)
+ 	}
+ 
+ 	if (msg->hdr.src_out) {
++		if (i >= ACM_MSG_DATA_LENGTH / ACM_MSG_EP_LENGTH)
++			return ACM_STATUS_ESRCADDR;
+ 		msg->hdr.src_index = i;
+ 		memset(&msg->resolve_data[i], 0, sizeof(struct acm_ep_addr_data));
+ 	}
+-- 
+2.56.1
+

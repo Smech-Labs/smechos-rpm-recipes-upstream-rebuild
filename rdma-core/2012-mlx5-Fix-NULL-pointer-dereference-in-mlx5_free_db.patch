@@ -1,0 +1,65 @@
+From 435561c0338f13871e7fbb2703b611bd0f3b0568 Mon Sep 17 00:00:00 2001
+From: Sue Miller <susan.miller@hpe.com>
+Date: Mon, 16 Nov 2026 10:18:32 +0000
+Subject: [PATCH] mlx5: Fix NULL pointer dereference in mlx5_free_db()
+
+QPs returned by ibv_open_qp() (XRC target QPs) are allocated in
+mlx5_open_qp() with calloc() and never get a userspace doorbell
+record, so qp->db is NULL. When such a QP is destroyed,
+mlx5_destroy_qp() calls mlx5_free_db() with db == NULL.
+
+Before the dbrec bookkeeping was converted from a linked list to a
+cl_qmap, the lookup loop simply failed to find a matching page and
+the function returned without doing anything:
+
+	for (page = context->db_list; page; page = page->next)
+		if (((uintptr_t) db & ~(ps - 1)) == (uintptr_t) page->buf.buf)
+			break;
+
+	if (!page)
+		goto out;
+
+The cl_qmap conversion removed that "not found" path. cl_qmap_get()
+returns the map end sentinel for a NULL db, which is only checked by
+an assert(). In release builds (NDEBUG) the assert is compiled out,
+container_of() turns the sentinel into a bogus page pointer, and the
+subsequent write to page->free[] faults:
+
+	item = cl_qmap_get(&context->dbr_map, (uintptr_t) db & ~(ps - 1));
+	assert(item != cl_qmap_end(&context->dbr_map));
+	page = (container_of(item, struct mlx5_db_page, cl_map));
+	i = ((void *) db - page->buf.ibv_buf.addr) / context->cache_line_size;
+	page->free[i / (8 * sizeof(long))] |= 1UL << (i % (8 * sizeof(long)));
+
+This crashes with SIGSEGV during connection teardown of libfabric
+verbs;ofi_rxm workloads using XRC (FI_VERBS_PREFER_XRC=1,
+FI_OFI_RXM_USE_SRX=1), where XRC target QPs opened with ibv_open_qp()
+are destroyed on the passive side.
+
+Restore the old behaviour by returning early when db is NULL, before
+taking the map lock.
+
+Fixes: eb01f4664bf2 ("mlx5: Optimize dbrec data structure")
+Signed-off-by: Sue Miller <susan.miller@hpe.com>
+---
+ providers/mlx5/dbrec.c | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/providers/mlx5/dbrec.c b/providers/mlx5/dbrec.c
+index ae99cd94d..bb7d8906b 100644
+--- a/providers/mlx5/dbrec.c
++++ b/providers/mlx5/dbrec.c
+@@ -178,6 +178,10 @@ void mlx5_free_db(struct mlx5_context *context, __be32 *db, struct ibv_pd *pd,
+ 		return;
+ 	}
+ 
++	/* Opened XRC target QPs have no userspace doorbell record. */
++	if (!db)
++		return;
++
+ 	pthread_mutex_lock(&context->dbr_map_mutex);
+ 
+ 	item = cl_qmap_get(&context->dbr_map, (uintptr_t) db & ~(ps - 1));
+-- 
+2.56.1
+

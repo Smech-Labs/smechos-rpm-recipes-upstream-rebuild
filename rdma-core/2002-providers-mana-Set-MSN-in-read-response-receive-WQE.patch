@@ -1,0 +1,59 @@
+From a49b74237f540d72a48e3f3b16098c2b1373e62a Mon Sep 17 00:00:00 2001
+From: Konstantin Taranov <kotaranov@microsoft.com>
+Date: Mon, 3 Aug 2026 14:41:08 +0000
+Subject: [PATCH] providers/mana: Set MSN in read response receive WQE
+
+Size the requester receive queue for the configured outstanding reads.
+Set the message sequence number in each receive WQE posted for an RDMA
+read response.
+
+Signed-off-by: Konstantin Taranov <kotaranov@microsoft.com>
+---
+ providers/mana/gdma.h | 2 +-
+ providers/mana/qp.c   | 3 ++-
+ providers/mana/wr.c   | 1 +
+ 3 files changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/providers/mana/gdma.h b/providers/mana/gdma.h
+index 1f797c7d3..0c1dd8320 100644
+--- a/providers/mana/gdma.h
++++ b/providers/mana/gdma.h
+@@ -68,7 +68,7 @@ struct gdma_sge {
+ struct rdma_recv_oob {
+ 	uint32_t psn_start:24;
+ 	uint32_t reserved1:8;
+-	uint32_t psn_range:24;
++	uint32_t msn:24;
+ 	uint32_t reserved2:8;
+ }; /* HW DATA */
+ 
+diff --git a/providers/mana/qp.c b/providers/mana/qp.c
+index 876a70f17..94f9dff4b 100644
+--- a/providers/mana/qp.c
++++ b/providers/mana/qp.c
+@@ -231,8 +231,9 @@ static uint32_t get_queue_size(struct ibv_qp_init_attr *attr, enum user_queue_ty
+ 			size = align_hw_size(MANA_PAGE_SIZE);
+ 		break;
+ 	case USER_RNIC_RECV_QUEUE_REQUESTER:
++		sges = max(1U, attr->cap.max_send_sge);
+ 		if (attr->qp_type == IBV_QPT_RC)
+-			size = align_hw_size(MANA_PAGE_SIZE);
++			size = align_hw_size(attr->cap.max_send_wr * get_wqe_size(sges));
+ 		break;
+ 	case USER_RNIC_RECV_QUEUE_RESPONDER:
+ 		/* WQE must have at least one SGE */
+diff --git a/providers/mana/wr.c b/providers/mana/wr.c
+index 01067b11d..3ea394151 100644
+--- a/providers/mana/wr.c
++++ b/providers/mana/wr.c
+@@ -299,6 +299,7 @@ mana_ib_post_send_request(struct mana_qp *qp, struct ibv_send_wr *wr,
+ 		struct rdma_recv_oob recv_oob = {0};
+ 
+ 		recv_oob.psn_start = qp->sq_psn;
++		recv_oob.msn = qp->sq_ssn;
+ 		ret = gdma_post_rq_wqe(mana_ib_get_rreq(qp), wr->sg_list,
+ 				       &recv_oob, num_sge, GDMA_WORK_REQ_CHECK_SN, &gdma_wqe);
+ 		if (ret) {
+-- 
+2.56.1
+

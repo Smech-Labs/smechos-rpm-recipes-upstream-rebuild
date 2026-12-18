@@ -1,0 +1,45 @@
+From 7ecb0dffb5f1dfb6a3e8ff5f41405095dd3cec6d Mon Sep 17 00:00:00 2001
+From: Jacob Moroni <jmoroni@google.com>
+Date: Mon, 9 Nov 2026 21:08:25 +0000
+Subject: [PATCH] providers/irdma: Release SRQ slots during CQ scrub
+
+When the CQ is scrubbed during QP destroy, any unpolled SRQ
+completions are invalidated, which causes those SRQ slots to
+be leaked because the SRQ tail only advances when completions
+are polled.
+
+Fix this by releasing the SRQ slots whenever an SRQ CQE is scrubbed
+during QP destroy as well as during the small window prior to CQ
+scrub where the QP is marked as "destroy_pending".
+
+In practice, the leak only matters if a consumer posts new buffers
+to replace the ones tied to the discarded completions, but releasing
+the slots keeps the driver's SRQ accounting correct.
+
+Fixes: 32c9f6947cdd ("providers/irdma: Add SRQ support")
+Signed-off-by: Jacob Moroni <jmoroni@google.com>
+---
+ providers/irdma/uk.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/providers/irdma/uk.c b/providers/irdma/uk.c
+index ea67d103b..dc863a491 100644
+--- a/providers/irdma/uk.c
++++ b/providers/irdma/uk.c
+@@ -1913,8 +1913,12 @@ void irdma_uk_clean_cq(struct irdma_qp_uk *qp, struct irdma_cq_uk *cq)
+ 
+ 		if (cq->avoid_mem_cflct && FIELD_GET(IRDMA_CQ_SRQ, qword3)) {
+ 			get_64bit_val(cqe, 40, &comp_ctx);
+-			if ((struct irdma_qp_uk *)(uintptr_t)comp_ctx == qp)
++			if ((struct irdma_qp_uk *)(uintptr_t)comp_ctx == qp) {
++				if (qp->srq_uk &&
++				    FIELD_GET(IRDMA_CQ_SQ, qword3) == IRDMA_CQE_QTYPE_RQ)
++					irdma_srq_release_wqe(qp->srq_uk);
+ 				set_64bit_val(cqe, 40, 0);
++			}
+ 		} else {
+ 			get_64bit_val(cqe, 8, &comp_ctx);
+ 			if ((struct irdma_qp_uk *)(uintptr_t)comp_ctx == qp)
+-- 
+2.56.1
+

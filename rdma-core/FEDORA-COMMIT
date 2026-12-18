@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/rdma-core
+branch: rawhide
+commit: 22dfdecbc1defc4a37589c43b16d4d92c73be124
+committed: 2026-12-14T20:24:01+01:00
+subject: Split pull request patch files into single commits

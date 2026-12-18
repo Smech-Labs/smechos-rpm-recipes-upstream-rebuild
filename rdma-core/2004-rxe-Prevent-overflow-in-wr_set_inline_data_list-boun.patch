@@ -1,0 +1,54 @@
+From fc07a90f173538484d0ed68c47f96e1ab297ceb7 Mon Sep 17 00:00:00 2001
+From: Li Bingzhuo <lbz2770828522@gmail.com>
+Date: Sun, 4 Oct 2026 21:15:24 +0800
+Subject: [PATCH] rxe: Prevent overflow in wr_set_inline_data_list() bound
+ check
+
+wr_set_inline_data_list() accumulates the length of the caller's buffers
+and compares the running total against the send queue's inline limit:
+
+    while (num_buf--) {
+        length = buf_list->length;
+
+        if (tot_length + length > qp->sq.max_inline) {
+            qp->err = ENOSPC;
+            return;
+        }
+
+        memcpy(data, buf_list->addr, length);
+
+        tot_length += length;
+
+Both operands are size_t and both are caller controlled, so the addition in
+the comparison can wrap.  A first buffer that leaves tot_length non-zero
+followed by a second buffer of length SIZE_MAX makes the sum zero, which
+satisfies the comparison, and memcpy() is then asked to copy that length
+into the inline area of the work queue element.  The single buffer variant
+wr_set_inline_data() compares the length against max_inline directly and
+does not have this problem.
+
+Compare the length against the remaining budget, which cannot wrap because
+tot_length never exceeds max_inline.
+
+Fixes: 1a894ca10105 ("Providers/rxe: Implement ibv_create_qp_ex verb")
+Signed-off-by: Li Bingzhuo <lbz2770828522@gmail.com>
+---
+ providers/rxe/rxe.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/providers/rxe/rxe.c b/providers/rxe/rxe.c
+index 62615e65e..615e1a2e8 100644
+--- a/providers/rxe/rxe.c
++++ b/providers/rxe/rxe.c
+@@ -1095,7 +1095,7 @@ static void wr_set_inline_data_list(struct ibv_qp_ex *ibqp, size_t num_buf,
+ 	while (num_buf--) {
+ 		length = buf_list->length;
+ 
+-		if (tot_length + length > qp->sq.max_inline) {
++		if (length > qp->sq.max_inline - tot_length) {
+ 			qp->err = ENOSPC;
+ 			return;
+ 		}
+-- 
+2.56.1
+

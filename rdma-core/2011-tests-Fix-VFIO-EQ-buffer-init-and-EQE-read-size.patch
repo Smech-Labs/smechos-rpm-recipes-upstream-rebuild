@@ -1,0 +1,50 @@
+From 230d754baeac8984eedda6b564c3f6f7b65466bc Mon Sep 17 00:00:00 2001
+From: Shachar Kagan <skagan@nvidia.com>
+Date: Mon, 2 Mar 2026 17:06:40 +0200
+Subject: [PATCH] tests: Fix VFIO EQ buffer init and EQE read size
+
+Read the full 64-byte EQE in get_eqe() and write the initialized EQE
+back to device memory in init_dveq_buff(), to fix the owner bit check
+that was always seeing zero due to reading only 8 bytes and never
+persisting the owner bit to hardware.
+
+Signed-off-by: Shachar Kagan <skagan@nvidia.com>
+---
+ tests/test_mlx5_vfio.py | 13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
+
+diff --git a/tests/test_mlx5_vfio.py b/tests/test_mlx5_vfio.py
+index 95ca65b58..bec9d1628 100644
+--- a/tests/test_mlx5_vfio.py
++++ b/tests/test_mlx5_vfio.py
+@@ -79,8 +79,9 @@ class Mlx5VfioEqResources(Mlx5VfioResources):
+ 
+         ci = self.cons_index + cc
+         entry = ci & (self.nent - 1)
+-        eqe_bytes = mem.read64(self.eq.vaddr + entry * len(SwEqe()))
+-        eqe_bytes = eqe_bytes.to_bytes(length=8, byteorder='little')
++        eqe_size = len(SwEqe())
++        offset = self.eq.vaddr + entry * eqe_size
++        eqe_bytes = mem.read(offset, eqe_size)
+         eqe = SwEqe(eqe_bytes)
+         if (eqe.owner & 1) ^ (not(not(ci & self.nent))):
+             eqe = None
+@@ -102,11 +103,11 @@ class Mlx5VfioEqResources(Mlx5VfioResources):
+     def init_dveq_buff(self):
+         from tests.mlx5_prm_structs import SwEqe
+ 
++        eqe_size = len(SwEqe())
+         for i in range(self.nent):
+-            eqe_bytes = mem.read64(self.eq.vaddr + i * len(SwEqe()))
+-            eqe_bytes = eqe_bytes.to_bytes(length=8, byteorder='little')
+-            eqe = SwEqe(eqe_bytes)
+-            eqe.owner = 0x1
++            offset = self.eq.vaddr + i * eqe_size
++            eqe = SwEqe(owner=0x1)
++            mem.write(offset, bytes(eqe), eqe_size)
+         self.update_ci(0)
+ 
+     def update_cc(self, cc):
+-- 
+2.56.1
+

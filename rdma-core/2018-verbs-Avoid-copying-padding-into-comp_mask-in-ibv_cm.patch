@@ -1,0 +1,36 @@
+From 5698909d340f2418d1774280b33ed86af70e7714 Mon Sep 17 00:00:00 2001
+From: Owen Gentry <owengentry@google.com>
+Date: Mon, 16 Nov 2026 18:58:37 +0000
+Subject: [PATCH] verbs: Avoid copying padding into comp_mask in
+ ibv_cmd_create_srq
+
+On 64-bit platforms, struct ibv_srq_init_attr has 4 bytes of trailing
+padding that overlap comp_mask in struct ibv_srq_init_attr_ex. Calling
+memcpy(&attr_ex, attr, sizeof(*attr)) overwrites attr_ex.comp_mask with
+uninitialized padding, tripping MemorySanitizer in ibv_icmd_create_srq().
+
+Copy srq_context and attr directly instead, matching ibv_cmd_create_qp().
+
+Fixes: 9a09dd8fa5a2 ("verbs: Move SRQ create and destroy to ioctl")
+Signed-off-by: Owen Gentry <owengentry@google.com>
+---
+ libibverbs/cmd_srq.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/libibverbs/cmd_srq.c b/libibverbs/cmd_srq.c
+index 259ea0d10..2e3b83eec 100644
+--- a/libibverbs/cmd_srq.c
++++ b/libibverbs/cmd_srq.c
+@@ -210,7 +210,8 @@ int ibv_cmd_create_srq(struct ibv_pd *pd, struct ibv_srq *srq,
+ 	struct ibv_srq_init_attr_ex attr_ex = {};
+ 	int ret;
+ 
+-	memcpy(&attr_ex, attr, sizeof(*attr));
++	attr_ex.srq_context = attr->srq_context;
++	attr_ex.attr = attr->attr;
+ 	ret = ibv_icmd_create_srq(pd, NULL, srq, &attr_ex, cmdb);
+ 	if (!ret) {
+ 		attr->attr.max_wr = attr_ex.attr.max_wr;
+-- 
+2.56.1
+

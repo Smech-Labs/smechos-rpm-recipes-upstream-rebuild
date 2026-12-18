@@ -1,0 +1,76 @@
+From 4a464eb8fab31c9a1d9d916ade8036186d8f4151 Mon Sep 17 00:00:00 2001
+From: Jacob Moroni <jmoroni@google.com>
+Date: Mon, 9 Nov 2026 21:06:31 +0000
+Subject: [PATCH] providers/irdma: Serialize SRQ ring updates during CQ poll
+
+An SRQ can be shared by QPs that use different receive CQs, so
+SRQ ring updates must occur while holding the SRQ lock rather
+than relying on the CQ lock alone.
+
+Fixes: 32c9f6947cdd ("providers/irdma: Add SRQ support")
+Signed-off-by: Jacob Moroni <jmoroni@google.com>
+---
+ providers/irdma/uk.c     | 14 +++++++++++++-
+ providers/irdma/user.h   |  1 +
+ providers/irdma/uverbs.c |  1 +
+ 3 files changed, 15 insertions(+), 1 deletion(-)
+
+diff --git a/providers/irdma/uk.c b/providers/irdma/uk.c
+index 571cceac4..1e799c4ff 100644
+--- a/providers/irdma/uk.c
++++ b/providers/irdma/uk.c
+@@ -1256,6 +1256,17 @@ void irdma_uk_cq_request_notification(struct irdma_cq_uk *cq,
+ 	mmio_write32(cq->cqe_alloc_db, cq->cq_id);
+ }
+ 
++/**
++ * irdma_srq_release_wqe - release an SRQ WQE
++ * @srq: SRQ
++ */
++static void irdma_srq_release_wqe(struct irdma_srq_uk *srq)
++{
++	pthread_spin_lock(srq->lock);
++	IRDMA_RING_MOVE_TAIL(srq->srq_ring);
++	pthread_spin_unlock(srq->lock);
++}
++
+ /**
+  * irdma_uk_cq_poll_cmpl - get cq completion info
+  * @cq: hw cq
+@@ -1421,7 +1432,8 @@ int irdma_uk_cq_poll_cmpl(struct irdma_cq_uk *cq,
+ 		} else {
+ 			info->stag_invalid_set = false;
+ 		}
+-		IRDMA_RING_MOVE_TAIL(srq->srq_ring);
++
++		irdma_srq_release_wqe(srq);
+ 		pring = &srq->srq_ring;
+ 	} else if (info->q_type == IRDMA_CQE_QTYPE_RQ && !is_srq) {
+ 		__u32 array_idx;
+diff --git a/providers/irdma/user.h b/providers/irdma/user.h
+index 9882907ee..fd79d2dd6 100644
+--- a/providers/irdma/user.h
++++ b/providers/irdma/user.h
+@@ -471,6 +471,7 @@ struct irdma_srq_uk {
+ 	__u8 wqe_size;
+ 	__u8 wqe_size_multiplier;
+ 	__u8 deferred_flag;
++	pthread_spinlock_t *lock;
+ };
+ 
+ struct irdma_srq_uk_init_info {
+diff --git a/providers/irdma/uverbs.c b/providers/irdma/uverbs.c
+index 55cf086e9..6dc88e24d 100644
+--- a/providers/irdma/uverbs.c
++++ b/providers/irdma/uverbs.c
+@@ -462,6 +462,7 @@ struct ibv_srq *irdma_ucreate_srq(struct ibv_pd *pd,
+ 	info.srq_id = resp.srq_id;
+ 	info.srq_size = resp.srq_size;
+ 
++	iwusrq->srq.lock = &iwusrq->lock;
+ 	ret = irdma_uk_srq_init(&iwusrq->srq, &info);
+ 	if (ret)
+ 		goto err_srq_init;
+-- 
+2.56.1
+

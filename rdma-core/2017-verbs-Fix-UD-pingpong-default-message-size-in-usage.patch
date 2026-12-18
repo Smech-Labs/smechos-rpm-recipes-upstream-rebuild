@@ -1,0 +1,29 @@
+From fe69bc4fe8bed8729967a0fc7e99ccfb17f59dc4 Mon Sep 17 00:00:00 2001
+From: Mark Haywood <mark.haywood@oracle.com>
+Date: Mon, 2 Nov 2026 13:59:34 -0500
+Subject: [PATCH] verbs: Fix UD pingpong default message size in  usage
+
+Default MTU is 1024 and not 2048, let's fix it.
+
+Fixes: 7ffa09b9c5b4 ("verbs: Fix UD pingpong default message size to match default MTU")
+Signed-off-by: Mark Haywood <mark.haywood@oracle.com>
+---
+ libibverbs/examples/ud_pingpong.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/libibverbs/examples/ud_pingpong.c b/libibverbs/examples/ud_pingpong.c
+index bd7db31c5..47213697c 100644
+--- a/libibverbs/examples/ud_pingpong.c
++++ b/libibverbs/examples/ud_pingpong.c
+@@ -542,7 +542,7 @@ static void usage(const char *argv0)
+ 	printf("  -p, --port=<port>      listen on/connect to port <port> (default 18515)\n");
+ 	printf("  -d, --ib-dev=<dev>     use IB device <dev> (default first device found)\n");
+ 	printf("  -i, --ib-port=<port>   use port <port> of IB device (default 1)\n");
+-	printf("  -s, --size=<size>      size of message to exchange (default 2048)\n");
++	printf("  -s, --size=<size>      size of message to exchange (default 1024)\n");
+ 	printf("  -r, --rx-depth=<dep>   number of receives to post at a time (default 500)\n");
+ 	printf("  -n, --iters=<iters>    number of exchanges (default 1000)\n");
+         printf("  -l, --sl=<SL>          send messages with service level <SL> (default 0)\n");
+-- 
+2.56.1
+

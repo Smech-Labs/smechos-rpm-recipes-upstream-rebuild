@@ -1,0 +1,41 @@
+From a337db381b5594acde300ea3c32bf6acdfa4dba5 Mon Sep 17 00:00:00 2001
+From: Shachar Kagan <skagan@nvidia.com>
+Date: Mon, 2 Mar 2026 16:33:56 +0200
+Subject: [PATCH] tests: Fix VFIO context lost during init chain
+
+Store the ctx provided to Mlx5VfioResources in a private _provided_ctx
+attribute that survives the parent (BaseResources) init chain and
+assign it to self.ctx inside create_context() when a context was
+provided.
+
+Signed-off-by: Shachar Kagan <skagan@nvidia.com>
+---
+ tests/test_mlx5_vfio.py | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/tests/test_mlx5_vfio.py b/tests/test_mlx5_vfio.py
+index a223405da..95ca65b58 100644
+--- a/tests/test_mlx5_vfio.py
++++ b/tests/test_mlx5_vfio.py
+@@ -31,7 +31,7 @@ EVENT_REGISTRATION_TIMEOUT = 3  # In seconds
+ class Mlx5VfioResources(Mlx5DevxRcResources):
+     def __init__(self, ib_port, pci_name, gid_index=None, ctx=None, activate_port_state=False):
+         self.pci_name = pci_name
+-        self.ctx = ctx
++        self._provided_ctx = ctx
+         super().__init__(None, ib_port, gid_index, activate_port_state=activate_port_state)
+ 
+     def create_context(self):
+@@ -42,7 +42,8 @@ class Mlx5VfioResources(Mlx5DevxRcResources):
+         same context would be used.
+         :return: None
+         """
+-        if self.ctx:
++        if self._provided_ctx:
++            self.ctx = self._provided_ctx
+             return
+         try:
+             vfio_attr = Mlx5VfioAttr(pci_name=self.pci_name)
+-- 
+2.56.1
+

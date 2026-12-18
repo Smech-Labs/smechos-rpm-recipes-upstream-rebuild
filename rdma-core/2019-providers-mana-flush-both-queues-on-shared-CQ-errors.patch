@@ -1,0 +1,69 @@
+From 60f764b1a232442207741f29e17bf70cae5c097d Mon Sep 17 00:00:00 2001
+From: Snehal Sanghvi <snsanghvi@microsoft.com>
+Date: Mon, 12 Oct 2026 17:04:45 +0000
+Subject: [PATCH] providers/mana: flush both queues on shared CQ errors
+
+When an error CQE moves a QP to the error state, the provider queues
+only the queue that faulted for software flush. If the send and receive
+queues share a CQ, the WRs on the other queue never complete: after a
+receive queue error, rsockets rshutdown() waits forever for its
+outstanding send. A repeated error CQE can also re-add the QP to an
+error list and corrupt it.
+
+Queue the QP for flush on both queues when they share the CQ being
+polled, and only if it is not already queued. Leave separate CQs alone,
+as the other CQ is not locked.
+
+Reviewed-by: Konstantin Taranov <kotaranov@microsoft.com>
+Signed-off-by: Snehal Sanghvi <snsanghvi@microsoft.com>
+---
+ providers/mana/cq.c | 26 ++++++++++++++++++++------
+ 1 file changed, 20 insertions(+), 6 deletions(-)
+
+diff --git a/providers/mana/cq.c b/providers/mana/cq.c
+index 09da80c2d..684ee31bd 100644
+--- a/providers/mana/cq.c
++++ b/providers/mana/cq.c
+@@ -400,6 +400,7 @@ static inline int handle_error_cqe(struct mana_qp *qp, struct gdma_cqe *cqe,
+ 	struct shadow_queue *queue_with_error;
+ 	struct shadow_wqe_header *shadow_wqe;
+ 	struct mana_cq *cq;
++	bool shared_cq;
+ 	int produced = 0;
+ 
+ 	if (is_send_error) {
+@@ -437,12 +438,25 @@ static inline int handle_error_cqe(struct mana_qp *qp, struct gdma_cqe *cqe,
+ 			  struct mana_cq, ibcq);
+ 
+ 	mana_qp_move_flush_err(&qp->ibqp.qp);
+-	if (is_send_error) {
+-		list_add_tail(&cq->send_err_qp_list, &qp->send_err_node);
+-		qp->on_err_list_send = true;
+-	} else {
+-		list_add_tail(&cq->recv_err_qp_list, &qp->recv_err_node);
+-		qp->on_err_list_recv = true;
++
++	/*
++	 * The whole QP is now in error. When both queues share this CQ, also
++	 * flush the queue that did not fault, or its WRs never complete.
++	 */
++	shared_cq = qp->ibqp.qp.send_cq == qp->ibqp.qp.recv_cq;
++
++	if (is_send_error || shared_cq) {
++		if (!qp->on_err_list_send) {
++			list_add_tail(&cq->send_err_qp_list, &qp->send_err_node);
++			qp->on_err_list_send = true;
++		}
++	}
++
++	if (!is_send_error || shared_cq) {
++		if (!qp->on_err_list_recv) {
++			list_add_tail(&cq->recv_err_qp_list, &qp->recv_err_node);
++			qp->on_err_list_recv = true;
++		}
+ 	}
+ 
+ out:
+-- 
+2.56.1
+
