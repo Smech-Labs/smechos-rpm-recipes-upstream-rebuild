@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libappindicator
+branch: rawhide
+commit: c8808aeff0a39345b0de9563fd39edc65714d736
+committed: 2026-07-16T05:41:16+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
