@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/kf6-kimageformats
+branch: rawhide
+commit: 2042779dfe46a09f43d60703dcbb08cb5ad3605e
+committed: 2026-12-05T11:05:29-05:00
+subject: 6.33.0
