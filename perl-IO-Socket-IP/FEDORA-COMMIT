@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/perl-IO-Socket-IP
+branch: rawhide
+commit: bceb1a9c9624ecec8555bff48511627f2ff487a0
+committed: 2026-07-23T16:18:03+02:00
+subject: Perl 5.44 re-rebuild of bootstrapped packages
