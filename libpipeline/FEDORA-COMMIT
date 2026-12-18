@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libpipeline
+branch: rawhide
+commit: a662f50470b54f1e22a1af2fe813322bd5e8a3d0
+committed: 2026-07-16T06:32:19+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
