@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libplist
+branch: rawhide
+commit: de12f6fbc416c4376127fe4547309a2de27cdad4
+committed: 2026-07-22T11:01:38+02:00
+subject: Rebuilt for Python 3.15.0b4 ABI change
