@@ -1,0 +1,50 @@
+diff -rupN --no-dereference gdal-3.13.4-fedora/CMakeLists.txt gdal-3.13.4-fedora-new/CMakeLists.txt
+--- gdal-3.13.4-fedora/CMakeLists.txt	2026-12-11 15:39:56.000000000 +0100
++++ gdal-3.13.4-fedora-new/CMakeLists.txt	2026-12-14 08:33:34.397687961 +0100
+@@ -233,21 +233,26 @@ set(ENV{MKL_ENABLE_INSTRUCTIONS} "SSE4_2
+ if (BUILD_PYTHON_BINDINGS OR (NOT DEFINED BUILD_PYTHON_BINDINGS_OLD_VAL))
+     if (Python_LOOKUP_VERSION)
+         set(Python_FIND_STRATEGY VERSION)
+-        find_package(Python ${Python_LOOKUP_VERSION} EXACT COMPONENTS Interpreter Development NumPy)
++        find_package(Python ${Python_LOOKUP_VERSION} EXACT COMPONENTS Development)
+     else ()
+         set(Python_FIND_STRATEGY LOCATION)
+-        find_package(Python 3.8 COMPONENTS Interpreter Development NumPy)
++        find_package(Python 3.8 COMPONENTS Development)
+     endif ()
+     set_package_properties(Python PROPERTIES PURPOSE "SWIG_PYTHON: Python binding")
+ endif()
+ 
+-if (Python_Interpreter_FOUND)
+-  file(
+-    GENERATE
+-    OUTPUT "${CMAKE_CURRENT_BINARY_DIR}/python_executable.txt"
+-    CONTENT "${Python_EXECUTABLE}")
+-  if(NOT Python_NumPy_FOUND)
+-    # Detect numpy
++if (NOT CMAKE_CROSSCOMPILING)
++    if (Python_LOOKUP_VERSION)
++        find_package(Python ${Python_LOOKUP_VERSION} EXACT COMPONENTS NumPy)
++    else()
++        find_package(Python 3.8 COMPONENTS NumPy)
++    endif()
++else()
++    set(Python_EXECUTABLE "" CACHE FILEPATH "Path to the Python executable")
++    if(NOT EXISTS "${Python_EXECUTABLE}")
++        message(FATAL_ERROR "Python_EXECUTABLE was not defined or invalid. It is required when cross-compiling.")
++    endif()
++    set(Python_Interpreter_FOUND TRUE)
+     file(WRITE ${CMAKE_CURRENT_BINARY_DIR}/get_numpy.py
+          "try:\n  import numpy\n  print(numpy.get_include())\nexcept:\n  pass\n")
+     execute_process(
+@@ -256,9 +261,8 @@ if (Python_Interpreter_FOUND)
+       OUTPUT_STRIP_TRAILING_WHITESPACE)
+     if (NOT _numpy_include STREQUAL "")
+       set(Python_NumPy_FOUND TRUE)
+-      set(Python_NumPy_INCLUDE_DIRS ${Python_NumPy_INCLUDE_DIRS})
++      set(Python_NumPy_INCLUDE_DIRS ${_numpy_include})
+     endif ()
+-  endif()
+ endif()
+ 
+ # Restore previous value of MKL_ENABLE_INSTRUCTIONS

@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/gdal
+branch: rawhide
+commit: 718c216f666a8c677baf91af65c8a8c26897a891
+committed: 2026-12-14T09:05:54+01:00
+subject: Update to 3.13.4, workaround mingw python detection
