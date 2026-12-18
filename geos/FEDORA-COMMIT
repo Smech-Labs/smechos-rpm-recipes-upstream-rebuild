@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/geos
+branch: rawhide
+commit: ba769f4ba1a423f6183d3c2f755da0b51c6ae0a1
+committed: 2026-11-26T13:44:17+02:00
+subject: Increase global individual test timeout
