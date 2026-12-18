@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/kpmcore
+branch: rawhide
+commit: c4af74735f163a9286f4310fe2ca267312c08592
+committed: 2026-12-09T18:49:11-05:00
+subject: 26.12.0
