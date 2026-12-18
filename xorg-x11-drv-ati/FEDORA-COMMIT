@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/xorg-x11-drv-ati
+branch: rawhide
+commit: 33c40e1ce15600fb68f0901f5e2e1ccc2aba92ed
+committed: 2026-07-17T09:21:36+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
