@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/shared-mime-info
+branch: rawhide
+commit: b8830525d26a79b13e9eb4b3f1f0aeb9412921d2
+committed: 2026-09-11T01:31:17+02:00
+subject: Rebuilt for libxml-2.5.4
