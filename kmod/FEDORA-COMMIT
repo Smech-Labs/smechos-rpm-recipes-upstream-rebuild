@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/kmod
+branch: rawhide
+commit: 0ab98b9fd0f1a6d56fef07985132fcb4008ad006
+committed: 2026-11-30T16:12:34-05:00
+subject: New upstream v34.4
