@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/kf6-kirigami-addons
+branch: rawhide
+commit: 6c7a739f099971b3b01c2975c8211416f48eafb9
+committed: 2026-12-08T10:52:34+01:00
+subject: Rebuild (qt6)
