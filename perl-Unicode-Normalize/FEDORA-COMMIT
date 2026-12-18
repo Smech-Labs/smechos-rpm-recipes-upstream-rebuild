@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/perl-Unicode-Normalize
+branch: rawhide
+commit: 78a89322be896c250fe1f3903327e2e71e9124f9
+committed: 2026-07-22T12:20:12+02:00
+subject: Increase release to favour standalone package
