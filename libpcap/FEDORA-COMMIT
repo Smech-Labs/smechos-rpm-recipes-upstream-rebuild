@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libpcap
+branch: rawhide
+commit: 4e3606b2748f8eb843dec87773980a39da548b25
+committed: 2026-12-07T12:27:40+01:00
+subject: Adding rpminspect.yaml to silence complaints about gethostbyname

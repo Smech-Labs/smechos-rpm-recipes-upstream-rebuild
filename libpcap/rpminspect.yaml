@@ -1,0 +1,7 @@
+---
+# Rpminspect always complains about gethostbyname. This function is used
+# only inside pcap_nametoaddr which is deprecated and replaced by
+# pcap_nametoaddrinfo. gethostbyname is not use anywhere else inside
+# libpcap code.
+inspections:
+    badfuncs: off
