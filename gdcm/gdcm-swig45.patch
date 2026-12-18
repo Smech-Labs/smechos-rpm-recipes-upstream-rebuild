@@ -1,0 +1,38 @@
+diff -up GDCM-3.0.24/Wrapping/Python/gdcmswig.i.swig45 GDCM-3.0.24/Wrapping/Python/gdcmswig.i
+--- GDCM-3.0.24/Wrapping/Python/gdcmswig.i.swig45	2026-07-27 17:29:11.335129955 +0200
++++ GDCM-3.0.24/Wrapping/Python/gdcmswig.i	2026-07-27 17:29:11.338741795 +0200
+@@ -338,11 +338,11 @@ EXTEND_CLASS_PRINT(gdcm::ByteValue)
+ %template(SmartPtrSQ) gdcm::SmartPointer<gdcm::SequenceOfItems>;
+ %template(SmartPtrFrag) gdcm::SmartPointer<gdcm::SequenceOfFragments>;
+ %typemap(in) (const char* array, uint32_t length) {
+-  $1 = PyString_AsString($input);
++  $1 = PyBytes_AsString($input);
+   if ($1 == NULL) {
+     SWIG_exception_fail(SWIG_ArgError(SWIG_TypeError), "in method '$symname', argument $argnum expected byte string.");
+   }
+-  Py_ssize_t length = PyString_Size($input);
++  Py_ssize_t length = PyBytes_Size($input);
+   if (static_cast<size_t>(length) > std::numeric_limits<uint32_t>::max()) {
+     SWIG_exception_fail(SWIG_ArgError(SWIG_OverflowError), "in method '$symname', array in argument $argnum is too large.");
+   }
+@@ -408,7 +408,7 @@ EXTEND_CLASS_PRINT(gdcm::File)
+  int n = arg1->GetNumberOfDimensions();
+  $result = PyList_New(n);
+  for (i = 0; i < n; i++) {
+-   PyObject *o = PyInt_FromLong((long) $1[i]);
++   PyObject *o = PyLong_FromLong((long) $1[i]);
+    PyList_SetItem($result,i,o);
+  }
+ }
+diff -up GDCM-3.0.24/Wrapping/SWIGCommon/gdcmcommon.i.swig45 GDCM-3.0.24/Wrapping/SWIGCommon/gdcmcommon.i
+--- GDCM-3.0.24/Wrapping/SWIGCommon/gdcmcommon.i.swig45	2026-07-27 17:29:11.336129976 +0200
++++ GDCM-3.0.24/Wrapping/SWIGCommon/gdcmcommon.i	2026-07-27 17:29:11.340094631 +0200
+@@ -403,7 +403,7 @@ using namespace gdcm;
+  int n = arg1->GetNumberOfDimensions();
+  $result = PyList_New(n);
+  for (i = 0; i < n; i++) {
+-   PyObject *o = PyInt_FromLong((long) $1[i]);
++   PyObject *o = PyLong_FromLong((long) $1[i]);
+    PyList_SetItem($result,i,o);
+  }
+ }

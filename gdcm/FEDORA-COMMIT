@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/gdcm
+branch: rawhide
+commit: c285d28d458669f36d63b30c3e6d487dcda394df
+committed: 2026-09-10T22:44:11+02:00
+subject: Rebuilt for libxml-2.5.4
