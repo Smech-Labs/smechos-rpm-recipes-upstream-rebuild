@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/nss
+branch: rawhide
+commit: 5a524917183077a16a32aa1588dd3a3e72198246
+committed: 2026-12-10T20:30:35+01:00
+subject: Revert ssl_ExtractSPKIFromDER to pre-3.134 CERT_DecodeDERCertificate path

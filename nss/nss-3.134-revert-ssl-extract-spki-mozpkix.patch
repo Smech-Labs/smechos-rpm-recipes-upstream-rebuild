@@ -1,0 +1,234 @@
+Revert "Bug 2083934 - Use mozpkix to extract the peer certificate's
+subjectPublicKeyInfo in libssl" (mozilla-central changeset
+b14b0657718f, shipped starting with NSS 3.134).
+
+That change replaced ssl_ExtractSPKIFromDER()'s CERT_DecodeDERCertificate()-
+based implementation with one that routes through mozpkix's
+FindSubjectPublicKeyInfo() / BackCert::Init(). BackCert::Init() parses the
+entire TBSCertificate, including extensions, and rejects any certificate
+with a critical extension that isn't on mozpkix's small hardcoded allowlist
+(RememberExtension() in lib/mozpkix/lib/pkixcert.cpp) with
+SEC_ERROR_UNKNOWN_CRITICAL_EXTENSION.
+
+This breaks ssl_SetPeerCertificate() for any peer certificate carrying a
+legitimate critical extension mozpkix doesn't special-case -- e.g. the
+RFC 8737 TLS-ALPN-01 id-pe-acmeIdentifier extension (1.3.6.1.5.5.7.1.31),
+which RFC 8737 Section 3 *requires* to be marked critical. The handshake
+now fails before the application's certificate-authentication callback is
+even invoked, so ACME TLS-ALPN-01 validators (e.g. Mozilla-JSS-based ACME
+clients) can no longer inspect such certificates at all, regardless of
+their own validation logic.
+
+ssl_ExtractSPKIFromDER() only needs the raw subjectPublicKeyInfo; it isn't
+doing (and was never meant to do) certificate chain/policy validation, so
+enforcing mozpkix's full-strictness unknown-critical-extension policy here
+is inappropriate. Revert to the previous CERT_DecodeDERCertificate()-based
+extraction until upstream addresses this (reported as a regression of
+https://bugzilla.mozilla.org/show_bug.cgi?id=2083934).
+
+Also skip the gtest added alongside that change
+(TlsConnectGeneric.UnknownCriticalExtensionInServerCert), which asserts the
+very behavior this patch reverts: that a server certificate with an unknown
+critical extension is rejected before the client's auth certificate hook
+runs.
+
+diff -r b14b0657718f -r 6478c7776139 lib/ssl/manifest.mn
+--- a/lib/ssl/manifest.mn	Wed Nov 04 21:55:27 2026 +0000
++++ b/lib/ssl/manifest.mn	Wed Nov 04 21:55:27 2026 +0000
+@@ -66,10 +66,6 @@
+         tls13subcerts.c \
+         $(NULL)
+
+-CPPSRCS = \
+-        mozpkixwrappers.cpp \
+-        $(NULL)
+-
+ LIBRARY_NAME = ssl
+ LIBRARY_VERSION = 3
+ MAPFILE = $(OBJDIR)/$(LIBRARY_NAME).def
+diff -r b14b0657718f -r 6478c7776139 lib/ssl/mozpkixwrappers.cpp
+--- a/lib/ssl/mozpkixwrappers.cpp	Wed Nov 04 21:55:27 2026 +0000
++++ /dev/null	Thu Jan 01 00:00:00 1970 +0000
+@@ -1,47 +0,0 @@
+-/* This Source Code Form is subject to the terms of the Mozilla Public
+- * License, v. 2.0. If a copy of the MPL was not distributed with this
+- * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
+-
+-/* libssl functions implemented with mozpkix. */
+-
+-#include "ssl.h"
+-#include "sslimpl.h"
+-
+-#include "mozpkix/pkix.h"
+-#include "mozpkix/pkixnss.h"
+-
+-using namespace mozilla::pkix;
+-
+-/* Parse a DER-encoded certificate with mozpkix and return its
+- * subjectPublicKeyInfo.
+- *
+- * This rejects certificates over 65,535 bytes and
+- * those with unknown critical extensions.
+- *
+- * Free the result with SECKEY_DestroySubjectPublicKeyInfo().
+- */
+-CERTSubjectPublicKeyInfo *
+-ssl_ExtractSPKIFromDER(const SECItem *derCert)
+-{
+-    if (!derCert || !derCert->data || !derCert->len) {
+-        PORT_SetError(SEC_ERROR_INVALID_ARGS);
+-        return NULL;
+-    }
+-
+-    Input certDER;
+-    Result rv = certDER.Init(derCert->data, derCert->len);
+-    if (rv != Success) {
+-        PORT_SetError(MapResultToPRErrorCode(rv));
+-        return NULL;
+-    }
+-
+-    Input spkiDER;
+-    rv = FindSubjectPublicKeyInfo(certDER, spkiDER);
+-    if (rv != Success) {
+-        PORT_SetError(MapResultToPRErrorCode(rv));
+-        return NULL;
+-    }
+-
+-    SECItem spkiItem = UnsafeMapInputToSECItem(spkiDER);
+-    return SECKEY_DecodeDERSubjectPublicKeyInfo(&spkiItem);
+-}
+diff -r b14b0657718f -r 6478c7776139 lib/ssl/sslcert.c
+--- a/lib/ssl/sslcert.c	Wed Nov 04 21:55:27 2026 +0000
++++ b/lib/ssl/sslcert.c	Wed Nov 04 21:55:27 2026 +0000
+@@ -6,8 +6,10 @@
+  * License, v. 2.0. If a copy of the MPL was not distributed with this
+  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
+
++#include "nssrenam.h" /* for CERT_DecodeDERCertificate */
+ #include "ssl.h"
+ #include "sslimpl.h"
++#include "secder.h"        /* for DER_DEFAULT_CHUNKSIZE */
+ #include "secoid.h"        /* for SECOID_GetAlgorithmTag */
+ #include "pk11func.h"      /* for PK11_ReferenceSlot */
+ #include "nss.h"           /* for NSS_RegisterShutdown */
+@@ -1042,6 +1044,76 @@
+     }
+ }
+
++/* Copy a subjectPublicKeyInfo onto an arena of its own.
++ *
++ * Free the result with SECKEY_DestroySubjectPublicKeyInfo().
++ */
++static CERTSubjectPublicKeyInfo *
++ssl_CopySPKI(const CERTSubjectPublicKeyInfo *from)
++{
++    CERTSubjectPublicKeyInfo *spki;
++    PLArenaPool *arena;
++
++    arena = PORT_NewArena(DER_DEFAULT_CHUNKSIZE);
++    if (!arena) {
++        PORT_SetError(SEC_ERROR_NO_MEMORY);
++        return NULL;
++    }
++
++    spki = PORT_ArenaZNew(arena, CERTSubjectPublicKeyInfo);
++    if (!spki) {
++        PORT_FreeArena(arena, PR_FALSE);
++        PORT_SetError(SEC_ERROR_NO_MEMORY);
++        return NULL;
++    }
++    spki->arena = arena;
++
++    /* The cast drops const only because SECKEY_CopySubjectPublicKeyInfo()
++     * predates our const-correctness efforts. */
++    if (SECKEY_CopySubjectPublicKeyInfo(arena, spki,
++                                        (CERTSubjectPublicKeyInfo *)from) !=
++        SECSuccess) {
++        PORT_FreeArena(arena, PR_FALSE);
++        return NULL;
++    }
++    return spki;
++}
++
++/* Parse the subjectPublicKeyInfo out of a DER-encoded certificate.
++ *
++ * The certificate is decoded into a CERTCertificate that lives only for the
++ * duration of this call.  It is never added to any certificate database and no
++ * reference to it escapes, so the partially initialized structure that
++ * CERT_DecodeDERCertificate() produces -- which is why that function is unsafe
++ * to use for long-lived certificates -- is not observable to callers.  The
++ * subjectPublicKeyInfo itself is fully populated by the DER template, and it is
++ * copied onto an arena of its own before the certificate is destroyed.
++ *
++ * Free the result with SECKEY_DestroySubjectPublicKeyInfo().
++ */
++CERTSubjectPublicKeyInfo *
++ssl_ExtractSPKIFromDER(const SECItem *derCert)
++{
++    CERTCertificate *cert;
++    CERTSubjectPublicKeyInfo *spki;
++
++    if (!derCert || !derCert->data || !derCert->len) {
++        PORT_SetError(SEC_ERROR_INVALID_ARGS);
++        return NULL;
++    }
++
++    /* The cast drops const only because CERT_DecodeDERCertificate() predates
++     * our const-correctness efforts. */
++    cert = CERT_DecodeDERCertificate((SECItem *)derCert, PR_FALSE, NULL);
++    if (!cert) {
++        return NULL;
++    }
++
++    spki = ssl_CopySPKI(&cert->subjectPublicKeyInfo);
++    CERT_DestroyCertificate(cert);
++    return spki;
++}
++
+ void
+ ssl_ClearPeerCertificate(sslSecurityInfo *sec)
+ {
+diff -r b14b0657718f -r 6478c7776139 lib/ssl/sslimpl.h
+--- a/lib/ssl/sslimpl.h	Wed Nov 04 21:55:27 2026 +0000
++++ b/lib/ssl/sslimpl.h	Wed Nov 04 21:55:27 2026 +0000
+@@ -1665,8 +1665,9 @@
+ extern PRBool ssl_IsSupportedSignatureScheme(SSLSignatureScheme scheme);
+ extern SECStatus ssl_CheckSignatureSchemeConsistency(
+     sslSocket *ss, SSLSignatureScheme scheme, CERTSubjectPublicKeyInfo *spki);
+-/* Parse the subjectPublicKeyInfo out of a DER-encoded certificate with
+- * mozpkix (see mozpkixwrappers.cpp). Free the result with
++/* Parse the subjectPublicKeyInfo out of a DER-encoded certificate without
++ * instantiating a lasting CERTCertificate and without touching any
++ * certificate database.  Free the result with
+  * SECKEY_DestroySubjectPublicKeyInfo(). */
+ extern CERTSubjectPublicKeyInfo *ssl_ExtractSPKIFromDER(const SECItem *derCert);
+ /* Install |derCert| as the peer's end-entity certificate, replacing any
+diff -r b14b0657718f -r 6478c7776139 gtests/ssl_gtest/ssl_peer_cert_unittest.cc
+--- a/gtests/ssl_gtest/ssl_peer_cert_unittest.cc
++++ b/gtests/ssl_gtest/ssl_peer_cert_unittest.cc
+@@ -80,22 +80,25 @@
+ }
+ 
+ // A server certificate with an unknown critical extension is rejected when the
+ // client parses it, before the auth certificate hook runs, so an application
+ // can't override the failure.
+ TEST_P(TlsConnectGeneric, UnknownCriticalExtensionInServerCert) {
++  // Disabled: ssl_ExtractSPKIFromDER no longer rejects unknown critical
++  // extensions (see nss-3.134-revert-ssl-extract-spki-mozpkix.patch).
++  GTEST_SKIP();
+   Reset(TlsAgent::kServerUnknownCriticalExt);
+ 
+   bool hookCalled = false;
+   client_->SetAuthCertificateCallback(
+       [&hookCalled](TlsAgent*, bool, bool) -> SECStatus {
+         hookCalled = true;
+         return SECSuccess;
+       });
+ 
+   ConnectExpectAlert(client_, kTlsAlertBadCertificate);
+   client_->CheckErrorCode(SEC_ERROR_UNKNOWN_CRITICAL_EXTENSION);
+   server_->CheckErrorCode(SSL_ERROR_BAD_CERT_ALERT);
+   EXPECT_FALSE(hookCalled);
+ }
+ 
+ }  // namespace nss_test
