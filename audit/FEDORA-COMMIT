@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/audit
+branch: rawhide
+commit: 34516bf929298afe17ade86b3b9c796665609f30
+committed: 2026-12-03T16:01:37-05:00
+subject: New upstream release
