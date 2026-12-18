@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/poppler-data
+branch: rawhide
+commit: 23ca3a878f747cd5abcf0373ea84673293c38755
+committed: 2026-11-15T23:15:35-05:00
+subject: 0.4.12
