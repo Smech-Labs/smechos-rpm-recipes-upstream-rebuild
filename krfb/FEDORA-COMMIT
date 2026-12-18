@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/krfb
+branch: rawhide
+commit: a4dd809178c0947d6ca4c750a90f6519e919385c
+committed: 2026-12-09T18:49:52-05:00
+subject: 26.12.0
