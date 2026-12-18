@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/kscreenlocker
+branch: rawhide
+commit: 9e891b19d04d6c73d4cb81e4bdaea5b2b54dcdf9
+committed: 2026-12-08T14:01:08+01:00
+subject: Rebuild (qt6)
