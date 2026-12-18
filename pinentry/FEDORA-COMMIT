@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/pinentry
+branch: rawhide
+commit: 6daeeec0fd2b139c98b0828fb906a567a073c370
+committed: 2026-11-21T15:59:45-05:00
+subject: Skip `xprop -root` if pinentry-qt is not available
