@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/qt6
+branch: rawhide
+commit: 1dfec5c5dddffd6a6e0c3ae85ba33043c2850379
+committed: 2026-12-03T14:17:55+01:00
+subject: Fix version
