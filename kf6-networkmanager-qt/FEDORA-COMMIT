@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/kf6-networkmanager-qt
+branch: rawhide
+commit: 0e182c10737c6881c1dc839b996f0679264b20cc
+committed: 2026-12-05T11:09:11-05:00
+subject: 6.33.0
