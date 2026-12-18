@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/shaderc
+branch: rawhide
+commit: c39e0c18b15d093cc1d2c378cb9a51a8f7f30df8
+committed: 2026-12-17T07:54:17-06:00
+subject: Update to 1.4.370.0 SDK
