@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/sso-mib
+branch: rawhide
+commit: 48c99da05b221771668d5e2159797e6122f9896e
+committed: 2026-11-26T22:16:26+00:00
+subject: Add strict dependency on libs package to gch-smtp-o365 and sasl packages
