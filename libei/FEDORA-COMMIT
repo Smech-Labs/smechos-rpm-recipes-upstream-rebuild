@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libei
+branch: rawhide
+commit: 9efd11db6c2c6494d6ba25ea7bda8aafa9901c73
+committed: 2026-09-10T23:29:25+02:00
+subject: Rebuilt for libxml-2.5.4
