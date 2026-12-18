@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libogg
+branch: rawhide
+commit: 6c1f5a45eca69d1200f6d3ce7058aee98a8e4e92
+committed: 2026-07-16T06:28:07+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
