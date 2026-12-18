@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/exiv2
+branch: rawhide
+commit: be37401175499ee4f646e36d3e29611b03066358
+committed: 2026-08-31T08:36:04+02:00
+subject: Update to 0.28.9
