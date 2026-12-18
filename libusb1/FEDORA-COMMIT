@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libusb1
+branch: rawhide
+commit: 29b87486c244095c51075733d85fd096719ad2a3
+committed: 2026-10-23T16:36:13+02:00
+subject: Verify source signatures with openpgpverify
