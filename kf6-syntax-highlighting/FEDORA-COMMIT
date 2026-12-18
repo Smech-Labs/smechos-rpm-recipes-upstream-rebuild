@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/kf6-syntax-highlighting
+branch: rawhide
+commit: 8e80deb5bec0ad3b4583515481dd5ea651db5788
+committed: 2026-12-05T11:10:14-05:00
+subject: 6.33.0
