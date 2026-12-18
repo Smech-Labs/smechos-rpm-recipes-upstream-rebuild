@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/newt
+branch: rawhide
+commit: dfd8b4d00d0ce137aeac62fbd42278b801f75f4a
+committed: 2026-09-02T10:01:06+02:00
+subject: update URLs
