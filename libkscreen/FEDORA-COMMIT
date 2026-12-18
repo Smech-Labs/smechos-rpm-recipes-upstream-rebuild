@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libkscreen
+branch: rawhide
+commit: cb8be870b2724237edc06ce556f434aa7cd31f39
+committed: 2026-12-08T14:02:35+01:00
+subject: Rebuild (qt6)
