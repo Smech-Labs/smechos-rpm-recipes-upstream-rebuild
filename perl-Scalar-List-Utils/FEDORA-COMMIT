@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/perl-Scalar-List-Utils
+branch: rawhide
+commit: 6183d2adbdac4a1d7969c0ab85558e1ec1c908ad
+committed: 2026-12-09T16:09:55+01:00
+subject: 1.71 bump (rhbz#2591215)
