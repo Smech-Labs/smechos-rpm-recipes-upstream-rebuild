@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libnfnetlink
+branch: rawhide
+commit: fa544ba2da26812c8a4774c32676b66d0b306ce2
+committed: 2026-07-16T06:25:18+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
