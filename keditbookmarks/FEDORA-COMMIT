@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/keditbookmarks
+branch: rawhide
+commit: 34881902ce8cd414ef448b5cd7b05f204ea93ef5
+committed: 2026-12-09T18:41:27-05:00
+subject: 26.12.0
