@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/qt6-qtbase
+branch: rawhide
+commit: ab0a437425ff5c8b0c5f5989472fcce9b852ce91
+committed: 2026-12-07T10:23:57+01:00
+subject: Merge branch 'f45' into rawhide
