@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/dbus-python
+branch: rawhide
+commit: a1fb7922e2255e817169a11c1fb9ed5b5e007821
+committed: 2026-12-03T19:10:39+01:00
+subject: Convert to pyproject RPM macros (rhbz#2377237)
