@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/cryptsetup
+branch: rawhide
+commit: 94270698805b4e3eb21d5df003c5fd28bd268e6b
+committed: 2026-11-24T11:11:31+01:00
+subject: Update to cryptsetup 2.8.9.
