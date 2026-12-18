@@ -1,0 +1,57 @@
+--- snowball-3.2.0/GNUmakefile.orig	2026-10-17 01:25:01.000000000 -0600
++++ snowball-3.2.0/GNUmakefile	2026-11-30 15:57:22.537713841 -0700
+@@ -332,12 +332,13 @@ C_OTHER_OBJECTS = $(C_OTHER_SOURCES:.c=.
+ JAVA_CLASSES = $(JAVA_SOURCES:.java=.class)
+ JAVA_RUNTIME_CLASSES=$(JAVA_RUNTIME_SOURCES:.java=.class)
+ 
+-CFLAGS=-g -O2 -W -Wall -Wcast-qual -Wmissing-prototypes -Wmissing-declarations -Wshadow $(WERROR)
++EXECFLAGS=-g -O2 -W -Wall -Wcast-qual -Wmissing-prototypes -Wmissing-declarations -Wshadow $(WERROR)
++CFLAGS=$(EXECFLAGS) -fPIC
+ CPPFLAGS=
+ 
+ INCLUDES=-Iinclude
+ 
+-all: snowball$(EXEEXT) libstemmer.a stemwords$(EXEEXT) $(C_OTHER_SOURCES) $(C_OTHER_HEADERS) $(C_OTHER_OBJECTS)
++all: snowball$(EXEEXT) libstemmer.so stemwords$(EXEEXT) $(C_OTHER_SOURCES) $(C_OTHER_HEADERS) $(C_OTHER_OBJECTS)
+ 
+ algorithms.mk: GNUmakefile libstemmer/mkalgorithms.pl $(MODULES)
+ 	libstemmer/mkalgorithms.pl algorithms.mk $(MODULES)
+@@ -390,7 +391,7 @@ $(STEMMING_DATA)/% $(STEMMING_DATA_ABS)/
+ 	@[ -f '$@' ] || { echo '$@: Test data not found'; echo 'Checkout the snowball-data repo as "$(STEMMING_DATA_ABS)"'; exit 1; }
+ 
+ snowball$(EXEEXT): $(COMPILER_OBJECTS)
+-	$(CC) $(CFLAGS) $(LDFLAGS) $(o_for_exe) $@ $^
++	$(CC) $(EXECFLAGS) $(LDFLAGS) $(o_for_exe) $@ $^
+ 
+ $(COMPILER_OBJECTS): $(COMPILER_HEADERS)
+ 
+@@ -444,20 +445,25 @@ libstemmer/modules_utf8.h libstemmer/mki
+ 
+ libstemmer/libstemmer.o: libstemmer/modules.h $(C_LIB_HEADERS)
+ 
++libstemmer.so: libstemmer/libstemmer.o $(RUNTIME_OBJECTS) $(C_LIB_OBJECTS)
++	$(CC) $(CFLAGS) $^ -shared -Wl,-h,libstemmer.so.0 -o $@.0.0.0 $(LDFLAGS)
++	ln -s libstemmer.so.0.0.0 libstemmer.so.0
++	ln -s libstemmer.so.0 libstemmer.so
++
+ libstemmer.a: libstemmer/libstemmer.o $(RUNTIME_OBJECTS) $(C_LIB_OBJECTS)
+ 	$(AR) $(ARFLAGS_)$@ $^
+ 
+ examples/%.o: examples/%.c
+-	$(CC) $(CFLAGS) $(INCLUDES) $(CPPFLAGS) -c $(o_for_obj) $@ $<
++	$(CC) $(EXECFLAGS) $(INCLUDES) $(CPPFLAGS) -c $(o_for_obj) $@ $<
+ 
+ stemwords$(EXEEXT): $(STEMWORDS_OBJECTS) libstemmer.a
+-	$(CC) $(CFLAGS) $(LDFLAGS) $(o_for_exe) $@ $^
++	$(CC) $(EXECFLAGS) $(LDFLAGS) $(o_for_exe) $@ $^
+ 
+ tests/%.o: tests/%.c
+-	$(CC) $(CFLAGS) $(INCLUDES) $(CPPFLAGS) -c $(o_for_obj) $@ $<
++	$(CC) $(EXECFLAGS) $(INCLUDES) $(CPPFLAGS) -c $(o_for_obj) $@ $<
+ 
+ stemtest$(EXEEXT): $(STEMTEST_OBJECTS) libstemmer.a
+-	$(CC) $(CFLAGS) $(LDFLAGS) $(o_for_exe) $@ $^
++	$(CC) $(EXECFLAGS) $(LDFLAGS) $(o_for_exe) $@ $^
+ 
+ $(c_src_dir)/stem_UTF_8_%.c $(c_src_dir)/stem_UTF_8_%.h: $(ALGORITHMS)/%.sbl snowball$(EXEEXT)
+ 	@mkdir -p $(c_src_dir)

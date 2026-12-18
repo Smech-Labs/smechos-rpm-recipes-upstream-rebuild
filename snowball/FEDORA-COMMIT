@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/snowball
+branch: rawhide
+commit: 6eaef1428cdcf67e0ad776ff4d361749b8168757
+committed: 2026-12-02T08:03:36-07:00
+subject: Version 3.2.1
