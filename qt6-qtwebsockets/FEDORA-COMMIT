@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/qt6-qtwebsockets
+branch: rawhide
+commit: 3c6de56406ea46e0926be9ddeea4639acc7b697c
+committed: 2026-12-04T11:23:49+01:00
+subject: 6.12.1
