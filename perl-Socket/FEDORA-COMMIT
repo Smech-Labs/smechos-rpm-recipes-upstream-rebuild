@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/perl-Socket
+branch: rawhide
+commit: 5a09fd9148da850bb498090f566f5ff5d23621c0
+committed: 2026-08-19T08:56:37+02:00
+subject: 2.043 bump (rhbz#2518011)
