@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/kf6-purpose
+branch: rawhide
+commit: e9c0a8601caef5909c3bd3b0441df0f08967bdff
+committed: 2026-12-08T10:54:24+01:00
+subject: Rebuild (qt6)
