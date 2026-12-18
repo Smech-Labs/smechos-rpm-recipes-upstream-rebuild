@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libgphoto2
+branch: rawhide
+commit: 1fe4527a73aebca01647d7fd32a54fe4112da1a4
+committed: 2026-09-10T23:33:55+02:00
+subject: Rebuilt for libxml-2.5.4
