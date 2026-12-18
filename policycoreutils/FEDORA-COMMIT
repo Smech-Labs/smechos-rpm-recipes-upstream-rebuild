@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/policycoreutils
+branch: rawhide
+commit: 69d4b74dcbe49dfd89627307c8d9ab8e0c73e6b1
+committed: 2026-12-16T20:50:26-05:00
+subject: Avoid unnecessary wheel dependency
