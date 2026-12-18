@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/cjson
+branch: rawhide
+commit: 28d14cc3736246b4526edafea3a0694676dbcd40
+committed: 2026-07-15T20:49:58+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
