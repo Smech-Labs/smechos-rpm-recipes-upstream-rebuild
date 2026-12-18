@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/plasma-workspace-wallpapers
+branch: rawhide
+commit: f4ed9eb494fda6a80205f7024ae8ffe6974451e6
+committed: 2026-12-01T18:40:26-05:00
+subject: 6.8.4
