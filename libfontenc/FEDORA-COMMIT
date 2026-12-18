@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libfontenc
+branch: rawhide
+commit: 174fe3f868fe543ffd09068c23d854fed9129df3
+committed: 2026-11-18T11:09:33+10:00
+subject: libfontenc 1.1.10 (CVE-2026-109908)
