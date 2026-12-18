@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libpq
+branch: rawhide
+commit: c534db6935b1e7296658a6c613ae6df73b811952
+committed: 2026-08-03T13:34:18+02:00
+subject: Use CentOS Stream test repository instead of Fedora
