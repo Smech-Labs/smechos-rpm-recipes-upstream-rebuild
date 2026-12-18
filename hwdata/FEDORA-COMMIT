@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/hwdata
+branch: rawhide
+commit: fd85c9150cb914b96e34d6ce15c6ebb3840621cc
+committed: 2026-12-07T07:51:31+01:00
+subject: New upstream version 0.414
