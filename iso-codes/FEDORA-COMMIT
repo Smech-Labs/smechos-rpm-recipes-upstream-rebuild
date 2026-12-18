@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/iso-codes
+branch: rawhide
+commit: 2bf234eb89753436c15900d7a7e421203167d974
+committed: 2026-07-16T04:03:47+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
