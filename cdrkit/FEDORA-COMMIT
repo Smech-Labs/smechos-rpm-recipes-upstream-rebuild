@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/cdrkit
+branch: rawhide
+commit: 3d3209e312ee29391bb3b999599548cb852a0e0b
+committed: 2026-07-15T20:41:01+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
