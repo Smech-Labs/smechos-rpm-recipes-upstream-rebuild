@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/efibootmgr
+branch: rawhide
+commit: b4be1eef7cdd48ed0435364ef63fc773ff71889b
+committed: 2026-07-15T22:14:50+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
