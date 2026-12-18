@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libXvMC
+branch: rawhide
+commit: fc306375f607ab85d1d3c92168e891b451dbea46
+committed: 2026-07-16T05:39:35+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
