@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/webrtc-audio-processing1
+branch: rawhide
+commit: 2e5c3156de954073f986abb92c99151d5aa92907
+committed: 2026-09-25T07:10:45+01:00
+subject: Rebuilt for abseil-cpp 20260817.0
