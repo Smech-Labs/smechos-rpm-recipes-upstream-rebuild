@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/kf6-knewstuff
+branch: rawhide
+commit: f53ab69a11ad06cf37641944467a02ebe20e1e8b
+committed: 2026-12-08T10:53:05+01:00
+subject: Rebuild (qt6)
