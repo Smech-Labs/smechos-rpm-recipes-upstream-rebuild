@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/perl-Carp
+branch: rawhide
+commit: 2ecfe4e4eab201e29a60352882c4e418c59fd437
+committed: 2026-07-22T12:03:31+02:00
+subject: Increase release to favour standalone package
