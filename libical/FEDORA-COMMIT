@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libical
+branch: rawhide
+commit: d9b74dd636faa5b481cb97983dac92f9a5d0fc0a
+committed: 2026-12-07T16:54:21+01:00
+subject: Update to 4.0.9
