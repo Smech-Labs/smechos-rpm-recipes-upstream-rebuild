@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libzip
+branch: rawhide
+commit: f90623bbd34f7eafc804d6a46f11ab79595c0147
+committed: 2026-10-14T15:13:08+02:00
+subject: v1.12.1
