@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/qt6-qtscxml
+branch: rawhide
+commit: bb7e3dab40afb42a70ec6b2816dcd93e0b534072
+committed: 2026-12-04T11:23:40+01:00
+subject: 6.12.1
