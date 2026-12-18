@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/plasma-systemmonitor
+branch: rawhide
+commit: 12d4dd885c338a228cd62facd8dff6d960926c5b
+committed: 2026-12-08T14:07:32+01:00
+subject: Rebuild (qt6)
