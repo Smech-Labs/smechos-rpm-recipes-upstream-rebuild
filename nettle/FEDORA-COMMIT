@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/nettle
+branch: rawhide
+commit: 7fbe48e439177774be47e5a89d4a247d66d35836
+committed: 2026-11-09T11:37:35+01:00
+subject: Verify source signatures with openpgpverify
