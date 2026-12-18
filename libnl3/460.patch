@@ -1,0 +1,33 @@
+From 9ef59bbc3f4bd2b2ceda96e1688af3c0d796d5be Mon Sep 17 00:00:00 2001
+From: Viktor Pashaiev <w.paszajew@gmail.com>
+Date: Wed, 7 Oct 2026 21:38:35 +0200
+Subject: [PATCH] include/linux: define __s128 and __u128 in types.h
+
+Linux 7.3 kernel UAPI headers on arm64 define vregs[32] in <asm/sigcontext.h> using __u128 instead of __uint128_t.
+
+Because libnl uses -I./include/linux-private, the bundled copy of <linux/types.h> shadows the system header from linux-libc-dev. When code includes <signal.h> (such as tests/test-cache-mngr.c), it pulls in <asm/sigcontext.h>, which fails to compile on arm64:
+
+  /usr/include/aarch64-linux-gnu/asm/sigcontext.h:81:9: error: unknown type name '__u128'
+
+Define __s128 and __u128 under __SIZEOF_INT128__ in the bundled <linux/types.h> to match upstream kernel UAPI headers.
+
+Signed-off-by: Viktor Pashaiev <w.paszajew@gmail.com>
+---
+ include/linux-private/linux/types.h | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/include/linux-private/linux/types.h b/include/linux-private/linux/types.h
+index 6546100a6..e6700138c 100644
+--- a/include/linux-private/linux/types.h
++++ b/include/linux-private/linux/types.h
+@@ -8,6 +8,10 @@
+ 
+ #include <linux/posix_types.h>
+ 
++#ifdef __SIZEOF_INT128__
++typedef __signed__ __int128 __s128 __attribute__((aligned(16)));
++typedef unsigned __int128 __u128 __attribute__((aligned(16)));
++#endif
+ 
+ /*
+  * Below are truly Linux-specific types that should never collide with

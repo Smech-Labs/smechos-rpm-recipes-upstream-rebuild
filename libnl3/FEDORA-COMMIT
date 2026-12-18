@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libnl3
+branch: rawhide
+commit: 4f0e3cd0faee0319b67fd14dbd1225852e9adfaf
+committed: 2026-11-26T15:50:47-05:00
+subject: Fix build on aarch64 with kernel 7.3+
