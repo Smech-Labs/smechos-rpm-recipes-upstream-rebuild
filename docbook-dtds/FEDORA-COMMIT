@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/docbook-dtds
+branch: rawhide
+commit: d92236e6ac4b4a5d48854bce705d201f278f9c33
+committed: 2026-09-10T22:29:55+02:00
+subject: Rebuilt for libxml-2.5.4
