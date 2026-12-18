@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libdmtx
+branch: rawhide
+commit: 79fe2483f7998187869512cd790612545fa76539
+committed: 2026-07-16T05:53:48+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
