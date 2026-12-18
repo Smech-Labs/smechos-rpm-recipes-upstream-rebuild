@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/gnutls
+branch: rawhide
+commit: fa2d40c32caac9b799fc2643f4c6cc887710c4ab
+committed: 2026-12-17T16:27:43+01:00
+subject: Update bundled leancrypto to 1.9.1, run its regression tests

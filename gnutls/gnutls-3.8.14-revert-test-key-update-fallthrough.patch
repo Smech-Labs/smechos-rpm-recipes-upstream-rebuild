@@ -1,0 +1,42 @@
+From 2ef7f0f1de1edd7a899c07119651f55c2a434487 Mon Sep 17 00:00:00 2001
+From: Alexander Sosedkin <monk@unboiled.info>
+Date: Thu, 19 Nov 2026 21:02:16 +0100
+Subject: [PATCH] Revert "tests/tls13/key_update: fall through to 5 and 6 as
+ well"
+
+This reverts commit 73a3ad0f3887030bf47f9ec83049560fe2e1bfe8.
+---
+ tests/tls13/key_update.c | 8 ++------
+ 1 file changed, 2 insertions(+), 6 deletions(-)
+
+diff --git a/tests/tls13/key_update.c b/tests/tls13/key_update.c
+index ce2e6f8ba..28b5d9f73 100644
+--- a/tests/tls13/key_update.c
++++ b/tests/tls13/key_update.c
+@@ -281,10 +281,8 @@ static void run(const char *name, unsigned test, int cfd, int sfd)
+ 		TRANSFER(server, client, MSG, strlen(MSG), buffer, MAX_BUF);
+ 		EMPTY_BUF(server, client, buffer, MAX_BUF);
+ 
+-		if (test != 0)
+-			break;
+ 		virt_sec_sleep(2);
+-		FALLTHROUGH;
++		break;
+ 	case 5:
+ 		success("%s: client cork\n", name);
+ 		gnutls_record_cork(client);
+@@ -321,10 +319,8 @@ static void run(const char *name, unsigned test, int cfd, int sfd)
+ 
+ 		EMPTY_BUF(server, client, buffer, MAX_BUF);
+ 
+-		if (test != 0)
+-			break;
+ 		virt_sec_sleep(2);
+-		FALLTHROUGH;
++		break;
+ 	case 6:
+ 		key_update_msg_inc = 0;
+ 		key_update_msg_out = 0;
+-- 
+2.56.0
+
