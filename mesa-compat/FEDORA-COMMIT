@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/mesa-compat
+branch: rawhide
+commit: ec53b6db39831904e76f2631121a4b9dde9f8c7e
+committed: 2026-07-16T08:10:33+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
