@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libcloudproviders
+branch: rawhide
+commit: b2b3af0e3341f0f96a870622ace86aad98393c46
+committed: 2026-11-05T08:58:00-05:00
+subject: Update to 0.4.2
