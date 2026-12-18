@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/desktop-file-utils
+branch: rawhide
+commit: 51fdd24f5bcc98baba3d277ac3c8268c15bef293
+committed: 2026-11-10T10:27:38-05:00
+subject: Drop upstreamed patch
