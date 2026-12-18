@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/sgml-common
+branch: rawhide
+commit: 224c456983172348cbf6cfb5587a511c13487a83
+committed: 2026-09-11T01:30:55+02:00
+subject: Rebuilt for libxml-2.5.4
