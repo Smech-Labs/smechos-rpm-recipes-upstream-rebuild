@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/python-cups
+branch: rawhide
+commit: 3cb25304a199a37d94c0da9cb844ab94bcafd317
+committed: 2026-11-30T20:34:54+01:00
+subject: rebuilt for cups 2.4.20
