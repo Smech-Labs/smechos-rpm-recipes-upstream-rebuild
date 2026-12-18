@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/kf6-ktexteditor
+branch: rawhide
+commit: ea1eac4ff7b89abeecd203b33ea19903a5caa254
+committed: 2026-12-05T11:07:57-05:00
+subject: 6.33.0
