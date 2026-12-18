@@ -1,0 +1,15 @@
+--- podman-sequoia-0.4.0/Cargo.toml	2006-07-24T01:21:28+00:00
++++ podman-sequoia-0.4.0/Cargo.toml	2026-09-29T00:44:56.677124+00:00
+@@ -40,12 +40,7 @@
+ repository = "https://github.com/ueno/podman-sequoia"
+ 
+ [features]
+-crypto-botan = ["sequoia-openpgp/crypto-botan"]
+-crypto-botan2 = ["sequoia-openpgp/crypto-botan2"]
+-crypto-cng = ["sequoia-openpgp/crypto-cng"]
+-crypto-nettle = ["sequoia-openpgp/crypto-nettle"]
+ crypto-openssl = ["sequoia-openpgp/crypto-openssl"]
+-crypto-rust = ["sequoia-openpgp/crypto-rust"]
+ default = ["crypto-openssl"]
+ 
+ [lib]

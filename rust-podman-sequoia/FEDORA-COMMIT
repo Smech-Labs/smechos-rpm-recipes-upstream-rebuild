@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/rust-podman-sequoia
+branch: rawhide
+commit: 501abc43ff51834f3a773dcf759f41ec8db8320b
+committed: 2026-09-29T10:05:03+09:00
+subject: Update to 0.4.0
