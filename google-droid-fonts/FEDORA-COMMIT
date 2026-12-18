@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/google-droid-fonts
+branch: rawhide
+commit: fa697baf6dd26d0e8063cf06aebc5e724b0ef6fe
+committed: 2026-07-16T02:39:12+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
