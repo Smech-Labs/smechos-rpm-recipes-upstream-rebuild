@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/hiredis
+branch: rawhide
+commit: 724e0e2c02e08809653a95a0e56df46207b9e7e1
+committed: 2026-07-16T03:17:38+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
