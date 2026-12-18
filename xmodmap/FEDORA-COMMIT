@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/xmodmap
+branch: rawhide
+commit: fb7803313992f75fab87548561dec12bdd2d1e28
+committed: 2026-07-21T02:22:48-03:00
+subject: switch from autotools to meson build system
