@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libkml
+branch: rawhide
+commit: 66089b01f54936be3e5be57c45d2c6cd1d301779
+committed: 2026-09-23T22:39:00+02:00
+subject: Rebuild (mingw-python-3.14)
