@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/tzdata
+branch: rawhide
+commit: a53f979cef736dea4c47115bf899b5393135ebe5
+committed: 2026-11-03T22:48:47-05:00
+subject: Update to tzdata-2026f (#2562623) - Cuba will not fall back on 2026-11-01.  Cuba will stay on -04   through 2027-11-07. - There will be no more leap seconds.  The leap seconds tables will   no longer expire. - Improve 1965/1966 data for Brazil. - Revert temporary zonenow.tab changes.
