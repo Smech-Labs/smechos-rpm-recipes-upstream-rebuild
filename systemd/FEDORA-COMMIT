@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/systemd
+branch: rawhide
+commit: b4099d623a78f61863fbad88d4a2019e761825f0
+committed: 2026-12-17T16:15:53+01:00
+subject: Version 263
