@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libwebp
+branch: rawhide
+commit: 7b6f6c730000153a3a009c09c40bad79725ab27d
+committed: 2026-07-16T07:03:21+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
