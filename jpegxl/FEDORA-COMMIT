@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/jpegxl
+branch: rawhide
+commit: ba469e4fcd518642b7c18877163cfe69d98fa503
+committed: 2026-11-17T10:53:15+01:00
+subject: Fix build on RISC-V
