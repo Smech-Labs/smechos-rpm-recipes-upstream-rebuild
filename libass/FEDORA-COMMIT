@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libass
+branch: rawhide
+commit: c314c9e9b253c9921f803336ada20cb5517cdbde
+committed: 2026-10-04T15:57:16-05:00
+subject: Rebuild for libunibreak 8
