@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libedit
+branch: rawhide
+commit: a6bed928393188091259e2f1031a1bba6c46d44b
+committed: 2026-07-16T05:56:31+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
