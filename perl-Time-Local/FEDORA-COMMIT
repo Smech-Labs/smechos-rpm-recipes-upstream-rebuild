@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/perl-Time-Local
+branch: rawhide
+commit: 08b113388555d087f935cf226c0fe904b37c338b
+committed: 2026-07-22T12:19:52+02:00
+subject: Increase release to favour standalone package
