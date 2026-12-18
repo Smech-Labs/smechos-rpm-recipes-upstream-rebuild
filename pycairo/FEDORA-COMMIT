@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/pycairo
+branch: rawhide
+commit: 1c4aefa23b584ee2fc21d36e6bbebf0ed142e481
+committed: 2026-07-22T10:47:30+02:00
+subject: Rebuilt for Python 3.15.0b4 ABI change
