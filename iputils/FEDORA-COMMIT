@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/iputils
+branch: rawhide
+commit: 77cde9e8aee33396878770570daf2673aa84dd62
+committed: 2026-07-16T04:01:12+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
