@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/cmake
+branch: rawhide
+commit: 5ec8313e32e17bc28b86f3c82a57b23b0e3acf00
+committed: 2026-11-16T09:36:07+01:00
+subject: Update to 4.5.0
