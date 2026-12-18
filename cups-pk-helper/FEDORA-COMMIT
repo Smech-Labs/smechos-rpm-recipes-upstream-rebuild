@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/cups-pk-helper
+branch: rawhide
+commit: 20957cab3dbc3aaa480813acfcddfc8595ae0c54
+committed: 2026-11-30T16:57:04+01:00
+subject: Rebuilt for CUPS 2.4.20
