@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/lockdev
+branch: rawhide
+commit: 333ca59c4b4284f81ec06f7cb40b0f8e00395ce6
+committed: 2026-07-16T07:19:28+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
