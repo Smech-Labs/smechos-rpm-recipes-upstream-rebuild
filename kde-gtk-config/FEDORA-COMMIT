@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/kde-gtk-config
+branch: rawhide
+commit: a9769ee8ebca21df1a20b6d7a25be9bd891e44c1
+committed: 2026-12-01T18:34:09-05:00
+subject: 6.8.4
