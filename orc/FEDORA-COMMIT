@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/orc
+branch: rawhide
+commit: 1a199937d809bf2eca668bcd5d0c6bce72b8291d
+committed: 2026-07-16T10:36:47+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
