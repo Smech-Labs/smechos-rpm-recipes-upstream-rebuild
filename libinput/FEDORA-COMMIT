@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libinput
+branch: rawhide
+commit: d789d2daac6a81cf823c68a75d612556079ed12e
+committed: 2026-12-17T10:45:36+10:00
+subject: libinput 1.33.1
