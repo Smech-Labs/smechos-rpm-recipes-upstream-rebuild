@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/kdialog
+branch: rawhide
+commit: ffa0b490ed10ebdd14dba6aab7638a2c646689fd
+committed: 2026-12-09T18:41:00-05:00
+subject: 26.12.0
