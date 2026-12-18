@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/signon
+branch: rawhide
+commit: 738874eec0b237b448124926b56b7ca7aefb3f11
+committed: 2026-07-17T06:31:21+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
