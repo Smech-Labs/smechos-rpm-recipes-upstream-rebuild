@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/fsverity-utils
+branch: rawhide
+commit: cdbfcc366df25bf87482f54686434ce037fc7625
+committed: 2026-07-15T23:30:57+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
