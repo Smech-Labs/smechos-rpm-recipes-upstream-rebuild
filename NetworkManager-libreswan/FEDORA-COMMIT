@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/NetworkManager-libreswan
+branch: rawhide
+commit: b7e4ba18fe1d70d4b5aa7f19955480714b6e84c5
+committed: 2026-09-16T07:37:43+00:00
+subject: Update to 1.2.31 upstream release
