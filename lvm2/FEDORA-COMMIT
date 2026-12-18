@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/lvm2
+branch: rawhide
+commit: 7540514006b0c4c9f525488e8351bab984c46419
+committed: 2026-10-27T20:47:27+01:00
+subject: Fix BuildRequires for liburing
