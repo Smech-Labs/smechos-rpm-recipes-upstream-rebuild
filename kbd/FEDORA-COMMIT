@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/kbd
+branch: rawhide
+commit: 1e4f932e58cf4a3ec76bc8d5c4dc3cef51cff413
+committed: 2026-10-21T09:22:12+02:00
+subject: Make sure vlock -a holds the foreground VT
