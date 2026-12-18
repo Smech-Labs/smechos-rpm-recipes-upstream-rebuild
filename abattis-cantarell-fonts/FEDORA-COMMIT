@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/abattis-cantarell-fonts
+branch: rawhide
+commit: 05525fa5015e4d0975d64d9a45e68d8d0ddc53b6
+committed: 2026-11-30T17:27:51+09:00
+subject: New upstream release
