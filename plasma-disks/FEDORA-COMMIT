@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/plasma-disks
+branch: rawhide
+commit: 1eb93cab2059f58400efc392348b4f1d4ad00ad2
+committed: 2026-12-01T18:37:54-05:00
+subject: 6.8.4
