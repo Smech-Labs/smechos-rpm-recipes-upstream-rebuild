@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/perl
+branch: rawhide
+commit: 4f999e8e0707cbe01e83f87a632799b724f571f6
+committed: 2026-11-03T16:05:36+01:00
+subject: Fix heap buffer out-of-bounds access in regex superlinear cache for large strings (CVE-2026-15534)
