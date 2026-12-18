@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/distribution-gpg-keys
+branch: rawhide
+commit: acca60c1013241176d0fdd1a2c2944914373591f
+committed: 2026-12-07T08:23:02+01:00
+subject: Update distribution-gpg-keys to 1.125-1
