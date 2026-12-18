@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libgpg-error
+branch: rawhide
+commit: f62148a73ed86613e8c0240864a0d49708f9e084
+committed: 2026-12-02T20:54:55+01:00
+subject: New upstream release (#2588707)
