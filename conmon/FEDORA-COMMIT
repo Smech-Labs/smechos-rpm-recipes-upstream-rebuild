@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/conmon
+branch: rawhide
+commit: 2af4800cbc0e590ebefc534dc7c0dc4b2755aedb
+committed: 2026-07-23T09:44:53-07:00
+subject: Resolve i686 builds
