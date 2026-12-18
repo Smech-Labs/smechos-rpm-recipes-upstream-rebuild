@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/f45-backgrounds
+branch: rawhide
+commit: 6b1231a91e21807d1aa22d8d80ccba0516bb2b8b
+committed: 2026-11-08T12:03:28-07:00
+subject: Update to upstream 45.0.4
