@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/hidapi
+branch: rawhide
+commit: c4b46a99be7ed44e5f8b52a462b70849f3f82b04
+committed: 2026-11-16T20:17:12-05:00
+subject: Update to new upstream release 0.16.0 (#2573676)
