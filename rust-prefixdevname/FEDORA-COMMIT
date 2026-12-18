@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/rust-prefixdevname
+branch: rawhide
+commit: 3008db878a00a83124c3db48f31fdbdbfef6db27
+committed: 2026-07-17T04:03:00+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
