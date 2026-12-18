@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/xorg-x11-drv-wacom
+branch: rawhide
+commit: 5f7dcb39f7ef1c5c6af700db6ab209a45678e179
+committed: 2026-07-17T09:22:34+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
