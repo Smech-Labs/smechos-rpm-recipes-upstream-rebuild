@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/polkit
+branch: rawhide
+commit: c7274ab8df14af9107ab1e68b401f3979dd78326
+committed: 2026-12-15T09:56:34+01:00
+subject: Prevent pidfd reuse in retained authorization checks
