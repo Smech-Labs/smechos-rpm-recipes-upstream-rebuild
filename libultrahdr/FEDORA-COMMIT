@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libultrahdr
+branch: rawhide
+commit: 2918deee1fad899321c90321903a54a651ff6001
+committed: 2026-07-16T06:52:31+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
