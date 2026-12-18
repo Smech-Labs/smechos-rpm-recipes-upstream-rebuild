@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/python-pygdbmi
+branch: rawhide
+commit: 51162c36a85963c43ae37532e17bb78d51e5bae9
+committed: 2026-07-16T21:04:27+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
