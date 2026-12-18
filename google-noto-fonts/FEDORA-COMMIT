@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/google-noto-fonts
+branch: rawhide
+commit: 82ff1ca7d43cad825c8f92f1919a011ee8d23517
+committed: 2026-12-03T17:09:14+09:00
+subject: Update to the monthly release of 2026.12.01
