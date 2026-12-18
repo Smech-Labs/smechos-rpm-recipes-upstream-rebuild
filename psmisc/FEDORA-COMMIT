@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/psmisc
+branch: rawhide
+commit: 6b4432812deace66acbb3f74984253ad43468880
+committed: 2026-07-16T17:45:41+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
