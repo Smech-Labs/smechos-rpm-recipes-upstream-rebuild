@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/tesseract-tessdata
+branch: rawhide
+commit: 076f9c04acc0a2f9dd031d2cb295bfd0773037e6
+committed: 2026-07-17T07:29:45+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
