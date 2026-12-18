@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libtheora
+branch: rawhide
+commit: aaf34ac26d00a0b579e736c12a16e0cd11706624
+committed: 2026-07-16T06:49:01+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
