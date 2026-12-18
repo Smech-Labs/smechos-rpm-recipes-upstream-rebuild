@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/unity-gtk-module
+branch: rawhide
+commit: efcf86c33f345ecf1194e0e3f3cd374beedfc904
+committed: 2026-07-17T08:12:05+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
