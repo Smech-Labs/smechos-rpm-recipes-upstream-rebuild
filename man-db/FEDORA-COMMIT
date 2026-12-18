@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/man-db
+branch: rawhide
+commit: 9bb2469a5a94e30b67291bcb4aa6d8f1b6776f75
+committed: 2026-10-23T16:10:20+02:00
+subject: Verify source signatures with openpgpverify
