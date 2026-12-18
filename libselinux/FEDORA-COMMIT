@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libselinux
+branch: rawhide
+commit: f389770499842dd0c8b764ba8a448cd04724bddd
+committed: 2026-12-16T20:39:56-05:00
+subject: Avoid unnecessary wheel dependency
