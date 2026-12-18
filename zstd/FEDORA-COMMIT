@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/zstd
+branch: rawhide
+commit: 599b369fed07971d9b3a4d3f139903419cfbcca8
+committed: 2026-11-27T18:55:43+00:00
+subject: Require matching libzstd-devel isa for libzstd-static

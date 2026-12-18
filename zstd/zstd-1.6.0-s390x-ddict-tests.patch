@@ -1,0 +1,21 @@
+--- a/tests/fuzzer.c
++++ b/tests/fuzzer.c
+@@ -6717,6 +6717,10 @@
+         }
+         DISPLAYLEVEL(3, "OK \n");
+ 
++#ifdef __s390x__
++        /* The dictionary IDs in these two tests assume little-endian byte order. */
++        DISPLAYLEVEL(3, "Skipping two DDict hashset tests on s390x\n");
++#else
+         DISPLAYLEVEL(3, "test%3i : DDict hashset OOB T283341343 (ASAN) : ", testNb++);
+         {
+             /* Simplified repro for T283341343 - relies on ASAN to catch OOB read.
+@@ -6899,6 +6903,7 @@
+         _oob_write_skip2: ;
+         }
+         DISPLAYLEVEL(3, "OK (ASAN would report OOB write if vulnerable)\n");
++#endif
+ 
+         DISPLAYLEVEL(3, "test%3i : DDict hashset is dropped by reset and refDDict(NULL) : ", testNb++);
+         {   /* After a parameter reset or refDDict(NULL), a frame must not select
