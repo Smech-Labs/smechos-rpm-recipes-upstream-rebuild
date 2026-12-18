@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libXmu
+branch: rawhide
+commit: 96afc223485c6a28137852a0ebcb251c63509730
+committed: 2026-07-21T07:39:51+02:00
+subject: Remove stale 'xmlto' BuildRequires
