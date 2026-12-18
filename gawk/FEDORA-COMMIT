@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/gawk
+branch: rawhide
+commit: c275db8bdb8e4d1ac4d7d479cf751a7b54cccec0
+committed: 2026-11-18T12:13:14+01:00
+subject: Fix a wrong changelog entry in the previous commit
