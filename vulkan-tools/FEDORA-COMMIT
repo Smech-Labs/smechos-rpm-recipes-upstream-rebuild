@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/vulkan-tools
+branch: rawhide
+commit: 3009298264ff806deda6694a4409845f3b55535c
+committed: 2026-12-17T14:01:11-06:00
+subject: Package new vkcube desktop files and icons
