@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libgeotiff
+branch: rawhide
+commit: 8808db5b0d3ca0f08e0bb5c9583bb7acad1754ac
+committed: 2026-07-16T06:03:36+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
