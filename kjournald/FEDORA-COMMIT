@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/kjournald
+branch: rawhide
+commit: 636916d6459eedf640849b006d1f5de18c3df0ad
+committed: 2026-12-09T18:44:31-05:00
+subject: 26.12.0
