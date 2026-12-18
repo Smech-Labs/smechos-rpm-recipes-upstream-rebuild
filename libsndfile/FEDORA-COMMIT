@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libsndfile
+branch: rawhide
+commit: 5ff8e8376b5b62374e42a3a58483b3a4a47537fc
+committed: 2026-08-13T10:23:32+00:00
+subject: Fix libsndfile-1.0.25-system-gsm.patch
