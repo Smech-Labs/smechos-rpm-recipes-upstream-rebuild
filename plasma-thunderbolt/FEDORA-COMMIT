@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/plasma-thunderbolt
+branch: rawhide
+commit: c6794c6c16fa53882a55a185248c445bbf3372e2
+committed: 2026-12-01T18:39:52-05:00
+subject: 6.8.4
