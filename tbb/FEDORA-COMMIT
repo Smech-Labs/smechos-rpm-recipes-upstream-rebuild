@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/tbb
+branch: rawhide
+commit: 62030d65302878b78fb8bd7ed4746c36e1588bc0
+committed: 2026-10-30T11:18:17-06:00
+subject: Version 2023.2.0
