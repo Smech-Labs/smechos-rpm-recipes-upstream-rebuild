@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libnftnl
+branch: rawhide
+commit: 7923bda1581adfbdebc693508edadd34d8d08106
+committed: 2026-10-23T16:46:21+02:00
+subject: Verify source signatures with openpgpverify
