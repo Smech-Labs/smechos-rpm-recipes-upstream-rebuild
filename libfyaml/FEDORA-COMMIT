@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libfyaml
+branch: rawhide
+commit: dedcfabb09fcab3c6ec6efd74c7f9d879c7c4f02
+committed: 2026-11-12T18:49:54-05:00
+subject: Drop unused patch
