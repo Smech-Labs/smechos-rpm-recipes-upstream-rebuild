@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/kf6-kwidgetsaddons
+branch: rawhide
+commit: cd995c351380206940052ee094f583e790e9a61c
+committed: 2026-12-11T08:52:24+01:00
+subject: Rebuild (qt6)
