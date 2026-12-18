@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/kf6-kunitconversion
+branch: rawhide
+commit: 49c78f644ed1dd3a853fe4f6e06bb671b7c6b96a
+committed: 2026-12-11T08:50:58+01:00
+subject: Rebuild (qt6)
