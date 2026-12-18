@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libcanberra
+branch: rawhide
+commit: 58ede5c70d9f6885b0d5e24695fc50c258ebe5c8
+committed: 2026-07-16T05:45:58+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
