@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libxml2_2.13
+branch: rawhide
+commit: deb2877da851329277f2fde2c5698034c719f3e2
+committed: 2026-09-08T23:33:58+02:00
+subject: Mark devel subpackage as Conflicting with libxml2-devel
