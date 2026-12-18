@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/xorg-x11-xauth
+branch: rawhide
+commit: 926c58357d3c0ded3039848c894a3b39e1cff3d0
+committed: 2026-07-17T09:23:14+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
