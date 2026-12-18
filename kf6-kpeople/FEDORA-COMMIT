@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/kf6-kpeople
+branch: rawhide
+commit: 8fec2094706986c180d32bdf207ad8295b096bc6
+committed: 2026-12-05T11:06:57-05:00
+subject: 6.33.0
