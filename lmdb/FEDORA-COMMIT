@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/lmdb
+branch: rawhide
+commit: 3904fb372f44f924ad30c5baf80344928ee68c6c
+committed: 2026-07-16T07:18:48+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
