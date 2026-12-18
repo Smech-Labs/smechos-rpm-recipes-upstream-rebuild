@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/NetworkManager-openconnect
+branch: rawhide
+commit: 16aebe44a8e2c5b87bf97ea733d0ef9c7c6817b0
+committed: 2026-10-01T18:37:12-04:00
+subject: apply (unmerged) fix from upstream to allow per-user use again
