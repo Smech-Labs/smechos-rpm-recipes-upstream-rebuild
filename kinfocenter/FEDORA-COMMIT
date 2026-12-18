@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/kinfocenter
+branch: rawhide
+commit: df70b5354e43182db35f485a075f53d90bd7a84c
+committed: 2026-12-08T14:00:07+01:00
+subject: Rebuild (qt6)
