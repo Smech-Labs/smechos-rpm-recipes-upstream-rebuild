@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/mariadb12.3
+branch: rawhide
+commit: e088074b12f8cacdd4262aeaa4b051a1301d401c
+committed: 2026-12-18T00:32:33+01:00
+subject: [bugfix] Read the mysql home directory from passwd in 'mariadb-check-homedir'
