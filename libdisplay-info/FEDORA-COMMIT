@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libdisplay-info
+branch: rawhide
+commit: 81fd4e84179ad77c003252a30f9c78c84990d796
+committed: 2026-11-04T18:17:45+01:00
+subject: Verify source signatures with openpgpverify
