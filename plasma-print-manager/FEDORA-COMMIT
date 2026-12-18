@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/plasma-print-manager
+branch: rawhide
+commit: e1c49c9025d822475185dc476dd5e360336bd041
+committed: 2026-12-08T14:06:44+01:00
+subject: Rebuild (qt6)
