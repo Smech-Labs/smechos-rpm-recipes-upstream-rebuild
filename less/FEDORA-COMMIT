@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/less
+branch: rawhide
+commit: 12348baa2e60cdc9d748fd1beee54fcf7a27ca82
+committed: 2026-12-16T11:12:21+01:00
+subject: fix CVE-2026-145754: terminal filter bypass via nested escape sequences (rhbz@2598477)
