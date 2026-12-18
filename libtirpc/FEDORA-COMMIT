@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libtirpc
+branch: rawhide
+commit: 7126a95c5436488b9c9bbc20a4ffd53d35bfae88
+committed: 2026-11-27T19:16:58-05:00
+subject: Updated to the latest upstream RC release: libtirpc-1-3-9-rc1
