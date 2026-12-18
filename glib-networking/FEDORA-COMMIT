@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/glib-networking
+branch: rawhide
+commit: 3ec28564e66e90dca6cdc02b7ae9c8b350448d83
+committed: 2026-10-27T17:14:30-04:00
+subject: Update to 2.90.1
