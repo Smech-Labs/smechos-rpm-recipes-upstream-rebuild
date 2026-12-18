@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/dmidecode
+branch: rawhide
+commit: 664a85584b0c954a87be99006a45bdc2235bb025
+committed: 2026-07-15T21:51:58+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
