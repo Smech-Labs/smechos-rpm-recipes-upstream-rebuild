@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/hwinfo
+branch: rawhide
+commit: 6020eb4a8b4e23f48daff6f31f33e7578cd257b7
+committed: 2026-10-10T12:00:00+02:00
+subject: Update to v26.0 (rhbz#1816842)
