@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/xrdb
+branch: rawhide
+commit: 46d4e35215d658b1ba51748cc4c18778d5b95cf1
+committed: 2026-07-17T09:25:39+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
