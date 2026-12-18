@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/xdg-utils
+branch: rawhide
+commit: af97234f0f04dfa8f38c8ea535c31981160ff532
+committed: 2026-07-17T09:06:27+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
