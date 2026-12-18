@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/kfind
+branch: rawhide
+commit: dba3acf1250f97fb2c86723e79ea0bce9c0f8c33
+committed: 2026-12-09T18:41:49-05:00
+subject: 26.12.0
