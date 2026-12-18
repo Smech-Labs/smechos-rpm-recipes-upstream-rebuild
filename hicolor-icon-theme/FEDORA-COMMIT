@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/hicolor-icon-theme
+branch: rawhide
+commit: 097281c35d7451e51d03b8ff44eceac903e5c9cd
+committed: 2026-07-16T03:14:16+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
