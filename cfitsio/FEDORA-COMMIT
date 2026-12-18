@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/cfitsio
+branch: rawhide
+commit: 52ea54c2a3b6bcc4d1544490b6d8056945d9099e
+committed: 2026-10-02T23:09:45-06:00
+subject: Update to 4.7.0
