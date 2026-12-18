@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/xcb-util
+branch: rawhide
+commit: 0f1b53bfec87a0cdfbd73d25a41acd30ad100b38
+committed: 2026-07-17T09:03:00+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
