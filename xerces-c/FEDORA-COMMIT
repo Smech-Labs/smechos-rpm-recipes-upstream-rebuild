@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/xerces-c
+branch: rawhide
+commit: be9c25ad8dca56abf9a91e67ef42403ad43f5717
+committed: 2026-11-03T09:48:49+01:00
+subject: Verify source signatures with openpgpverify
