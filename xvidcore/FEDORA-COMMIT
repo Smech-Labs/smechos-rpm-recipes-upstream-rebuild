@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/xvidcore
+branch: rawhide
+commit: bb6656f2ef700abf034cacc6e1d11b74af748e60
+committed: 2026-07-17T09:29:48+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
