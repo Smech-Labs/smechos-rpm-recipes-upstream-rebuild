@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/perl-Digest-MD5
+branch: rawhide
+commit: c0e53d07aa76182baf8472f0a72b78208ab8aa6e
+committed: 2026-07-22T12:05:55+02:00
+subject: Increase release to favour standalone package
