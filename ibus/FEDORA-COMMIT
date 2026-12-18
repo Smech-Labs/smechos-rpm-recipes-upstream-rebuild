@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/ibus
+branch: rawhide
+commit: 84307394467de3caa924d879d826d92dac9a5e15
+committed: 2026-11-12T11:24:56+09:00
+subject: Fix CI and memory issues
