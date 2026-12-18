@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libXv
+branch: rawhide
+commit: 956307eddd52ca9873165d7c967bfeef8eba1d3d
+committed: 2026-07-16T05:39:29+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
