@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/netcdf
+branch: rawhide
+commit: 096bb307d63f99ac3c726e70d9a53c8ba17a4a42
+committed: 2026-10-27T14:45:33+01:00
+subject: Rebuilt for mpich-5.0.2
