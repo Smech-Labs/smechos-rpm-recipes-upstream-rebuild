@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/ksanecore
+branch: rawhide
+commit: 3e5c66d938a9480d78ca95a595183997cd9982d6
+committed: 2026-12-09T18:50:07-05:00
+subject: 26.12.0

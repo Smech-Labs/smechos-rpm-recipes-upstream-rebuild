@@ -1,0 +1,3 @@
+# ksanecore
+
+The ksanecore package
