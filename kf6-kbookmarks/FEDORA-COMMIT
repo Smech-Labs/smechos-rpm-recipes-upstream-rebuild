@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/kf6-kbookmarks
+branch: rawhide
+commit: f624a8b63f9bd6d6e91314f8304e43cea3e6ab00
+committed: 2026-12-05T11:02:12-05:00
+subject: 6.33.0
