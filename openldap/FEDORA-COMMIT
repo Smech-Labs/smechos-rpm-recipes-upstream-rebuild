@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/openldap
+branch: rawhide
+commit: f4854713ed748c9806ef672364626bbd2b1e058f
+committed: 2026-10-22T22:28:02+02:00
+subject: Update to 2.6.16
