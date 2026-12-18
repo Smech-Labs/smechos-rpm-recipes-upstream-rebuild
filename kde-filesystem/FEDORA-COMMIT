@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/kde-filesystem
+branch: rawhide
+commit: 4f395f604e7ed4011226d72aa27bff0bb7b2aee2
+committed: 2026-07-16T04:34:35+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
