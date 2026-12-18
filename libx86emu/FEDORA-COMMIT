@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libx86emu
+branch: rawhide
+commit: 920f91fa7d2c4a07eeed1ac128b27c00bf75c096
+committed: 2026-07-16T07:04:56+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
