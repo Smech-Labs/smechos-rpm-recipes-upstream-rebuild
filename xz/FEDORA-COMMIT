@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/xz
+branch: rawhide
+commit: 87d21cd582869858c4dbb1f700816329851de7c0
+committed: 2026-12-16T10:52:14+00:00
+subject: Add zh_TW
