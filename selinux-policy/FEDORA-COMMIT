@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/selinux-policy
+branch: rawhide
+commit: 59b7836c852237f12e715a05bbd7f055fbd4b9ae
+committed: 2026-12-17T20:54:06+01:00
+subject: * Thu Dec 17 2026 Zdenek Pytela <zpytela@redhat.com> - 45.34-1
