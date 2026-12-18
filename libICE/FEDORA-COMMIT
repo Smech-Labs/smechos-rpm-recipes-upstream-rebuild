@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libICE
+branch: rawhide
+commit: 9c58df00621cd95abb48ca1728e9c2dd3a6139f5
+committed: 2026-07-16T05:36:22+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
