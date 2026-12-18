@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/dosfstools
+branch: rawhide
+commit: af8a7895d073820a6e4d954db958c5955edfd4f9
+committed: 2026-08-27T17:30:29+02:00
+subject: Backport patch to honour $SOURCE_DATE_EPOCH
