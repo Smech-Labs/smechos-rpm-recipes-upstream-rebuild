@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/krusader
+branch: rawhide
+commit: 5f52d7ff91c0997611dcb6800dcc25c638d2f6e3
+committed: 2026-07-16T05:18:18+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
