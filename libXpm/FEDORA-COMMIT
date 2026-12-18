@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libXpm
+branch: rawhide
+commit: 3a020942bdc7acc7d0bf0612b7e982413c790a9b
+committed: 2026-07-25T18:34:16-03:00
+subject: opt-in to packit for rawhide
