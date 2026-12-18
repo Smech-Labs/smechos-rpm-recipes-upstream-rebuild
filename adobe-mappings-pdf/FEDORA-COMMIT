@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/adobe-mappings-pdf
+branch: rawhide
+commit: ea9ddd63494424c9d2cdf72ea02c2f25fba377b0
+committed: 2026-07-15T19:12:26+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
