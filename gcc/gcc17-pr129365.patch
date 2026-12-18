@@ -1,0 +1,207 @@
+rs6000: Fix prefixed detection for SFmode/SImode unspec moves
+
+The SFmode/SImode unspec moves can be either D-form FPR moves
+(lfs/stfs) or DS-form VSX moves (lxssp/stxssp).  prefixed_load_p and
+prefixed_store_p used the memory mode (SImode) with
+NON_PREFIXED_DEFAULT, which selects D-form, so an unaligned lxssp or
+stxssp offset was not marked prefixed and the assembler rejected it.
+
+Use the register mode to select the non-prefixed form, which gives D
+for FPR lfs/stfs and DS for Altivec/VSX lxssp/stxssp.  Also rename
+is_lfs_stfs_insn to is_sf_si_unspec_insn and update the comments,
+including the wY constraint comment.
+
+Assisted-by: LLM for analysis.
+
+2026-12-10  Avinash Jayakar  <avinashd@linux.ibm.com>
+
+gcc/
+	PR target/129365
+	* config/rs6000/rs6000.cc (is_sf_si_unspec_insn): Rename from
+	is_lfs_stfs_insn.  Update comment.
+	(prefixed_load_p): Use the register mode for the SF/SI unspec
+	moves so lxssp is treated as DS-form.
+	(prefixed_store_p): Likewise for stxssp.
+	* config/rs6000/constraints.md (wY): Document that prefixed D-form
+	addresses are also accepted.
+
+gcc/testsuite/
+	PR target/129365
+	* gcc.target/powerpc/pr129365.c: New test.
+
+--- a/gcc/config/rs6000/constraints.md
++++ b/gcc/config/rs6000/constraints.md
+@@ -150,9 +150,12 @@ (define_constraint "wS"
+ 
+ ;; ISA 3.0 DS-form instruction that has the bottom 2 bits 0 and no update form.
+ ;; Used by LXSD/STXSD/LXSSP/STXSSP.  In contrast to "Y", the multiple-of-four
+-;; offset is enforced for 32-bit too.
++;; offset is enforced for 32-bit too.  When prefixed instructions are
++;; supported, this also accepts addresses whose offset is not a multiple of 4,
++;; because the prefixed form uses a D-form displacement for e.g., lxssp/plxssp.
+ (define_memory_constraint "wY"
+-  "@internal A memory operand for a DS-form instruction."
++  "@internal A memory operand for a DS-form instruction, or its prefixed
++   D-form equivalent when prefixed instructions are supported."
+   (and (match_code "mem")
+        (not (match_test "update_address_mem (op, mode)"))
+        (match_test "mem_operand_ds_form (op, mode)")))
+--- a/gcc/config/rs6000/rs6000.cc
++++ b/gcc/config/rs6000/rs6000.cc
+@@ -27383,18 +27383,21 @@ pcrel_opt_valid_mem_p (rtx reg, machine_mode mode, rtx mem)
+ 	  || iform == INSN_FORM_DQ);
+ }
+ 
+-/* Helper function to see if we're potentially looking at lfs/stfs.
++/* Helper function to see if we're potentially looking at one of the
++   SFmode/SImode moves that use UNSPEC_SF_FROM_SI or UNSPEC_SI_FROM_SF.
++   Depending on the register class, these become either D-form FPR moves
++   (lfs/stfs) or DS-form VSX moves (lxssp/stxssp):
+    - PARALLEL containing a SET and a CLOBBER
+-   - stfs:
++   - stfs/stxssp:
+     - SET is from UNSPEC_SI_FROM_SF to MEM:SI
+     - CLOBBER is a V4SF
+-   - lfs:
++   - lfs/lxssp:
+     - SET is from UNSPEC_SF_FROM_SI to REG:SF
+     - CLOBBER is a DI
+  */
+ 
+ static bool
+-is_lfs_stfs_insn (rtx_insn *insn)
++is_sf_si_unspec_insn (rtx_insn *insn)
+ {
+   rtx pattern = PATTERN (insn);
+   if (GET_CODE (pattern) != PARALLEL)
+@@ -27412,9 +27415,8 @@ is_lfs_stfs_insn (rtx_insn *insn)
+   if (GET_CODE (clobber) != CLOBBER)
+     return false;
+ 
+-  /* All we care is that the destination of the SET is a mem:SI,
+-     the source should be an UNSPEC_SI_FROM_SF, and the clobber
+-     should be a scratch:V4SF.  */
++  /* The clobber is always a SCRATCH; the other modes distinguish the
++     two forms.  */
+ 
+   rtx dest = SET_DEST (set);
+   rtx src = SET_SRC (set);
+@@ -27423,13 +27425,15 @@ is_lfs_stfs_insn (rtx_insn *insn)
+   if (GET_CODE (src) != UNSPEC)
+     return false;
+ 
+-  /* stfs case.  */
++  /* stfs/stxssp case.  The memory destination is SImode and the
++     scratch is V4SFmode.  */
+   if (XINT (src, 1) == UNSPEC_SI_FROM_SF
+       && GET_CODE (dest) == MEM && GET_MODE (dest) == SImode
+       && GET_CODE (scratch) == SCRATCH && GET_MODE (scratch) == V4SFmode)
+     return true;
+ 
+-  /* lfs case.  */
++  /* lfs/lxssp case.  The register destination is SFmode and the
++     scratch is DImode.  */
+   if (XINT (src, 1) == UNSPEC_SF_FROM_SI
+       && GET_CODE (dest) == REG && GET_MODE (dest) == SFmode
+       && GET_CODE (scratch) == SCRATCH && GET_MODE (scratch) == DImode)
+@@ -27548,8 +27552,15 @@ prefixed_load_p (rtx_insn *insn)
+   else
+     non_prefixed = reg_to_non_prefixed (reg, mem_mode);
+ 
+-  if (non_prefixed == NON_PREFIXED_X && is_lfs_stfs_insn (insn))
+-    return address_is_prefixed (XEXP (mem, 0), mem_mode, NON_PREFIXED_DEFAULT);
++  if (non_prefixed == NON_PREFIXED_X && is_sf_si_unspec_insn (insn))
++    {
++      /* reg_to_non_prefixed() has to use the mode of the instruction,
++	 not the mode of the SImode memory operand.  For lfs/stfs the
++	 register is an FPR and the move is D-form; for lxssp/stxssp the
++	 register is an Altivec/VSX register and the move is DS-form.  */
++      non_prefixed = reg_to_non_prefixed (reg, reg_mode);
++      return address_is_prefixed (XEXP (mem, 0), mem_mode, non_prefixed);
++    }
+   else
+     return address_is_prefixed (XEXP (mem, 0), mem_mode, non_prefixed);
+ }
+@@ -27579,15 +27590,22 @@ prefixed_store_p (rtx_insn *insn)
+       || get_attr_update (insn) == UPDATE_YES)
+     return false;
+ 
++  machine_mode reg_mode = GET_MODE (reg);
+   machine_mode mem_mode = GET_MODE (mem);
+   rtx addr = XEXP (mem, 0);
+   enum non_prefixed_form non_prefixed = reg_to_non_prefixed (reg, mem_mode);
+ 
+-  /* Need to make sure we aren't looking at a stfs which doesn't look
+-     like the other things reg_to_non_prefixed/address_is_prefixed
++  /* Need to make sure we aren't looking at a stfs/stxssp which doesn't
++     look like the other things reg_to_non_prefixed/address_is_prefixed
+      looks for.  */
+-  if (non_prefixed == NON_PREFIXED_X && is_lfs_stfs_insn (insn))
+-    return address_is_prefixed (addr, mem_mode, NON_PREFIXED_DEFAULT);
++  if (non_prefixed == NON_PREFIXED_X && is_sf_si_unspec_insn (insn))
++    {
++      /* For stfs the register is an FPR and the move is D-form; for
++	 stxssp the register is an Altivec/VSX register and the move is
++	 DS-form.  */
++      non_prefixed = reg_to_non_prefixed (reg, reg_mode);
++      return address_is_prefixed (addr, mem_mode, non_prefixed);
++    }
+   else
+     return address_is_prefixed (addr, mem_mode, non_prefixed);
+ }
+--- a/gcc/testsuite/gcc.target/powerpc/pr129365.c
++++ b/gcc/testsuite/gcc.target/powerpc/pr129365.c
+@@ -0,0 +1,53 @@
++/* PR target/129365 */
++/* { dg-do assemble { target power10_ok } } */
++/* { dg-require-effective-target lp64 } */
++/* { dg-require-effective-target powerpc_prefixed_addr } */
++/* { dg-options "-O2 -mdejagnu-cpu=power10 -ftrivial-auto-var-init=pattern -save-temps" } */
++
++/* Verify that an unaligned SFmode load that goes through movsf_from_si
++   uses the prefixed plxssp form instead of the DS-form lxssp form.  */
++
++int foo (void);
++float bar (void);
++
++float
++baz_float (char *x)
++{
++  float r;
++  __builtin_memcpy (&r, x, sizeof r);
++  return r;
++}
++
++double
++baz_double (char *x)
++{
++  double r;
++  __builtin_memcpy (&r, x, sizeof r);
++  return r;
++}
++
++char *a;
++char b;
++
++float
++qux (void)
++{
++  float c;
++
++  if (foo ())
++    {
++      if (b)
++	{
++	  float d = baz_float (a + 1);
++	  return d;
++	}
++
++      double d = baz_double (a);
++      return d;
++    }
++
++  bar ();
++  return c;
++}
++
++/* { dg-final { scan-assembler {\mplxssp\M} } } */

@@ -1,0 +1,110 @@
+2026-12-14  Jakub Jelinek  <jakub@redhat.com>
+
+	* jit.dg/jit.exp (jit-run-executable, jit-verify-assembler-output,
+	jit-verify-assembler-output-not): Use regexp -- rather than just
+	regexp when the first argument comes from a variable which is not
+	clearly guaranteed not to start with - character.
+	* lib/asan-dg.exp (asan-gtest): Likewise.
+	* lib/scanasm.exp (target_regex_skip_line, parse_function_bodies):
+	Likewise.
+	* lib/target-supports.exp (check_no_messages_and_pattern_nocache,
+	check_vect_slp_store_usage): Likewise.
+
+--- a/gcc/testsuite/jit.dg/jit.exp	2026-11-02 17:18:56.224776106 +0100
++++ b/gcc/testsuite/jit.dg/jit.exp	2026-12-14 12:11:51.926030716 +0100
+@@ -777,7 +777,7 @@ proc jit-run-executable { args } {
+ 	pass "${executable-name} execution test"
+ 	verbose "Exec succeeded." 3
+ 	set texttmp ${dg-output-text}
+-	if { ![regexp $texttmp ${output}] } {
++	if { ![regexp -- $texttmp ${output}] } {
+ 	    fail "${executable-name} output pattern test, is ${output}, should match $texttmp"
+ 	    verbose "Failed test for output pattern $texttmp" 3
+ 	} else {
+@@ -884,7 +884,7 @@ proc jit-verify-assembler-output { args
+     close $f
+ 
+     # Verify that the assembly matches the regex.
+-    if { ![regexp ${dg-output-text} $content] } {
++    if { ![regexp -- ${dg-output-text} $content] } {
+ 	fail "${asm_filename} output pattern test, is ${content}, should match ${dg-output-text}"
+ 	verbose "Failed test for output pattern ${dg-output-text}" 3
+     } else {
+@@ -930,7 +930,7 @@ proc jit-verify-assembler-output-not { a
+     close $f
+ 
+     # Verify that the assembly matches the regex.
+-    if { [regexp ${dg-output-text} $content] } {
++    if { [regexp -- ${dg-output-text} $content] } {
+ 	fail "${asm_filename} output pattern test, is ${content}, should not match ${dg-output-text}"
+ 	verbose "Failed test for output pattern ${dg-output-text}" 3
+     } else {
+--- a/gcc/testsuite/lib/asan-dg.exp	2026-03-27 10:17:21.307213689 +0100
++++ b/gcc/testsuite/lib/asan-dg.exp	2026-12-14 12:12:22.296630831 +0100
+@@ -351,7 +351,7 @@ proc asan-gtest { args } {
+ 		    set output [lindex $result 1]
+ 		    if { "$status" == "fail" } {
+ 			pass "$testname execution test"
+-			if { ![regexp $regexpr ${output}] } {
++			if { ![regexp -- $regexpr ${output}] } {
+ 			    fail "$testname output pattern test"
+ 			    send_log "Output should match: $regexpr\n"
+ 			} else {
+--- a/gcc/testsuite/lib/scanasm.exp	2026-06-25 10:03:50.883435551 +0200
++++ b/gcc/testsuite/lib/scanasm.exp	2026-12-14 12:15:07.782451894 +0100
+@@ -1030,7 +1030,7 @@ proc configure_check-function-bodies { c
+ proc target_regex_skip_line { config line } {
+     upvar $config up_config
+     foreach check $up_config(skip_regex_cases) {
+-        if { [regexp $check $line] } {
++        if { [regexp -- $check $line] } {
+             return 1
+         }
+     }
+@@ -1094,14 +1094,14 @@ proc parse_function_bodies { config file
+ 		verbose "parse_function_bodies: overriding $function_name with $maybe_function_name"
+ 		set function_name $maybe_function_name
+ 		set in_function 1
+-	    } elseif { [regexp $up_config(end) $line] } {
++	    } elseif { [regexp -- $up_config(end) $line] } {
+ 		verbose "parse_function_bodies: found end marker for $function_name:\n$function_body"
+ 		set up_result($function_name) $function_body
+ 		set in_function 0
+ 	    } elseif { $up_config(matched) ne "" \
+-		       && [regexp $up_config(matched) $line] } {
++		       && [regexp -- $up_config(matched) $line] } {
+ 		append function_body $line "\n"
+-	    } elseif { [regexp $up_config(fluff) $line] } {
++	    } elseif { [regexp -- $up_config(fluff) $line] } {
+ 		verbose "parse_function_bodies: $function_name: ignoring fluff line: $line"
+ 	    } else {
+ 		append function_body $line "\n"
+@@ -1267,7 +1267,7 @@ proc check-function-bodies { args } {
+ 		} else {
+ 		    set selector "P"
+ 		}
+-		if { ![regexp $start_expected $line dummy function_name] } {
++		if { ![regexp -- $start_expected $line dummy function_name] } {
+ 		    close $fd
+ 		    error "check-function-bodies: line $lineno does not have a function label"
+ 		}
+--- a/gcc/testsuite/lib/target-supports.exp	2026-12-14 09:47:53.111398182 +0100
++++ b/gcc/testsuite/lib/target-supports.exp	2026-12-14 12:15:58.171788422 +0100
+@@ -244,7 +244,7 @@ proc check_no_messages_and_pattern_nocac
+     if { [string match "" $lines] } {
+ 	set chan [open "$output"]
+ 	set invert [regexp {^!(.*)} $pattern dummy pattern]
+-	set ok [expr { [regexp $pattern [read $chan]] != $invert }]
++	set ok [expr { [regexp -- $pattern [read $chan]] != $invert }]
+ 	close $chan
+     }
+ 
+@@ -10340,7 +10340,7 @@ proc check_vect_slp_store_usage { patter
+       remote_file build delete $output
+ 
+       # Check pattern exits in lines, set it to zero if not found.
+-      if { [regexp $pattern $lines] } then {
++      if { [regexp -- $pattern $lines] } then {
+ 	return 1
+       }
+ 

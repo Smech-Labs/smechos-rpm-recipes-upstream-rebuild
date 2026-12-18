@@ -1,0 +1,71 @@
+Hi!
+
+The following testcase ICEs on x86_64-linux (unless -mavx512f is used),
+because we try fold_binary_to_constant some comparison of vector
+VAL and c->val and use boolean_type_node for the return type of
+the comparison.  Vector comparisons need to return boolean vector
+instead, so this patch uses truth_type_for and uniform_integer_cst_p
+to handle scalars the same way as before, but for vectors actually
+check if all elements compare the same.
+
+Bootstrapped/regtested on x86_64-linux and i686-linux, ok for trunk?
+
+2026-12-03  Jakub Jelinek  <jakub@redhat.com>
+
+	PR ipa/129034
+	* ipa-fnsummary.cc (evaluate_conditions_for_known_args): Pass
+	truth_type_for (TREE_TYPE (val)) rather than boolean_type_node
+	to fold_binary_to_constant's second argument, if
+	fold_binary_to_constant returns non-NULL, call uniform_integer_cst_p
+	on it as well.
+
+	* gcc.dg/pr129034.c: New test.
+
+--- a/gcc/ipa-fnsummary.cc	2026-11-29 18:42:22.707910121 +0100
++++ b/gcc/ipa-fnsummary.cc	2026-12-02 14:48:19.695628979 +0100
+@@ -825,9 +825,15 @@ evaluate_conditions_for_known_args (stru
+ 		val = NULL_TREE;
+ 	    }
+ 
+-	  res = val
+-	    ? fold_binary_to_constant (c->code, boolean_type_node, val, c->val)
+-	    : NULL;
++	  res = NULL_TREE;
++	  if (val)
++	    {
++	      res = fold_binary_to_constant (c->code,
++					     truth_type_for (TREE_TYPE (val)),
++					     val, c->val);
++	      if (res)
++		res = uniform_integer_cst_p (res);
++	    }
+ 
+ 	  if (res && integer_zerop (res))
+ 	    continue;
+--- a/gcc/testsuite/gcc.dg/pr129034.c	2026-12-02 14:52:40.611222341 +0100
++++ b/gcc/testsuite/gcc.dg/pr129034.c	2026-12-02 14:51:28.003170348 +0100
+@@ -0,0 +1,22 @@
++/* PR ipa/129034 */
++/* { dg-do compile } */
++/* { dg-options "-O2 -Wno-psabi -w" } */
++
++typedef char V __attribute__((__vector_size__(64)));
++typedef unsigned W __attribute__((__vector_size__(4)));
++W w;
++
++static inline void
++bar (V v)
++{
++  w[0] = -1;
++  w >>= v[7];
++  v[3] = 0;
++  w += 0xffff >= w;
++}
++
++void
++foo ()
++{
++  bar ((V) {});
++}
+
+	Jakub

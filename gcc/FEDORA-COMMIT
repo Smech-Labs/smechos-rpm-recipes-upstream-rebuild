@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/gcc
+branch: rawhide
+commit: 77afc404ae44ae9ec9323d4010c10dbddd77a8d8
+committed: 2026-12-17T17:45:34-05:00
+subject: Fix cross-binutils workaround conditional for CS/RHEL

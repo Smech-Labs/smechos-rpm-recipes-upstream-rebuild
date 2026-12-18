@@ -1,0 +1,1406 @@
+2026-12-14  Jakub Jelinek  <jakub@redhat.com>
+
+	* doc/sourcebuild.texi (dg-output-file-regex): Document.
+
+	* lib/dg-test-cleanup.exp (cleanup-after-saved-dg-test): Clear
+	output-file-regex variable.
+	* lib/gcc-dg.exp (${tool}-load): If output-file-regex is set, match
+	lines of combined output against the lines of the
+	[lindex ${output-file} 1] file.
+	(dg-output-file-regex): New directive.
+	* gfortran.dg/bind-c-contiguous-1.f90: Remove dg-output directives,
+	add dg-output-regex directive.
+	* gfortran.dg/bind-c-contiguous-4.f90: Likewise.
+	* gfortran.dg/bind-c-contiguous-5.f90: Likewise.
+	* gfortran.dg/bind-c-contiguous-1.out: New test.
+	* gfortran.dg/bind-c-contiguous-4.out: New test.
+	* gfortran.dg/bind-c-contiguous-5.out: New test.
+
+--- a/gcc/doc/sourcebuild.texi	2026-12-13 12:01:06.526255694 +0100
++++ b/gcc/doc/sourcebuild.texi	2026-12-14 15:14:59.165078845 +0100
+@@ -1326,6 +1326,13 @@ that the test executable writes to @file
+ @item @{ dg-output-file @var{file} [@{ target/xfail @var{selector} @}] @}
+ Compares the content of @var{file} against the combined output that the
+ test executable writes to @file{stdout} and @file{stderr}.
++
++@item @{ dg-output-file-regex @var{file} [@{ target/xfail @var{selector} @}] @}
++Uses individual lines of the content of @var{file} as regular expressions
++to match against the lines of the combined output that the
++test executable writes to @file{stdout} and @file{stderr}.
++@code{^} and @code{$} metacharacters are implicitly added around each line
++and should not be used explicitly.
+ @end table
+ 
+ @subsubsection Specify environment variables for a test
+--- a/gcc/testsuite/lib/dg-test-cleanup.exp	2026-03-27 10:17:21.308213672 +0100
++++ b/gcc/testsuite/lib/dg-test-cleanup.exp	2026-12-14 14:32:23.866637023 +0100
+@@ -46,6 +46,7 @@ if { [info procs saved-dg-test] == [list
+ 	global freeform_regexps
+ 	global save_linenr_varnames
+ 	global output-file
++	global output-file-regex
+ 
+ 	set additional_files ""
+ 	set additional_sources ""
+@@ -74,6 +75,9 @@ if { [info procs saved-dg-test] == [list
+ 	if [info exists output-file] {
+ 	    unset output-file
+ 	}
++	if [info exists output-file-regex] {
++	    unset output-file-regex
++	}
+ 	set nn_line_numbers_enabled 0
+ 	set multiline_expected_outputs []
+ 	set freeform_regexps []
+--- a/gcc/testsuite/lib/gcc-dg.exp	2026-11-17 09:34:26.880065805 +0100
++++ b/gcc/testsuite/lib/gcc-dg.exp	2026-12-14 15:19:04.330869193 +0100
+@@ -478,6 +478,7 @@ if { [info procs ${tool}_load] != [list]
+ 	global shouldfail
+ 	global set_target_env_var
+ 	global output-file
++	global output-file-regex
+ 
+ 	set saved_target_env_var [list]
+ 	if { [info exists set_target_env_var] \
+@@ -569,6 +570,74 @@ if { [info procs ${tool}_load] != [list]
+ 		}
+ 	    }
+ 	    unset output
++	} elseif { [info exists output-file-regex] && [lindex $result 0] eq "pass" } {
++	    if { [lindex ${output-file-regex} 0] eq "F" } {
++		setup_xfail "*-*-*"
++	    }
++	    set output [lindex $result 1]
++	    set idx 0
++	    set linenum 1
++	    set outfile [open [lindex ${output-file-regex} 1]]
++	    set do_fail 0
++	    set name [testname-for-summary]
++	    set output_len [string length $output]
++	    while { [gets $outfile line] >= 0 } {
++		if { $linenum != 1 } {
++		    set c [string index $output $idx]
++		    if { $c eq "\n" } {
++			set idx [expr $idx + 1]
++		    } elseif { $c eq "\r" } {
++			set idx [expr $idx + 1]
++			set c [string index $output $idx]
++			if { $c eq "\n" } {
++			    set idx [expr $idx + 1]
++			}
++		    } else {
++			set do_fail 1
++			fail "$name output file regex test"
++			send_log "Unexpected character $c on line [expr $linenum - 1] where new-line expected\n"
++			verbose "Failed test for output line [expr $linenum - 1]" 3
++			break
++		    }
++		}
++		regexp {^([^\n\r]*)} [string range $output $idx end] -> output_line
++		set len [string length $output_line]
++		if ![regexp -- "^$line\$" $output_line] {
++		    set do_fail 1
++		    fail "$name output file regex test"
++		    send_log "Output line $linenum was:\n$output_line\nShould match (from [lindex ${output-file-regex} 1]):\n^$line\$\n"
++		    verbose "Failed test for output line $linenum $line" 3
++		    break
++		}
++		set idx [expr $idx + $len]
++		incr linenum
++	    }
++	    close $outfile
++	    if { $do_fail == 0 } {
++		set c [string index $output $idx]
++		if { $c eq "\n" } {
++		    set idx [expr $idx + 1]
++		} elseif { $c eq "\r" } {
++		    set idx [expr $idx + 1]
++		    set c [string index $output $idx]
++		    if { $c eq "\n" } {
++			set idx [expr $idx + 1]
++		    }
++		} else {
++		    incr linenum -1
++		}
++		set c [string index $output $idx]
++		if { $c ne "" } {
++		    fail "$name output file regex test"
++		    send_log "Unexpected character $c on line $linenum where and of output expected\n"
++		    verbose "Failed test for output line $linenum" 3
++		    break
++		} else {
++		    pass "$name output file regex test"
++		    verbose "Passed test for output file [lindex ${output-file-regex} 1]" 3
++		}
++	    }
++	    unset output
+ 	}
+ 	return $result
+     }
+@@ -677,6 +746,36 @@ proc dg-output-file { args } {
+     set output-file [list $expected $srcdir/$subdir/[lindex $args 1]]
+ }
+ 
++# Like dg-output-file, but individual lines in the file are regular
++# expressions.
++#
++proc dg-output-file-regex { args } {
++    global output-file-regex
++    global srcdir subdir
++
++    if { [llength $args] > 3 } {
++	error "[lindex $args 0]: too many arguments"
++    }
++
++    # Allow target dependent output.
++
++    if { ![info exists output-file-regex] } {
++	set output-file-regex "P"
++    }
++    set expected [lindex ${output-file-regex} 0]
++    if { [llength $args] >= 3 } {
++	switch -- [dg-process-target [lindex $args 2]] {
++	    "N" { return }
++	    "S" { }
++	    "F" { set expected "F" }
++	    # Don't override a previous xfail.
++	    "P" { }
++	}
++    }
++
++    set output-file-regex [list $expected $srcdir/$subdir/[lindex $args 1]]
++}
++
+ # Utility routines.
+ 
+ #
+--- a/gcc/testsuite/gfortran.dg/bind-c-contiguous-1.f90	2026-12-14 13:46:54.149179415 +0100
++++ b/gcc/testsuite/gfortran.dg/bind-c-contiguous-1.f90	2026-12-14 14:31:30.425643683 +0100
+@@ -1372,203 +1372,4 @@ if (any (a3 /= a_init)) error stop 58
+ end
+ 
+ 
+-! { dg-output "At line 928 of file .*bind-c-contiguous-1.f90(\r*\n+)" }"
+-! { dg-output "Fortran runtime warning: An array temporary was created for argument 'xx' of procedure 'char_assumed_size_f'(\r*\n+)" }"
+-! { dg-output "At line 928 of file .*bind-c-contiguous-1.f90(\r*\n+)" }"
+-! { dg-output "Fortran runtime warning: An array temporary was created for argument 'yy' of procedure 'char_assumed_size_f'(\r*\n+)" }"
+-! { dg-output "At line 928 of file .*bind-c-contiguous-1.f90(\r*\n+)" }"
+-! { dg-output "Fortran runtime warning: An array temporary was created for argument 'zz' of procedure 'char_assumed_size_f'(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
+-! { dg-output "At line 946 of file .*bind-c-contiguous-1.f90(\r*\n+)" }"
+-! { dg-output "Fortran runtime warning: An array temporary was created for argument 'xx' of procedure 'char_assumed_size_in_f'(\r*\n+)" }"
+-! { dg-output "At line 946 of file .*bind-c-contiguous-1.f90(\r*\n+)" }"
+-! { dg-output "Fortran runtime warning: An array temporary was created for argument 'yy' of procedure 'char_assumed_size_in_f'(\r*\n+)" }"
+-! { dg-output "At line 946 of file .*bind-c-contiguous-1.f90(\r*\n+)" }"
+-! { dg-output "Fortran runtime warning: An array temporary was created for argument 'zz' of procedure 'char_assumed_size_in_f'(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
+-! { dg-output "At line 965 of file .*bind-c-contiguous-1.f90(\r*\n+)" }"
+-! { dg-output "Fortran runtime warning: An array temporary was created for argument 'xx' of procedure 'char_expl_size_f'(\r*\n+)" }"
+-! { dg-output "At line 965 of file .*bind-c-contiguous-1.f90(\r*\n+)" }"
+-! { dg-output "Fortran runtime warning: An array temporary was created for argument 'yy' of procedure 'char_expl_size_f'(\r*\n+)" }"
+-! { dg-output "At line 965 of file .*bind-c-contiguous-1.f90(\r*\n+)" }"
+-! { dg-output "Fortran runtime warning: An array temporary was created for argument 'zz' of procedure 'char_expl_size_f'(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
+-! { dg-output "At line 983 of file .*bind-c-contiguous-1.f90(\r*\n+)" }"
+-! { dg-output "Fortran runtime warning: An array temporary was created for argument 'xx' of procedure 'char_expl_size_in_f'(\r*\n+)" }"
+-! { dg-output "At line 983 of file .*bind-c-contiguous-1.f90(\r*\n+)" }"
+-! { dg-output "Fortran runtime warning: An array temporary was created for argument 'yy' of procedure 'char_expl_size_in_f'(\r*\n+)" }"
+-! { dg-output "At line 983 of file .*bind-c-contiguous-1.f90(\r*\n+)" }"
+-! { dg-output "Fortran runtime warning: An array temporary was created for argument 'zz' of procedure 'char_expl_size_in_f'(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
+-! { dg-output "At line 1039 of file .*bind-c-contiguous-1.f90(\r*\n+)" }"
+-! { dg-output "Fortran runtime warning: An array temporary was created for argument 'xx' of procedure 'char_assumed_rank_cont_f'(\r*\n+)" }"
+-! { dg-output "At line 1039 of file .*bind-c-contiguous-1.f90(\r*\n+)" }"
+-! { dg-output "Fortran runtime warning: An array temporary was created for argument 'yy' of procedure 'char_assumed_rank_cont_f'(\r*\n+)" }"
+-! { dg-output "At line 1039 of file .*bind-c-contiguous-1.f90(\r*\n+)" }"
+-! { dg-output "Fortran runtime warning: An array temporary was created for argument 'zz' of procedure 'char_assumed_rank_cont_f'(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
+-! { dg-output "At line 1057 of file .*bind-c-contiguous-1.f90(\r*\n+)" }"
+-! { dg-output "Fortran runtime warning: An array temporary was created for argument 'xx' of procedure 'char_assumed_rank_cont_in_f'(\r*\n+)" }"
+-! { dg-output "At line 1057 of file .*bind-c-contiguous-1.f90(\r*\n+)" }"
+-! { dg-output "Fortran runtime warning: An array temporary was created for argument 'yy' of procedure 'char_assumed_rank_cont_in_f'(\r*\n+)" }"
+-! { dg-output "At line 1057 of file .*bind-c-contiguous-1.f90(\r*\n+)" }"
+-! { dg-output "Fortran runtime warning: An array temporary was created for argument 'zz' of procedure 'char_assumed_rank_cont_in_f'(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
+-! { dg-output "At line 1113 of file .*bind-c-contiguous-1.f90(\r*\n+)" }"
+-! { dg-output "Fortran runtime warning: An array temporary was created for argument 'xx' of procedure 'char_assumed_shape_cont_f'(\r*\n+)" }"
+-! { dg-output "At line 1113 of file .*bind-c-contiguous-1.f90(\r*\n+)" }"
+-! { dg-output "Fortran runtime warning: An array temporary was created for argument 'yy' of procedure 'char_assumed_shape_cont_f'(\r*\n+)" }"
+-! { dg-output "At line 1113 of file .*bind-c-contiguous-1.f90(\r*\n+)" }"
+-! { dg-output "Fortran runtime warning: An array temporary was created for argument 'zz' of procedure 'char_assumed_shape_cont_f'(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
+-! { dg-output "At line 1131 of file .*bind-c-contiguous-1.f90(\r*\n+)" }"
+-! { dg-output "Fortran runtime warning: An array temporary was created for argument 'xx' of procedure 'char_assumed_shape_cont_in_f'(\r*\n+)" }"
+-! { dg-output "At line 1131 of file .*bind-c-contiguous-1.f90(\r*\n+)" }"
+-! { dg-output "Fortran runtime warning: An array temporary was created for argument 'yy' of procedure 'char_assumed_shape_cont_in_f'(\r*\n+)" }"
+-! { dg-output "At line 1131 of file .*bind-c-contiguous-1.f90(\r*\n+)" }"
+-! { dg-output "Fortran runtime warning: An array temporary was created for argument 'zz' of procedure 'char_assumed_shape_cont_in_f'(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
+-! { dg-output "At line 1153 of file .*bind-c-contiguous-1.f90(\r*\n+)" }"
+-! { dg-output "Fortran runtime warning: An array temporary was created for argument 'xx' of procedure 'char_assumed_size_c'(\r*\n+)" }"
+-! { dg-output "At line 1153 of file .*bind-c-contiguous-1.f90(\r*\n+)" }"
+-! { dg-output "Fortran runtime warning: An array temporary was created for argument 'yy' of procedure 'char_assumed_size_c'(\r*\n+)" }"
+-! { dg-output "At line 1153 of file .*bind-c-contiguous-1.f90(\r*\n+)" }"
+-! { dg-output "Fortran runtime warning: An array temporary was created for argument 'zz' of procedure 'char_assumed_size_c'(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
+-! { dg-output "At line 1171 of file .*bind-c-contiguous-1.f90(\r*\n+)" }"
+-! { dg-output "Fortran runtime warning: An array temporary was created for argument 'xx' of procedure 'char_assumed_size_in_c'(\r*\n+)" }"
+-! { dg-output "At line 1171 of file .*bind-c-contiguous-1.f90(\r*\n+)" }"
+-! { dg-output "Fortran runtime warning: An array temporary was created for argument 'yy' of procedure 'char_assumed_size_in_c'(\r*\n+)" }"
+-! { dg-output "At line 1171 of file .*bind-c-contiguous-1.f90(\r*\n+)" }"
+-! { dg-output "Fortran runtime warning: An array temporary was created for argument 'zz' of procedure 'char_assumed_size_in_c'(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
+-! { dg-output "At line 1190 of file .*bind-c-contiguous-1.f90(\r*\n+)" }"
+-! { dg-output "Fortran runtime warning: An array temporary was created for argument 'xx' of procedure 'char_expl_size_c'(\r*\n+)" }"
+-! { dg-output "At line 1190 of file .*bind-c-contiguous-1.f90(\r*\n+)" }"
+-! { dg-output "Fortran runtime warning: An array temporary was created for argument 'yy' of procedure 'char_expl_size_c'(\r*\n+)" }"
+-! { dg-output "At line 1190 of file .*bind-c-contiguous-1.f90(\r*\n+)" }"
+-! { dg-output "Fortran runtime warning: An array temporary was created for argument 'zz' of procedure 'char_expl_size_c'(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
+-! { dg-output "At line 1208 of file .*bind-c-contiguous-1.f90(\r*\n+)" }"
+-! { dg-output "Fortran runtime warning: An array temporary was created for argument 'xx' of procedure 'char_expl_size_in_c'(\r*\n+)" }"
+-! { dg-output "At line 1208 of file .*bind-c-contiguous-1.f90(\r*\n+)" }"
+-! { dg-output "Fortran runtime warning: An array temporary was created for argument 'yy' of procedure 'char_expl_size_in_c'(\r*\n+)" }"
+-! { dg-output "At line 1208 of file .*bind-c-contiguous-1.f90(\r*\n+)" }"
+-! { dg-output "Fortran runtime warning: An array temporary was created for argument 'zz' of procedure 'char_expl_size_in_c'(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
+-! { dg-output "At line 1264 of file .*bind-c-contiguous-1.f90(\r*\n+)" }"
+-! { dg-output "Fortran runtime warning: An array temporary was created for argument 'xx' of procedure 'char_assumed_rank_cont_c'(\r*\n+)" }"
+-! { dg-output "At line 1264 of file .*bind-c-contiguous-1.f90(\r*\n+)" }"
+-! { dg-output "Fortran runtime warning: An array temporary was created for argument 'yy' of procedure 'char_assumed_rank_cont_c'(\r*\n+)" }"
+-! { dg-output "At line 1264 of file .*bind-c-contiguous-1.f90(\r*\n+)" }"
+-! { dg-output "Fortran runtime warning: An array temporary was created for argument 'zz' of procedure 'char_assumed_rank_cont_c'(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
+-! { dg-output "At line 1282 of file .*bind-c-contiguous-1.f90(\r*\n+)" }"
+-! { dg-output "Fortran runtime warning: An array temporary was created for argument 'xx' of procedure 'char_assumed_rank_cont_in_c'(\r*\n+)" }"
+-! { dg-output "At line 1282 of file .*bind-c-contiguous-1.f90(\r*\n+)" }"
+-! { dg-output "Fortran runtime warning: An array temporary was created for argument 'yy' of procedure 'char_assumed_rank_cont_in_c'(\r*\n+)" }"
+-! { dg-output "At line 1282 of file .*bind-c-contiguous-1.f90(\r*\n+)" }"
+-! { dg-output "Fortran runtime warning: An array temporary was created for argument 'zz' of procedure 'char_assumed_rank_cont_in_c'(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
+-! { dg-output "At line 1338 of file .*bind-c-contiguous-1.f90(\r*\n+)" }"
+-! { dg-output "Fortran runtime warning: An array temporary was created for argument 'xx' of procedure 'char_assumed_shape_cont_c'(\r*\n+)" }"
+-! { dg-output "At line 1338 of file .*bind-c-contiguous-1.f90(\r*\n+)" }"
+-! { dg-output "Fortran runtime warning: An array temporary was created for argument 'yy' of procedure 'char_assumed_shape_cont_c'(\r*\n+)" }"
+-! { dg-output "At line 1338 of file .*bind-c-contiguous-1.f90(\r*\n+)" }"
+-! { dg-output "Fortran runtime warning: An array temporary was created for argument 'zz' of procedure 'char_assumed_shape_cont_c'(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
+-! { dg-output "At line 1356 of file .*bind-c-contiguous-1.f90(\r*\n+)" }"
+-! { dg-output "Fortran runtime warning: An array temporary was created for argument 'xx' of procedure 'char_assumed_shape_cont_in_c'(\r*\n+)" }"
+-! { dg-output "At line 1356 of file .*bind-c-contiguous-1.f90(\r*\n+)" }"
+-! { dg-output "Fortran runtime warning: An array temporary was created for argument 'yy' of procedure 'char_assumed_shape_cont_in_c'(\r*\n+)" }"
+-! { dg-output "At line 1356 of file .*bind-c-contiguous-1.f90(\r*\n+)" }"
+-! { dg-output "Fortran runtime warning: An array temporary was created for argument 'zz' of procedure 'char_assumed_shape_cont_in_c'(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
++! { dg-output-file-regex bind-c-contiguous-1.out }
+--- a/gcc/testsuite/gfortran.dg/bind-c-contiguous-4.f90	2026-12-14 13:46:54.150179402 +0100
++++ b/gcc/testsuite/gfortran.dg/bind-c-contiguous-4.f90	2026-12-14 14:31:30.426005574 +0100
+@@ -1518,203 +1518,4 @@ loc3 = char_assumed_shape_cont_in_c (k=l
+ if (loc3%x /= -1 .or. loc3%y /= -1 .or. loc3%z /= -1) error stop 2
+ end
+ 
+-! { dg-output "At line 1003 of file .*bind-c-contiguous-4.f90(\r*\n+)" }"
+-! { dg-output "Fortran runtime warning: An array temporary was created for argument 'xx' of procedure 'char_assumed_size_f'(\r*\n+)" }"
+-! { dg-output "At line 1003 of file .*bind-c-contiguous-4.f90(\r*\n+)" }"
+-! { dg-output "Fortran runtime warning: An array temporary was created for argument 'yy' of procedure 'char_assumed_size_f'(\r*\n+)" }"
+-! { dg-output "At line 1003 of file .*bind-c-contiguous-4.f90(\r*\n+)" }"
+-! { dg-output "Fortran runtime warning: An array temporary was created for argument 'zz' of procedure 'char_assumed_size_f'(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
+-! { dg-output "At line 1024 of file .*bind-c-contiguous-4.f90(\r*\n+)" }"
+-! { dg-output "Fortran runtime warning: An array temporary was created for argument 'xx' of procedure 'char_assumed_size_in_f'(\r*\n+)" }"
+-! { dg-output "At line 1024 of file .*bind-c-contiguous-4.f90(\r*\n+)" }"
+-! { dg-output "Fortran runtime warning: An array temporary was created for argument 'yy' of procedure 'char_assumed_size_in_f'(\r*\n+)" }"
+-! { dg-output "At line 1024 of file .*bind-c-contiguous-4.f90(\r*\n+)" }"
+-! { dg-output "Fortran runtime warning: An array temporary was created for argument 'zz' of procedure 'char_assumed_size_in_f'(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
+-! { dg-output "At line 1046 of file .*bind-c-contiguous-4.f90(\r*\n+)" }"
+-! { dg-output "Fortran runtime warning: An array temporary was created for argument 'xx' of procedure 'char_expl_size_f'(\r*\n+)" }"
+-! { dg-output "At line 1046 of file .*bind-c-contiguous-4.f90(\r*\n+)" }"
+-! { dg-output "Fortran runtime warning: An array temporary was created for argument 'yy' of procedure 'char_expl_size_f'(\r*\n+)" }"
+-! { dg-output "At line 1046 of file .*bind-c-contiguous-4.f90(\r*\n+)" }"
+-! { dg-output "Fortran runtime warning: An array temporary was created for argument 'zz' of procedure 'char_expl_size_f'(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
+-! { dg-output "At line 1067 of file .*bind-c-contiguous-4.f90(\r*\n+)" }"
+-! { dg-output "Fortran runtime warning: An array temporary was created for argument 'xx' of procedure 'char_expl_size_in_f'(\r*\n+)" }"
+-! { dg-output "At line 1067 of file .*bind-c-contiguous-4.f90(\r*\n+)" }"
+-! { dg-output "Fortran runtime warning: An array temporary was created for argument 'yy' of procedure 'char_expl_size_in_f'(\r*\n+)" }"
+-! { dg-output "At line 1067 of file .*bind-c-contiguous-4.f90(\r*\n+)" }"
+-! { dg-output "Fortran runtime warning: An array temporary was created for argument 'zz' of procedure 'char_expl_size_in_f'(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
+-! { dg-output "At line 1132 of file .*bind-c-contiguous-4.f90(\r*\n+)" }"
+-! { dg-output "Fortran runtime warning: An array temporary was created for argument 'xx' of procedure 'char_assumed_rank_cont_f'(\r*\n+)" }"
+-! { dg-output "At line 1132 of file .*bind-c-contiguous-4.f90(\r*\n+)" }"
+-! { dg-output "Fortran runtime warning: An array temporary was created for argument 'yy' of procedure 'char_assumed_rank_cont_f'(\r*\n+)" }"
+-! { dg-output "At line 1132 of file .*bind-c-contiguous-4.f90(\r*\n+)" }"
+-! { dg-output "Fortran runtime warning: An array temporary was created for argument 'zz' of procedure 'char_assumed_rank_cont_f'(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
+-! { dg-output "At line 1153 of file .*bind-c-contiguous-4.f90(\r*\n+)" }"
+-! { dg-output "Fortran runtime warning: An array temporary was created for argument 'xx' of procedure 'char_assumed_rank_cont_in_f'(\r*\n+)" }"
+-! { dg-output "At line 1153 of file .*bind-c-contiguous-4.f90(\r*\n+)" }"
+-! { dg-output "Fortran runtime warning: An array temporary was created for argument 'yy' of procedure 'char_assumed_rank_cont_in_f'(\r*\n+)" }"
+-! { dg-output "At line 1153 of file .*bind-c-contiguous-4.f90(\r*\n+)" }"
+-! { dg-output "Fortran runtime warning: An array temporary was created for argument 'zz' of procedure 'char_assumed_rank_cont_in_f'(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
+-! { dg-output "At line 1218 of file .*bind-c-contiguous-4.f90(\r*\n+)" }"
+-! { dg-output "Fortran runtime warning: An array temporary was created for argument 'xx' of procedure 'char_assumed_shape_cont_f'(\r*\n+)" }"
+-! { dg-output "At line 1218 of file .*bind-c-contiguous-4.f90(\r*\n+)" }"
+-! { dg-output "Fortran runtime warning: An array temporary was created for argument 'yy' of procedure 'char_assumed_shape_cont_f'(\r*\n+)" }"
+-! { dg-output "At line 1218 of file .*bind-c-contiguous-4.f90(\r*\n+)" }"
+-! { dg-output "Fortran runtime warning: An array temporary was created for argument 'zz' of procedure 'char_assumed_shape_cont_f'(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
+-! { dg-output "At line 1239 of file .*bind-c-contiguous-4.f90(\r*\n+)" }"
+-! { dg-output "Fortran runtime warning: An array temporary was created for argument 'xx' of procedure 'char_assumed_shape_cont_in_f'(\r*\n+)" }"
+-! { dg-output "At line 1239 of file .*bind-c-contiguous-4.f90(\r*\n+)" }"
+-! { dg-output "Fortran runtime warning: An array temporary was created for argument 'yy' of procedure 'char_assumed_shape_cont_in_f'(\r*\n+)" }"
+-! { dg-output "At line 1239 of file .*bind-c-contiguous-4.f90(\r*\n+)" }"
+-! { dg-output "Fortran runtime warning: An array temporary was created for argument 'zz' of procedure 'char_assumed_shape_cont_in_f'(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
+-! { dg-output "At line 1264 of file .*bind-c-contiguous-4.f90(\r*\n+)" }"
+-! { dg-output "Fortran runtime warning: An array temporary was created for argument 'xx' of procedure 'char_assumed_size_c'(\r*\n+)" }"
+-! { dg-output "At line 1264 of file .*bind-c-contiguous-4.f90(\r*\n+)" }"
+-! { dg-output "Fortran runtime warning: An array temporary was created for argument 'yy' of procedure 'char_assumed_size_c'(\r*\n+)" }"
+-! { dg-output "At line 1264 of file .*bind-c-contiguous-4.f90(\r*\n+)" }"
+-! { dg-output "Fortran runtime warning: An array temporary was created for argument 'zz' of procedure 'char_assumed_size_c'(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
+-! { dg-output "At line 1285 of file .*bind-c-contiguous-4.f90(\r*\n+)" }"
+-! { dg-output "Fortran runtime warning: An array temporary was created for argument 'xx' of procedure 'char_assumed_size_in_c'(\r*\n+)" }"
+-! { dg-output "At line 1285 of file .*bind-c-contiguous-4.f90(\r*\n+)" }"
+-! { dg-output "Fortran runtime warning: An array temporary was created for argument 'yy' of procedure 'char_assumed_size_in_c'(\r*\n+)" }"
+-! { dg-output "At line 1285 of file .*bind-c-contiguous-4.f90(\r*\n+)" }"
+-! { dg-output "Fortran runtime warning: An array temporary was created for argument 'zz' of procedure 'char_assumed_size_in_c'(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
+-! { dg-output "At line 1307 of file .*bind-c-contiguous-4.f90(\r*\n+)" }"
+-! { dg-output "Fortran runtime warning: An array temporary was created for argument 'xx' of procedure 'char_expl_size_c'(\r*\n+)" }"
+-! { dg-output "At line 1307 of file .*bind-c-contiguous-4.f90(\r*\n+)" }"
+-! { dg-output "Fortran runtime warning: An array temporary was created for argument 'yy' of procedure 'char_expl_size_c'(\r*\n+)" }"
+-! { dg-output "At line 1307 of file .*bind-c-contiguous-4.f90(\r*\n+)" }"
+-! { dg-output "Fortran runtime warning: An array temporary was created for argument 'zz' of procedure 'char_expl_size_c'(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
+-! { dg-output "At line 1328 of file .*bind-c-contiguous-4.f90(\r*\n+)" }"
+-! { dg-output "Fortran runtime warning: An array temporary was created for argument 'xx' of procedure 'char_expl_size_in_c'(\r*\n+)" }"
+-! { dg-output "At line 1328 of file .*bind-c-contiguous-4.f90(\r*\n+)" }"
+-! { dg-output "Fortran runtime warning: An array temporary was created for argument 'yy' of procedure 'char_expl_size_in_c'(\r*\n+)" }"
+-! { dg-output "At line 1328 of file .*bind-c-contiguous-4.f90(\r*\n+)" }"
+-! { dg-output "Fortran runtime warning: An array temporary was created for argument 'zz' of procedure 'char_expl_size_in_c'(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
+-! { dg-output "At line 1393 of file .*bind-c-contiguous-4.f90(\r*\n+)" }"
+-! { dg-output "Fortran runtime warning: An array temporary was created for argument 'xx' of procedure 'char_assumed_rank_cont_c'(\r*\n+)" }"
+-! { dg-output "At line 1393 of file .*bind-c-contiguous-4.f90(\r*\n+)" }"
+-! { dg-output "Fortran runtime warning: An array temporary was created for argument 'yy' of procedure 'char_assumed_rank_cont_c'(\r*\n+)" }"
+-! { dg-output "At line 1393 of file .*bind-c-contiguous-4.f90(\r*\n+)" }"
+-! { dg-output "Fortran runtime warning: An array temporary was created for argument 'zz' of procedure 'char_assumed_rank_cont_c'(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
+-! { dg-output "At line 1414 of file .*bind-c-contiguous-4.f90(\r*\n+)" }"
+-! { dg-output "Fortran runtime warning: An array temporary was created for argument 'xx' of procedure 'char_assumed_rank_cont_in_c'(\r*\n+)" }"
+-! { dg-output "At line 1414 of file .*bind-c-contiguous-4.f90(\r*\n+)" }"
+-! { dg-output "Fortran runtime warning: An array temporary was created for argument 'yy' of procedure 'char_assumed_rank_cont_in_c'(\r*\n+)" }"
+-! { dg-output "At line 1414 of file .*bind-c-contiguous-4.f90(\r*\n+)" }"
+-! { dg-output "Fortran runtime warning: An array temporary was created for argument 'zz' of procedure 'char_assumed_rank_cont_in_c'(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
+-! { dg-output "At line 1479 of file .*bind-c-contiguous-4.f90(\r*\n+)" }"
+-! { dg-output "Fortran runtime warning: An array temporary was created for argument 'xx' of procedure 'char_assumed_shape_cont_c'(\r*\n+)" }"
+-! { dg-output "At line 1479 of file .*bind-c-contiguous-4.f90(\r*\n+)" }"
+-! { dg-output "Fortran runtime warning: An array temporary was created for argument 'yy' of procedure 'char_assumed_shape_cont_c'(\r*\n+)" }"
+-! { dg-output "At line 1479 of file .*bind-c-contiguous-4.f90(\r*\n+)" }"
+-! { dg-output "Fortran runtime warning: An array temporary was created for argument 'zz' of procedure 'char_assumed_shape_cont_c'(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
+-! { dg-output "At line 1500 of file .*bind-c-contiguous-4.f90(\r*\n+)" }"
+-! { dg-output "Fortran runtime warning: An array temporary was created for argument 'xx' of procedure 'char_assumed_shape_cont_in_c'(\r*\n+)" }"
+-! { dg-output "At line 1500 of file .*bind-c-contiguous-4.f90(\r*\n+)" }"
+-! { dg-output "Fortran runtime warning: An array temporary was created for argument 'yy' of procedure 'char_assumed_shape_cont_in_c'(\r*\n+)" }"
+-! { dg-output "At line 1500 of file .*bind-c-contiguous-4.f90(\r*\n+)" }"
+-! { dg-output "Fortran runtime warning: An array temporary was created for argument 'zz' of procedure 'char_assumed_shape_cont_in_c'(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
++! { dg-output-file-regex bind-c-contiguous-4.out }
+--- a/gcc/testsuite/gfortran.dg/bind-c-contiguous-5.f90	2026-12-14 13:46:54.150179402 +0100
++++ b/gcc/testsuite/gfortran.dg/bind-c-contiguous-5.f90	2026-12-14 14:31:30.426310620 +0100
+@@ -1372,203 +1372,4 @@ if (any (a3 /= a_init)) error stop 58
+ end
+ 
+ 
+-! { dg-output "At line 928 of file .*bind-c-contiguous-5.f90(\r*\n+)" }"
+-! { dg-output "Fortran runtime warning: An array temporary was created for argument 'xx' of procedure 'char_assumed_size_f'(\r*\n+)" }"
+-! { dg-output "At line 928 of file .*bind-c-contiguous-5.f90(\r*\n+)" }"
+-! { dg-output "Fortran runtime warning: An array temporary was created for argument 'yy' of procedure 'char_assumed_size_f'(\r*\n+)" }"
+-! { dg-output "At line 928 of file .*bind-c-contiguous-5.f90(\r*\n+)" }"
+-! { dg-output "Fortran runtime warning: An array temporary was created for argument 'zz' of procedure 'char_assumed_size_f'(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
+-! { dg-output "At line 946 of file .*bind-c-contiguous-5.f90(\r*\n+)" }"
+-! { dg-output "Fortran runtime warning: An array temporary was created for argument 'xx' of procedure 'char_assumed_size_in_f'(\r*\n+)" }"
+-! { dg-output "At line 946 of file .*bind-c-contiguous-5.f90(\r*\n+)" }"
+-! { dg-output "Fortran runtime warning: An array temporary was created for argument 'yy' of procedure 'char_assumed_size_in_f'(\r*\n+)" }"
+-! { dg-output "At line 946 of file .*bind-c-contiguous-5.f90(\r*\n+)" }"
+-! { dg-output "Fortran runtime warning: An array temporary was created for argument 'zz' of procedure 'char_assumed_size_in_f'(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
+-! { dg-output "At line 965 of file .*bind-c-contiguous-5.f90(\r*\n+)" }"
+-! { dg-output "Fortran runtime warning: An array temporary was created for argument 'xx' of procedure 'char_expl_size_f'(\r*\n+)" }"
+-! { dg-output "At line 965 of file .*bind-c-contiguous-5.f90(\r*\n+)" }"
+-! { dg-output "Fortran runtime warning: An array temporary was created for argument 'yy' of procedure 'char_expl_size_f'(\r*\n+)" }"
+-! { dg-output "At line 965 of file .*bind-c-contiguous-5.f90(\r*\n+)" }"
+-! { dg-output "Fortran runtime warning: An array temporary was created for argument 'zz' of procedure 'char_expl_size_f'(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
+-! { dg-output "At line 983 of file .*bind-c-contiguous-5.f90(\r*\n+)" }"
+-! { dg-output "Fortran runtime warning: An array temporary was created for argument 'xx' of procedure 'char_expl_size_in_f'(\r*\n+)" }"
+-! { dg-output "At line 983 of file .*bind-c-contiguous-5.f90(\r*\n+)" }"
+-! { dg-output "Fortran runtime warning: An array temporary was created for argument 'yy' of procedure 'char_expl_size_in_f'(\r*\n+)" }"
+-! { dg-output "At line 983 of file .*bind-c-contiguous-5.f90(\r*\n+)" }"
+-! { dg-output "Fortran runtime warning: An array temporary was created for argument 'zz' of procedure 'char_expl_size_in_f'(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
+-! { dg-output "At line 1039 of file .*bind-c-contiguous-5.f90(\r*\n+)" }"
+-! { dg-output "Fortran runtime warning: An array temporary was created for argument 'xx' of procedure 'char_assumed_rank_cont_f'(\r*\n+)" }"
+-! { dg-output "At line 1039 of file .*bind-c-contiguous-5.f90(\r*\n+)" }"
+-! { dg-output "Fortran runtime warning: An array temporary was created for argument 'yy' of procedure 'char_assumed_rank_cont_f'(\r*\n+)" }"
+-! { dg-output "At line 1039 of file .*bind-c-contiguous-5.f90(\r*\n+)" }"
+-! { dg-output "Fortran runtime warning: An array temporary was created for argument 'zz' of procedure 'char_assumed_rank_cont_f'(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
+-! { dg-output "At line 1057 of file .*bind-c-contiguous-5.f90(\r*\n+)" }"
+-! { dg-output "Fortran runtime warning: An array temporary was created for argument 'xx' of procedure 'char_assumed_rank_cont_in_f'(\r*\n+)" }"
+-! { dg-output "At line 1057 of file .*bind-c-contiguous-5.f90(\r*\n+)" }"
+-! { dg-output "Fortran runtime warning: An array temporary was created for argument 'yy' of procedure 'char_assumed_rank_cont_in_f'(\r*\n+)" }"
+-! { dg-output "At line 1057 of file .*bind-c-contiguous-5.f90(\r*\n+)" }"
+-! { dg-output "Fortran runtime warning: An array temporary was created for argument 'zz' of procedure 'char_assumed_rank_cont_in_f'(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
+-! { dg-output "At line 1113 of file .*bind-c-contiguous-5.f90(\r*\n+)" }"
+-! { dg-output "Fortran runtime warning: An array temporary was created for argument 'xx' of procedure 'char_assumed_shape_cont_f'(\r*\n+)" }"
+-! { dg-output "At line 1113 of file .*bind-c-contiguous-5.f90(\r*\n+)" }"
+-! { dg-output "Fortran runtime warning: An array temporary was created for argument 'yy' of procedure 'char_assumed_shape_cont_f'(\r*\n+)" }"
+-! { dg-output "At line 1113 of file .*bind-c-contiguous-5.f90(\r*\n+)" }"
+-! { dg-output "Fortran runtime warning: An array temporary was created for argument 'zz' of procedure 'char_assumed_shape_cont_f'(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
+-! { dg-output "At line 1131 of file .*bind-c-contiguous-5.f90(\r*\n+)" }"
+-! { dg-output "Fortran runtime warning: An array temporary was created for argument 'xx' of procedure 'char_assumed_shape_cont_in_f'(\r*\n+)" }"
+-! { dg-output "At line 1131 of file .*bind-c-contiguous-5.f90(\r*\n+)" }"
+-! { dg-output "Fortran runtime warning: An array temporary was created for argument 'yy' of procedure 'char_assumed_shape_cont_in_f'(\r*\n+)" }"
+-! { dg-output "At line 1131 of file .*bind-c-contiguous-5.f90(\r*\n+)" }"
+-! { dg-output "Fortran runtime warning: An array temporary was created for argument 'zz' of procedure 'char_assumed_shape_cont_in_f'(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
+-! { dg-output "At line 1153 of file .*bind-c-contiguous-5.f90(\r*\n+)" }"
+-! { dg-output "Fortran runtime warning: An array temporary was created for argument 'xx' of procedure 'char_assumed_size_c'(\r*\n+)" }"
+-! { dg-output "At line 1153 of file .*bind-c-contiguous-5.f90(\r*\n+)" }"
+-! { dg-output "Fortran runtime warning: An array temporary was created for argument 'yy' of procedure 'char_assumed_size_c'(\r*\n+)" }"
+-! { dg-output "At line 1153 of file .*bind-c-contiguous-5.f90(\r*\n+)" }"
+-! { dg-output "Fortran runtime warning: An array temporary was created for argument 'zz' of procedure 'char_assumed_size_c'(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
+-! { dg-output "At line 1171 of file .*bind-c-contiguous-5.f90(\r*\n+)" }"
+-! { dg-output "Fortran runtime warning: An array temporary was created for argument 'xx' of procedure 'char_assumed_size_in_c'(\r*\n+)" }"
+-! { dg-output "At line 1171 of file .*bind-c-contiguous-5.f90(\r*\n+)" }"
+-! { dg-output "Fortran runtime warning: An array temporary was created for argument 'yy' of procedure 'char_assumed_size_in_c'(\r*\n+)" }"
+-! { dg-output "At line 1171 of file .*bind-c-contiguous-5.f90(\r*\n+)" }"
+-! { dg-output "Fortran runtime warning: An array temporary was created for argument 'zz' of procedure 'char_assumed_size_in_c'(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
+-! { dg-output "At line 1190 of file .*bind-c-contiguous-5.f90(\r*\n+)" }"
+-! { dg-output "Fortran runtime warning: An array temporary was created for argument 'xx' of procedure 'char_expl_size_c'(\r*\n+)" }"
+-! { dg-output "At line 1190 of file .*bind-c-contiguous-5.f90(\r*\n+)" }"
+-! { dg-output "Fortran runtime warning: An array temporary was created for argument 'yy' of procedure 'char_expl_size_c'(\r*\n+)" }"
+-! { dg-output "At line 1190 of file .*bind-c-contiguous-5.f90(\r*\n+)" }"
+-! { dg-output "Fortran runtime warning: An array temporary was created for argument 'zz' of procedure 'char_expl_size_c'(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
+-! { dg-output "At line 1208 of file .*bind-c-contiguous-5.f90(\r*\n+)" }"
+-! { dg-output "Fortran runtime warning: An array temporary was created for argument 'xx' of procedure 'char_expl_size_in_c'(\r*\n+)" }"
+-! { dg-output "At line 1208 of file .*bind-c-contiguous-5.f90(\r*\n+)" }"
+-! { dg-output "Fortran runtime warning: An array temporary was created for argument 'yy' of procedure 'char_expl_size_in_c'(\r*\n+)" }"
+-! { dg-output "At line 1208 of file .*bind-c-contiguous-5.f90(\r*\n+)" }"
+-! { dg-output "Fortran runtime warning: An array temporary was created for argument 'zz' of procedure 'char_expl_size_in_c'(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
+-! { dg-output "At line 1264 of file .*bind-c-contiguous-5.f90(\r*\n+)" }"
+-! { dg-output "Fortran runtime warning: An array temporary was created for argument 'xx' of procedure 'char_assumed_rank_cont_c'(\r*\n+)" }"
+-! { dg-output "At line 1264 of file .*bind-c-contiguous-5.f90(\r*\n+)" }"
+-! { dg-output "Fortran runtime warning: An array temporary was created for argument 'yy' of procedure 'char_assumed_rank_cont_c'(\r*\n+)" }"
+-! { dg-output "At line 1264 of file .*bind-c-contiguous-5.f90(\r*\n+)" }"
+-! { dg-output "Fortran runtime warning: An array temporary was created for argument 'zz' of procedure 'char_assumed_rank_cont_c'(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
+-! { dg-output "At line 1282 of file .*bind-c-contiguous-5.f90(\r*\n+)" }"
+-! { dg-output "Fortran runtime warning: An array temporary was created for argument 'xx' of procedure 'char_assumed_rank_cont_in_c'(\r*\n+)" }"
+-! { dg-output "At line 1282 of file .*bind-c-contiguous-5.f90(\r*\n+)" }"
+-! { dg-output "Fortran runtime warning: An array temporary was created for argument 'yy' of procedure 'char_assumed_rank_cont_in_c'(\r*\n+)" }"
+-! { dg-output "At line 1282 of file .*bind-c-contiguous-5.f90(\r*\n+)" }"
+-! { dg-output "Fortran runtime warning: An array temporary was created for argument 'zz' of procedure 'char_assumed_rank_cont_in_c'(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
+-! { dg-output "At line 1338 of file .*bind-c-contiguous-5.f90(\r*\n+)" }"
+-! { dg-output "Fortran runtime warning: An array temporary was created for argument 'xx' of procedure 'char_assumed_shape_cont_c'(\r*\n+)" }"
+-! { dg-output "At line 1338 of file .*bind-c-contiguous-5.f90(\r*\n+)" }"
+-! { dg-output "Fortran runtime warning: An array temporary was created for argument 'yy' of procedure 'char_assumed_shape_cont_c'(\r*\n+)" }"
+-! { dg-output "At line 1338 of file .*bind-c-contiguous-5.f90(\r*\n+)" }"
+-! { dg-output "Fortran runtime warning: An array temporary was created for argument 'zz' of procedure 'char_assumed_shape_cont_c'(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
+-! { dg-output "At line 1356 of file .*bind-c-contiguous-5.f90(\r*\n+)" }"
+-! { dg-output "Fortran runtime warning: An array temporary was created for argument 'xx' of procedure 'char_assumed_shape_cont_in_c'(\r*\n+)" }"
+-! { dg-output "At line 1356 of file .*bind-c-contiguous-5.f90(\r*\n+)" }"
+-! { dg-output "Fortran runtime warning: An array temporary was created for argument 'yy' of procedure 'char_assumed_shape_cont_in_c'(\r*\n+)" }"
+-! { dg-output "At line 1356 of file .*bind-c-contiguous-5.f90(\r*\n+)" }"
+-! { dg-output "Fortran runtime warning: An array temporary was created for argument 'zz' of procedure 'char_assumed_shape_cont_in_c'(\r*\n+)" }"
+-! { dg-output " abcghinop(\r*\n+)" }"
+-! { dg-output " defghijlm(\r*\n+)" }"
++! { dg-output-file-regex bind-c-contiguous-5.out }
+--- a/gcc/testsuite/gfortran.dg/bind-c-contiguous-1.out	2026-12-14 14:31:30.426487712 +0100
++++ b/gcc/testsuite/gfortran.dg/bind-c-contiguous-1.out	2026-12-14 14:31:30.426487712 +0100
+@@ -0,0 +1,200 @@
++At line 928 of file .*bind-c-contiguous-1.f90
++Fortran runtime warning: An array temporary was created for argument 'xx' of procedure 'char_assumed_size_f'
++At line 928 of file .*bind-c-contiguous-1.f90
++Fortran runtime warning: An array temporary was created for argument 'yy' of procedure 'char_assumed_size_f'
++At line 928 of file .*bind-c-contiguous-1.f90
++Fortran runtime warning: An array temporary was created for argument 'zz' of procedure 'char_assumed_size_f'
++ abcghinop
++ defghijlm
++At line 946 of file .*bind-c-contiguous-1.f90
++Fortran runtime warning: An array temporary was created for argument 'xx' of procedure 'char_assumed_size_in_f'
++At line 946 of file .*bind-c-contiguous-1.f90
++Fortran runtime warning: An array temporary was created for argument 'yy' of procedure 'char_assumed_size_in_f'
++At line 946 of file .*bind-c-contiguous-1.f90
++Fortran runtime warning: An array temporary was created for argument 'zz' of procedure 'char_assumed_size_in_f'
++ abcghinop
++ defghijlm
++At line 965 of file .*bind-c-contiguous-1.f90
++Fortran runtime warning: An array temporary was created for argument 'xx' of procedure 'char_expl_size_f'
++At line 965 of file .*bind-c-contiguous-1.f90
++Fortran runtime warning: An array temporary was created for argument 'yy' of procedure 'char_expl_size_f'
++At line 965 of file .*bind-c-contiguous-1.f90
++Fortran runtime warning: An array temporary was created for argument 'zz' of procedure 'char_expl_size_f'
++ abcghinop
++ defghijlm
++At line 983 of file .*bind-c-contiguous-1.f90
++Fortran runtime warning: An array temporary was created for argument 'xx' of procedure 'char_expl_size_in_f'
++At line 983 of file .*bind-c-contiguous-1.f90
++Fortran runtime warning: An array temporary was created for argument 'yy' of procedure 'char_expl_size_in_f'
++At line 983 of file .*bind-c-contiguous-1.f90
++Fortran runtime warning: An array temporary was created for argument 'zz' of procedure 'char_expl_size_in_f'
++ abcghinop
++ defghijlm
++ abcghinop
++ abcghinop
++ abcghinop
++ defghijlm
++ defghijlm
++ defghijlm
++ abcghinop
++ abcghinop
++ abcghinop
++ defghijlm
++ defghijlm
++ defghijlm
++At line 1039 of file .*bind-c-contiguous-1.f90
++Fortran runtime warning: An array temporary was created for argument 'xx' of procedure 'char_assumed_rank_cont_f'
++At line 1039 of file .*bind-c-contiguous-1.f90
++Fortran runtime warning: An array temporary was created for argument 'yy' of procedure 'char_assumed_rank_cont_f'
++At line 1039 of file .*bind-c-contiguous-1.f90
++Fortran runtime warning: An array temporary was created for argument 'zz' of procedure 'char_assumed_rank_cont_f'
++ abcghinop
++ abcghinop
++ abcghinop
++ defghijlm
++ defghijlm
++ defghijlm
++At line 1057 of file .*bind-c-contiguous-1.f90
++Fortran runtime warning: An array temporary was created for argument 'xx' of procedure 'char_assumed_rank_cont_in_f'
++At line 1057 of file .*bind-c-contiguous-1.f90
++Fortran runtime warning: An array temporary was created for argument 'yy' of procedure 'char_assumed_rank_cont_in_f'
++At line 1057 of file .*bind-c-contiguous-1.f90
++Fortran runtime warning: An array temporary was created for argument 'zz' of procedure 'char_assumed_rank_cont_in_f'
++ abcghinop
++ abcghinop
++ abcghinop
++ defghijlm
++ defghijlm
++ defghijlm
++ abcghinop
++ defghijlm
++ abcghinop
++ defghijlm
++At line 1113 of file .*bind-c-contiguous-1.f90
++Fortran runtime warning: An array temporary was created for argument 'xx' of procedure 'char_assumed_shape_cont_f'
++At line 1113 of file .*bind-c-contiguous-1.f90
++Fortran runtime warning: An array temporary was created for argument 'yy' of procedure 'char_assumed_shape_cont_f'
++At line 1113 of file .*bind-c-contiguous-1.f90
++Fortran runtime warning: An array temporary was created for argument 'zz' of procedure 'char_assumed_shape_cont_f'
++ abcghinop
++ defghijlm
++At line 1131 of file .*bind-c-contiguous-1.f90
++Fortran runtime warning: An array temporary was created for argument 'xx' of procedure 'char_assumed_shape_cont_in_f'
++At line 1131 of file .*bind-c-contiguous-1.f90
++Fortran runtime warning: An array temporary was created for argument 'yy' of procedure 'char_assumed_shape_cont_in_f'
++At line 1131 of file .*bind-c-contiguous-1.f90
++Fortran runtime warning: An array temporary was created for argument 'zz' of procedure 'char_assumed_shape_cont_in_f'
++ abcghinop
++ defghijlm
++At line 1153 of file .*bind-c-contiguous-1.f90
++Fortran runtime warning: An array temporary was created for argument 'xx' of procedure 'char_assumed_size_c'
++At line 1153 of file .*bind-c-contiguous-1.f90
++Fortran runtime warning: An array temporary was created for argument 'yy' of procedure 'char_assumed_size_c'
++At line 1153 of file .*bind-c-contiguous-1.f90
++Fortran runtime warning: An array temporary was created for argument 'zz' of procedure 'char_assumed_size_c'
++ abcghinop
++ defghijlm
++At line 1171 of file .*bind-c-contiguous-1.f90
++Fortran runtime warning: An array temporary was created for argument 'xx' of procedure 'char_assumed_size_in_c'
++At line 1171 of file .*bind-c-contiguous-1.f90
++Fortran runtime warning: An array temporary was created for argument 'yy' of procedure 'char_assumed_size_in_c'
++At line 1171 of file .*bind-c-contiguous-1.f90
++Fortran runtime warning: An array temporary was created for argument 'zz' of procedure 'char_assumed_size_in_c'
++ abcghinop
++ defghijlm
++At line 1190 of file .*bind-c-contiguous-1.f90
++Fortran runtime warning: An array temporary was created for argument 'xx' of procedure 'char_expl_size_c'
++At line 1190 of file .*bind-c-contiguous-1.f90
++Fortran runtime warning: An array temporary was created for argument 'yy' of procedure 'char_expl_size_c'
++At line 1190 of file .*bind-c-contiguous-1.f90
++Fortran runtime warning: An array temporary was created for argument 'zz' of procedure 'char_expl_size_c'
++ abcghinop
++ defghijlm
++At line 1208 of file .*bind-c-contiguous-1.f90
++Fortran runtime warning: An array temporary was created for argument 'xx' of procedure 'char_expl_size_in_c'
++At line 1208 of file .*bind-c-contiguous-1.f90
++Fortran runtime warning: An array temporary was created for argument 'yy' of procedure 'char_expl_size_in_c'
++At line 1208 of file .*bind-c-contiguous-1.f90
++Fortran runtime warning: An array temporary was created for argument 'zz' of procedure 'char_expl_size_in_c'
++ abcghinop
++ defghijlm
++ abcghinop
++ abcghinop
++ abcghinop
++ defghijlm
++ defghijlm
++ defghijlm
++ abcghinop
++ abcghinop
++ abcghinop
++ defghijlm
++ defghijlm
++ defghijlm
++At line 1264 of file .*bind-c-contiguous-1.f90
++Fortran runtime warning: An array temporary was created for argument 'xx' of procedure 'char_assumed_rank_cont_c'
++At line 1264 of file .*bind-c-contiguous-1.f90
++Fortran runtime warning: An array temporary was created for argument 'yy' of procedure 'char_assumed_rank_cont_c'
++At line 1264 of file .*bind-c-contiguous-1.f90
++Fortran runtime warning: An array temporary was created for argument 'zz' of procedure 'char_assumed_rank_cont_c'
++ abcghinop
++ abcghinop
++ abcghinop
++ defghijlm
++ defghijlm
++ defghijlm
++At line 1282 of file .*bind-c-contiguous-1.f90
++Fortran runtime warning: An array temporary was created for argument 'xx' of procedure 'char_assumed_rank_cont_in_c'
++At line 1282 of file .*bind-c-contiguous-1.f90
++Fortran runtime warning: An array temporary was created for argument 'yy' of procedure 'char_assumed_rank_cont_in_c'
++At line 1282 of file .*bind-c-contiguous-1.f90
++Fortran runtime warning: An array temporary was created for argument 'zz' of procedure 'char_assumed_rank_cont_in_c'
++ abcghinop
++ abcghinop
++ abcghinop
++ defghijlm
++ defghijlm
++ defghijlm
++ abcghinop
++ abcghinop
++ abcghinop
++ abcghinop
++ abcghinop
++ abcghinop
++ abcghinop
++ abcghinop
++ abcghinop
++ abcghinop
++ abcghinop
++ abcghinop
++ abcghinop
++ defghijlm
++ defghijlm
++ defghijlm
++ defghijlm
++ defghijlm
++ defghijlm
++ defghijlm
++ defghijlm
++ defghijlm
++ defghijlm
++ defghijlm
++ defghijlm
++ defghijlm
++ abcghinop
++ defghijlm
++At line 1338 of file .*bind-c-contiguous-1.f90
++Fortran runtime warning: An array temporary was created for argument 'xx' of procedure 'char_assumed_shape_cont_c'
++At line 1338 of file .*bind-c-contiguous-1.f90
++Fortran runtime warning: An array temporary was created for argument 'yy' of procedure 'char_assumed_shape_cont_c'
++At line 1338 of file .*bind-c-contiguous-1.f90
++Fortran runtime warning: An array temporary was created for argument 'zz' of procedure 'char_assumed_shape_cont_c'
++ abcghinop
++ defghijlm
++At line 1356 of file .*bind-c-contiguous-1.f90
++Fortran runtime warning: An array temporary was created for argument 'xx' of procedure 'char_assumed_shape_cont_in_c'
++At line 1356 of file .*bind-c-contiguous-1.f90
++Fortran runtime warning: An array temporary was created for argument 'yy' of procedure 'char_assumed_shape_cont_in_c'
++At line 1356 of file .*bind-c-contiguous-1.f90
++Fortran runtime warning: An array temporary was created for argument 'zz' of procedure 'char_assumed_shape_cont_in_c'
++ abcghinop
++ defghijlm
+--- a/gcc/testsuite/gfortran.dg/bind-c-contiguous-4.out	2026-12-14 14:31:30.426639881 +0100
++++ b/gcc/testsuite/gfortran.dg/bind-c-contiguous-4.out	2026-12-14 14:31:30.426639881 +0100
+@@ -0,0 +1,200 @@
++At line 1003 of file .*bind-c-contiguous-4.f90
++Fortran runtime warning: An array temporary was created for argument 'xx' of procedure 'char_assumed_size_f'
++At line 1003 of file .*bind-c-contiguous-4.f90
++Fortran runtime warning: An array temporary was created for argument 'yy' of procedure 'char_assumed_size_f'
++At line 1003 of file .*bind-c-contiguous-4.f90
++Fortran runtime warning: An array temporary was created for argument 'zz' of procedure 'char_assumed_size_f'
++ abcghinop
++ defghijlm
++At line 1024 of file .*bind-c-contiguous-4.f90
++Fortran runtime warning: An array temporary was created for argument 'xx' of procedure 'char_assumed_size_in_f'
++At line 1024 of file .*bind-c-contiguous-4.f90
++Fortran runtime warning: An array temporary was created for argument 'yy' of procedure 'char_assumed_size_in_f'
++At line 1024 of file .*bind-c-contiguous-4.f90
++Fortran runtime warning: An array temporary was created for argument 'zz' of procedure 'char_assumed_size_in_f'
++ abcghinop
++ defghijlm
++At line 1046 of file .*bind-c-contiguous-4.f90
++Fortran runtime warning: An array temporary was created for argument 'xx' of procedure 'char_expl_size_f'
++At line 1046 of file .*bind-c-contiguous-4.f90
++Fortran runtime warning: An array temporary was created for argument 'yy' of procedure 'char_expl_size_f'
++At line 1046 of file .*bind-c-contiguous-4.f90
++Fortran runtime warning: An array temporary was created for argument 'zz' of procedure 'char_expl_size_f'
++ abcghinop
++ defghijlm
++At line 1067 of file .*bind-c-contiguous-4.f90
++Fortran runtime warning: An array temporary was created for argument 'xx' of procedure 'char_expl_size_in_f'
++At line 1067 of file .*bind-c-contiguous-4.f90
++Fortran runtime warning: An array temporary was created for argument 'yy' of procedure 'char_expl_size_in_f'
++At line 1067 of file .*bind-c-contiguous-4.f90
++Fortran runtime warning: An array temporary was created for argument 'zz' of procedure 'char_expl_size_in_f'
++ abcghinop
++ defghijlm
++ abcghinop
++ abcghinop
++ abcghinop
++ defghijlm
++ defghijlm
++ defghijlm
++ abcghinop
++ abcghinop
++ abcghinop
++ defghijlm
++ defghijlm
++ defghijlm
++At line 1132 of file .*bind-c-contiguous-4.f90
++Fortran runtime warning: An array temporary was created for argument 'xx' of procedure 'char_assumed_rank_cont_f'
++At line 1132 of file .*bind-c-contiguous-4.f90
++Fortran runtime warning: An array temporary was created for argument 'yy' of procedure 'char_assumed_rank_cont_f'
++At line 1132 of file .*bind-c-contiguous-4.f90
++Fortran runtime warning: An array temporary was created for argument 'zz' of procedure 'char_assumed_rank_cont_f'
++ abcghinop
++ abcghinop
++ abcghinop
++ defghijlm
++ defghijlm
++ defghijlm
++At line 1153 of file .*bind-c-contiguous-4.f90
++Fortran runtime warning: An array temporary was created for argument 'xx' of procedure 'char_assumed_rank_cont_in_f'
++At line 1153 of file .*bind-c-contiguous-4.f90
++Fortran runtime warning: An array temporary was created for argument 'yy' of procedure 'char_assumed_rank_cont_in_f'
++At line 1153 of file .*bind-c-contiguous-4.f90
++Fortran runtime warning: An array temporary was created for argument 'zz' of procedure 'char_assumed_rank_cont_in_f'
++ abcghinop
++ abcghinop
++ abcghinop
++ defghijlm
++ defghijlm
++ defghijlm
++ abcghinop
++ defghijlm
++ abcghinop
++ defghijlm
++At line 1218 of file .*bind-c-contiguous-4.f90
++Fortran runtime warning: An array temporary was created for argument 'xx' of procedure 'char_assumed_shape_cont_f'
++At line 1218 of file .*bind-c-contiguous-4.f90
++Fortran runtime warning: An array temporary was created for argument 'yy' of procedure 'char_assumed_shape_cont_f'
++At line 1218 of file .*bind-c-contiguous-4.f90
++Fortran runtime warning: An array temporary was created for argument 'zz' of procedure 'char_assumed_shape_cont_f'
++ abcghinop
++ defghijlm
++At line 1239 of file .*bind-c-contiguous-4.f90
++Fortran runtime warning: An array temporary was created for argument 'xx' of procedure 'char_assumed_shape_cont_in_f'
++At line 1239 of file .*bind-c-contiguous-4.f90
++Fortran runtime warning: An array temporary was created for argument 'yy' of procedure 'char_assumed_shape_cont_in_f'
++At line 1239 of file .*bind-c-contiguous-4.f90
++Fortran runtime warning: An array temporary was created for argument 'zz' of procedure 'char_assumed_shape_cont_in_f'
++ abcghinop
++ defghijlm
++At line 1264 of file .*bind-c-contiguous-4.f90
++Fortran runtime warning: An array temporary was created for argument 'xx' of procedure 'char_assumed_size_c'
++At line 1264 of file .*bind-c-contiguous-4.f90
++Fortran runtime warning: An array temporary was created for argument 'yy' of procedure 'char_assumed_size_c'
++At line 1264 of file .*bind-c-contiguous-4.f90
++Fortran runtime warning: An array temporary was created for argument 'zz' of procedure 'char_assumed_size_c'
++ abcghinop
++ defghijlm
++At line 1285 of file .*bind-c-contiguous-4.f90
++Fortran runtime warning: An array temporary was created for argument 'xx' of procedure 'char_assumed_size_in_c'
++At line 1285 of file .*bind-c-contiguous-4.f90
++Fortran runtime warning: An array temporary was created for argument 'yy' of procedure 'char_assumed_size_in_c'
++At line 1285 of file .*bind-c-contiguous-4.f90
++Fortran runtime warning: An array temporary was created for argument 'zz' of procedure 'char_assumed_size_in_c'
++ abcghinop
++ defghijlm
++At line 1307 of file .*bind-c-contiguous-4.f90
++Fortran runtime warning: An array temporary was created for argument 'xx' of procedure 'char_expl_size_c'
++At line 1307 of file .*bind-c-contiguous-4.f90
++Fortran runtime warning: An array temporary was created for argument 'yy' of procedure 'char_expl_size_c'
++At line 1307 of file .*bind-c-contiguous-4.f90
++Fortran runtime warning: An array temporary was created for argument 'zz' of procedure 'char_expl_size_c'
++ abcghinop
++ defghijlm
++At line 1328 of file .*bind-c-contiguous-4.f90
++Fortran runtime warning: An array temporary was created for argument 'xx' of procedure 'char_expl_size_in_c'
++At line 1328 of file .*bind-c-contiguous-4.f90
++Fortran runtime warning: An array temporary was created for argument 'yy' of procedure 'char_expl_size_in_c'
++At line 1328 of file .*bind-c-contiguous-4.f90
++Fortran runtime warning: An array temporary was created for argument 'zz' of procedure 'char_expl_size_in_c'
++ abcghinop
++ defghijlm
++ abcghinop
++ abcghinop
++ abcghinop
++ defghijlm
++ defghijlm
++ defghijlm
++ abcghinop
++ abcghinop
++ abcghinop
++ defghijlm
++ defghijlm
++ defghijlm
++At line 1393 of file .*bind-c-contiguous-4.f90
++Fortran runtime warning: An array temporary was created for argument 'xx' of procedure 'char_assumed_rank_cont_c'
++At line 1393 of file .*bind-c-contiguous-4.f90
++Fortran runtime warning: An array temporary was created for argument 'yy' of procedure 'char_assumed_rank_cont_c'
++At line 1393 of file .*bind-c-contiguous-4.f90
++Fortran runtime warning: An array temporary was created for argument 'zz' of procedure 'char_assumed_rank_cont_c'
++ abcghinop
++ abcghinop
++ abcghinop
++ defghijlm
++ defghijlm
++ defghijlm
++At line 1414 of file .*bind-c-contiguous-4.f90
++Fortran runtime warning: An array temporary was created for argument 'xx' of procedure 'char_assumed_rank_cont_in_c'
++At line 1414 of file .*bind-c-contiguous-4.f90
++Fortran runtime warning: An array temporary was created for argument 'yy' of procedure 'char_assumed_rank_cont_in_c'
++At line 1414 of file .*bind-c-contiguous-4.f90
++Fortran runtime warning: An array temporary was created for argument 'zz' of procedure 'char_assumed_rank_cont_in_c'
++ abcghinop
++ abcghinop
++ abcghinop
++ defghijlm
++ defghijlm
++ defghijlm
++ abcghinop
++ abcghinop
++ abcghinop
++ abcghinop
++ abcghinop
++ abcghinop
++ abcghinop
++ abcghinop
++ abcghinop
++ abcghinop
++ abcghinop
++ abcghinop
++ abcghinop
++ defghijlm
++ defghijlm
++ defghijlm
++ defghijlm
++ defghijlm
++ defghijlm
++ defghijlm
++ defghijlm
++ defghijlm
++ defghijlm
++ defghijlm
++ defghijlm
++ defghijlm
++ abcghinop
++ defghijlm
++At line 1479 of file .*bind-c-contiguous-4.f90
++Fortran runtime warning: An array temporary was created for argument 'xx' of procedure 'char_assumed_shape_cont_c'
++At line 1479 of file .*bind-c-contiguous-4.f90
++Fortran runtime warning: An array temporary was created for argument 'yy' of procedure 'char_assumed_shape_cont_c'
++At line 1479 of file .*bind-c-contiguous-4.f90
++Fortran runtime warning: An array temporary was created for argument 'zz' of procedure 'char_assumed_shape_cont_c'
++ abcghinop
++ defghijlm
++At line 1500 of file .*bind-c-contiguous-4.f90
++Fortran runtime warning: An array temporary was created for argument 'xx' of procedure 'char_assumed_shape_cont_in_c'
++At line 1500 of file .*bind-c-contiguous-4.f90
++Fortran runtime warning: An array temporary was created for argument 'yy' of procedure 'char_assumed_shape_cont_in_c'
++At line 1500 of file .*bind-c-contiguous-4.f90
++Fortran runtime warning: An array temporary was created for argument 'zz' of procedure 'char_assumed_shape_cont_in_c'
++ abcghinop
++ defghijlm
+--- a/gcc/testsuite/gfortran.dg/bind-c-contiguous-5.out	2026-12-14 14:31:30.426792917 +0100
++++ b/gcc/testsuite/gfortran.dg/bind-c-contiguous-5.out	2026-12-14 14:31:30.426792917 +0100
+@@ -0,0 +1,200 @@
++At line 928 of file .*bind-c-contiguous-5.f90
++Fortran runtime warning: An array temporary was created for argument 'xx' of procedure 'char_assumed_size_f'
++At line 928 of file .*bind-c-contiguous-5.f90
++Fortran runtime warning: An array temporary was created for argument 'yy' of procedure 'char_assumed_size_f'
++At line 928 of file .*bind-c-contiguous-5.f90
++Fortran runtime warning: An array temporary was created for argument 'zz' of procedure 'char_assumed_size_f'
++ abcghinop
++ defghijlm
++At line 946 of file .*bind-c-contiguous-5.f90
++Fortran runtime warning: An array temporary was created for argument 'xx' of procedure 'char_assumed_size_in_f'
++At line 946 of file .*bind-c-contiguous-5.f90
++Fortran runtime warning: An array temporary was created for argument 'yy' of procedure 'char_assumed_size_in_f'
++At line 946 of file .*bind-c-contiguous-5.f90
++Fortran runtime warning: An array temporary was created for argument 'zz' of procedure 'char_assumed_size_in_f'
++ abcghinop
++ defghijlm
++At line 965 of file .*bind-c-contiguous-5.f90
++Fortran runtime warning: An array temporary was created for argument 'xx' of procedure 'char_expl_size_f'
++At line 965 of file .*bind-c-contiguous-5.f90
++Fortran runtime warning: An array temporary was created for argument 'yy' of procedure 'char_expl_size_f'
++At line 965 of file .*bind-c-contiguous-5.f90
++Fortran runtime warning: An array temporary was created for argument 'zz' of procedure 'char_expl_size_f'
++ abcghinop
++ defghijlm
++At line 983 of file .*bind-c-contiguous-5.f90
++Fortran runtime warning: An array temporary was created for argument 'xx' of procedure 'char_expl_size_in_f'
++At line 983 of file .*bind-c-contiguous-5.f90
++Fortran runtime warning: An array temporary was created for argument 'yy' of procedure 'char_expl_size_in_f'
++At line 983 of file .*bind-c-contiguous-5.f90
++Fortran runtime warning: An array temporary was created for argument 'zz' of procedure 'char_expl_size_in_f'
++ abcghinop
++ defghijlm
++ abcghinop
++ abcghinop
++ abcghinop
++ defghijlm
++ defghijlm
++ defghijlm
++ abcghinop
++ abcghinop
++ abcghinop
++ defghijlm
++ defghijlm
++ defghijlm
++At line 1039 of file .*bind-c-contiguous-5.f90
++Fortran runtime warning: An array temporary was created for argument 'xx' of procedure 'char_assumed_rank_cont_f'
++At line 1039 of file .*bind-c-contiguous-5.f90
++Fortran runtime warning: An array temporary was created for argument 'yy' of procedure 'char_assumed_rank_cont_f'
++At line 1039 of file .*bind-c-contiguous-5.f90
++Fortran runtime warning: An array temporary was created for argument 'zz' of procedure 'char_assumed_rank_cont_f'
++ abcghinop
++ abcghinop
++ abcghinop
++ defghijlm
++ defghijlm
++ defghijlm
++At line 1057 of file .*bind-c-contiguous-5.f90
++Fortran runtime warning: An array temporary was created for argument 'xx' of procedure 'char_assumed_rank_cont_in_f'
++At line 1057 of file .*bind-c-contiguous-5.f90
++Fortran runtime warning: An array temporary was created for argument 'yy' of procedure 'char_assumed_rank_cont_in_f'
++At line 1057 of file .*bind-c-contiguous-5.f90
++Fortran runtime warning: An array temporary was created for argument 'zz' of procedure 'char_assumed_rank_cont_in_f'
++ abcghinop
++ abcghinop
++ abcghinop
++ defghijlm
++ defghijlm
++ defghijlm
++ abcghinop
++ defghijlm
++ abcghinop
++ defghijlm
++At line 1113 of file .*bind-c-contiguous-5.f90
++Fortran runtime warning: An array temporary was created for argument 'xx' of procedure 'char_assumed_shape_cont_f'
++At line 1113 of file .*bind-c-contiguous-5.f90
++Fortran runtime warning: An array temporary was created for argument 'yy' of procedure 'char_assumed_shape_cont_f'
++At line 1113 of file .*bind-c-contiguous-5.f90
++Fortran runtime warning: An array temporary was created for argument 'zz' of procedure 'char_assumed_shape_cont_f'
++ abcghinop
++ defghijlm
++At line 1131 of file .*bind-c-contiguous-5.f90
++Fortran runtime warning: An array temporary was created for argument 'xx' of procedure 'char_assumed_shape_cont_in_f'
++At line 1131 of file .*bind-c-contiguous-5.f90
++Fortran runtime warning: An array temporary was created for argument 'yy' of procedure 'char_assumed_shape_cont_in_f'
++At line 1131 of file .*bind-c-contiguous-5.f90
++Fortran runtime warning: An array temporary was created for argument 'zz' of procedure 'char_assumed_shape_cont_in_f'
++ abcghinop
++ defghijlm
++At line 1153 of file .*bind-c-contiguous-5.f90
++Fortran runtime warning: An array temporary was created for argument 'xx' of procedure 'char_assumed_size_c'
++At line 1153 of file .*bind-c-contiguous-5.f90
++Fortran runtime warning: An array temporary was created for argument 'yy' of procedure 'char_assumed_size_c'
++At line 1153 of file .*bind-c-contiguous-5.f90
++Fortran runtime warning: An array temporary was created for argument 'zz' of procedure 'char_assumed_size_c'
++ abcghinop
++ defghijlm
++At line 1171 of file .*bind-c-contiguous-5.f90
++Fortran runtime warning: An array temporary was created for argument 'xx' of procedure 'char_assumed_size_in_c'
++At line 1171 of file .*bind-c-contiguous-5.f90
++Fortran runtime warning: An array temporary was created for argument 'yy' of procedure 'char_assumed_size_in_c'
++At line 1171 of file .*bind-c-contiguous-5.f90
++Fortran runtime warning: An array temporary was created for argument 'zz' of procedure 'char_assumed_size_in_c'
++ abcghinop
++ defghijlm
++At line 1190 of file .*bind-c-contiguous-5.f90
++Fortran runtime warning: An array temporary was created for argument 'xx' of procedure 'char_expl_size_c'
++At line 1190 of file .*bind-c-contiguous-5.f90
++Fortran runtime warning: An array temporary was created for argument 'yy' of procedure 'char_expl_size_c'
++At line 1190 of file .*bind-c-contiguous-5.f90
++Fortran runtime warning: An array temporary was created for argument 'zz' of procedure 'char_expl_size_c'
++ abcghinop
++ defghijlm
++At line 1208 of file .*bind-c-contiguous-5.f90
++Fortran runtime warning: An array temporary was created for argument 'xx' of procedure 'char_expl_size_in_c'
++At line 1208 of file .*bind-c-contiguous-5.f90
++Fortran runtime warning: An array temporary was created for argument 'yy' of procedure 'char_expl_size_in_c'
++At line 1208 of file .*bind-c-contiguous-5.f90
++Fortran runtime warning: An array temporary was created for argument 'zz' of procedure 'char_expl_size_in_c'
++ abcghinop
++ defghijlm
++ abcghinop
++ abcghinop
++ abcghinop
++ defghijlm
++ defghijlm
++ defghijlm
++ abcghinop
++ abcghinop
++ abcghinop
++ defghijlm
++ defghijlm
++ defghijlm
++At line 1264 of file .*bind-c-contiguous-5.f90
++Fortran runtime warning: An array temporary was created for argument 'xx' of procedure 'char_assumed_rank_cont_c'
++At line 1264 of file .*bind-c-contiguous-5.f90
++Fortran runtime warning: An array temporary was created for argument 'yy' of procedure 'char_assumed_rank_cont_c'
++At line 1264 of file .*bind-c-contiguous-5.f90
++Fortran runtime warning: An array temporary was created for argument 'zz' of procedure 'char_assumed_rank_cont_c'
++ abcghinop
++ abcghinop
++ abcghinop
++ defghijlm
++ defghijlm
++ defghijlm
++At line 1282 of file .*bind-c-contiguous-5.f90
++Fortran runtime warning: An array temporary was created for argument 'xx' of procedure 'char_assumed_rank_cont_in_c'
++At line 1282 of file .*bind-c-contiguous-5.f90
++Fortran runtime warning: An array temporary was created for argument 'yy' of procedure 'char_assumed_rank_cont_in_c'
++At line 1282 of file .*bind-c-contiguous-5.f90
++Fortran runtime warning: An array temporary was created for argument 'zz' of procedure 'char_assumed_rank_cont_in_c'
++ abcghinop
++ abcghinop
++ abcghinop
++ defghijlm
++ defghijlm
++ defghijlm
++ abcghinop
++ abcghinop
++ abcghinop
++ abcghinop
++ abcghinop
++ abcghinop
++ abcghinop
++ abcghinop
++ abcghinop
++ abcghinop
++ abcghinop
++ abcghinop
++ abcghinop
++ defghijlm
++ defghijlm
++ defghijlm
++ defghijlm
++ defghijlm
++ defghijlm
++ defghijlm
++ defghijlm
++ defghijlm
++ defghijlm
++ defghijlm
++ defghijlm
++ defghijlm
++ abcghinop
++ defghijlm
++At line 1338 of file .*bind-c-contiguous-5.f90
++Fortran runtime warning: An array temporary was created for argument 'xx' of procedure 'char_assumed_shape_cont_c'
++At line 1338 of file .*bind-c-contiguous-5.f90
++Fortran runtime warning: An array temporary was created for argument 'yy' of procedure 'char_assumed_shape_cont_c'
++At line 1338 of file .*bind-c-contiguous-5.f90
++Fortran runtime warning: An array temporary was created for argument 'zz' of procedure 'char_assumed_shape_cont_c'
++ abcghinop
++ defghijlm
++At line 1356 of file .*bind-c-contiguous-5.f90
++Fortran runtime warning: An array temporary was created for argument 'xx' of procedure 'char_assumed_shape_cont_in_c'
++At line 1356 of file .*bind-c-contiguous-5.f90
++Fortran runtime warning: An array temporary was created for argument 'yy' of procedure 'char_assumed_shape_cont_in_c'
++At line 1356 of file .*bind-c-contiguous-5.f90
++Fortran runtime warning: An array temporary was created for argument 'zz' of procedure 'char_assumed_shape_cont_in_c'
++ abcghinop
++ defghijlm
