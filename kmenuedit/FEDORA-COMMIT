@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/kmenuedit
+branch: rawhide
+commit: d3c74b1c701db5b59b3423e9d2544956febf3c67
+committed: 2026-12-01T18:34:38-05:00
+subject: 6.8.4
