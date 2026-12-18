@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/faad2
+branch: rawhide
+commit: 8bb3bb6dea0904b2ce8f23a4040a5bf40728df99
+committed: 2026-10-14T10:50:06+02:00
+subject: update to 2.11.4
