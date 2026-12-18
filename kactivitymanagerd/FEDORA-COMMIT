@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/kactivitymanagerd
+branch: rawhide
+commit: fd63c4ae9675e0ffad11a72832610b328bd4161f
+committed: 2026-12-01T18:37:25-05:00
+subject: 6.8.4
