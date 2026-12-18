@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/usbredir
+branch: rawhide
+commit: b533df607dc1c7acedc64902885bfa5360705459
+committed: 2026-11-06T09:10:35+01:00
+subject: Verify source signatures with openpgpverify
