@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libunibreak
+branch: rawhide
+commit: 4f65e5dbee53f61edca35e0eb104aae3dc9bc4f4
+committed: 2026-09-21T17:03:16+02:00
+subject: Update to v8.0 (rhbz#2457260)
