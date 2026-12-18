@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/kdnssd
+branch: rawhide
+commit: e10017962630b84c3337d04edd30987de75b8189
+committed: 2026-12-09T18:41:13-05:00
+subject: 26.12.0
