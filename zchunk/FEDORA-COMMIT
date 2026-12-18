@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/zchunk
+branch: rawhide
+commit: bb31b13c88d06898063a533378c497ad3833ebdd
+committed: 2026-10-26T20:06:22+00:00
+subject: Update to 1.5.5, fixing a few more bugs
