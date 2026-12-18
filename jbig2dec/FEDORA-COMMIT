@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/jbig2dec
+branch: rawhide
+commit: 71d5c85badc25b84422e2c30ef25c157fadeaff3
+committed: 2026-08-07T16:48:33+02:00
+subject: Add version guards to remind rebuild of dependent packages
