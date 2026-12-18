@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/thermald
+branch: rawhide
+commit: 68b8c59728d9304902b64ae202e22d9c85434f3b
+committed: 2026-10-27T12:01:46+08:00
+subject: Defer service startup until intel_rapl sysfs is available (rhbz#2539078)
