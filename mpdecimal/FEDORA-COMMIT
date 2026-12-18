@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/mpdecimal
+branch: rawhide
+commit: 9b34a4a1bf05734ac0142e372407938ed6b8229b
+committed: 2026-07-16T09:02:13+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
