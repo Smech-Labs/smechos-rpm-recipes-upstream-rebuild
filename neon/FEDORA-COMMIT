@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/neon
+branch: rawhide
+commit: a7075c64dc8139ce6747017d1380c4bcf904390c
+committed: 2026-07-21T07:42:06+02:00
+subject: Remove stale 'xmlto' BuildRequires
