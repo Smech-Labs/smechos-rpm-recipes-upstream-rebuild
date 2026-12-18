@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libmad
+branch: rawhide
+commit: 9e95b46044fc336bc0ea2b877a6a4a5c0c10eca6
+committed: 2026-11-04T18:22:08+01:00
+subject: update to 0.16.5 (resolves rhbz#2565600)
