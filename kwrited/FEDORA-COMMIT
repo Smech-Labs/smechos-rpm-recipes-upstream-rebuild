@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/kwrited
+branch: rawhide
+commit: 6b682d1ca8093595a509ccd7219ea385604cbfa5
+committed: 2026-12-01T18:35:56-05:00
+subject: 6.8.4
