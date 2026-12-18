@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libxmlb
+branch: rawhide
+commit: 71138c49c558ad5aab0bd22141a435933ef601d4
+committed: 2026-11-10T15:37:28+00:00
+subject: New upstream release
