@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/source-foundry-hack-fonts
+branch: rawhide
+commit: 77d20fd557c72c8c0487913ddbf4f6e7e32e184a
+committed: 2026-07-17T06:49:00+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
