@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/lilv
+branch: rawhide
+commit: 1fe06afae139572627bab1bbe12b914406b9a923
+committed: 2026-07-22T10:33:57+02:00
+subject: Rebuilt for Python 3.15.0b4 ABI change
