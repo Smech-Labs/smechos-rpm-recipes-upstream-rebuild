@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/uriparser
+branch: rawhide
+commit: 35f68f75e30128cc013572e5d9a08586585213a3
+committed: 2026-10-31T13:26:29+01:00
+subject: Update to 1.0.3
