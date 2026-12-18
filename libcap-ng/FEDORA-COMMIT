@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libcap-ng
+branch: rawhide
+commit: 2e8a8f9c394d6befbceaceb0d0dfc2e32bc9660c
+committed: 2026-12-01T12:19:06-05:00
+subject: New upstream bugfix release
