@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/PackageKit-Qt
+branch: rawhide
+commit: cf7e5e35de553b375de8fef11bfae62d00ba8888
+committed: 2026-07-15T17:52:52+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
