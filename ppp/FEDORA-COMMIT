@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/ppp
+branch: rawhide
+commit: fd93076973077ca4704300043951f00cdce9d048
+committed: 2026-11-02T20:13:26+01:00
+subject: New version
