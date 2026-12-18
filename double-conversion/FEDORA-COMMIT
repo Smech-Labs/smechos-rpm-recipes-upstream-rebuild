@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/double-conversion
+branch: rawhide
+commit: 8d77d11b0a409b969b6ac1c81fe28a499d98f252
+committed: 2026-07-15T21:59:50+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
