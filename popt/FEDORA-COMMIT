@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/popt
+branch: rawhide
+commit: 917f314a08e3d6515cd71ef21785cc6658228655
+committed: 2026-07-16T17:33:02+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
