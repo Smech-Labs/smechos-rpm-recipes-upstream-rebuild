@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/ModemManager
+branch: rawhide
+commit: fc074fd1e3d35afc57da502beb7790c361bd73ef
+committed: 2026-07-15T17:48:43+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
