@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/kdecoration
+branch: rawhide
+commit: dacd27d099efd125ae2671e02b91e6d760674622
+committed: 2026-12-17T17:49:02+05:30
+subject: Use find_lang for locale messages
