@@ -1,0 +1,7 @@
+elf/tst-localentry # https://redhat.atlassian.net/browse/RHEL-317437
+math/test-double-acospi # GCC PR118541
+math/test-float128-acospi # GCC PR118541
+math/test-float32x-acospi # GCC PR118541
+math/test-float64-acospi # GCC PR118541
+math/test-float64x-acospi # GCC PR118541
+math/test-ldouble-acospi # GCC PR118541

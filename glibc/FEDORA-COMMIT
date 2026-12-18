@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/glibc
+branch: rawhide
+commit: a3af6dc4d5daca995d7e00562749c203b5480094
+committed: 2026-12-16T14:42:22+01:00
+subject: Auto-sync with upstream branch master

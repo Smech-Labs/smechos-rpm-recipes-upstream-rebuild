@@ -1,0 +1,1 @@
+string/test-strrchr # https://sourceware.org/bugzilla/show_bug.cgi?id=35167

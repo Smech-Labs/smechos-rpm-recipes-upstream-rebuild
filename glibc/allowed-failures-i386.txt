@@ -1,0 +1,5 @@
+math/test-double-compoundn # swbz#33239
+math/test-float-compoundn # swbz#33239
+math/test-float32-compoundn # swbz#33239
+math/test-float32x-compoundn # swbz#33239
+math/test-float64-compoundn # swbz#33239
