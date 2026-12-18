@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/glib2
+branch: rawhide
+commit: 9d5cdb5059a394d333f56f27680b2f995b6315b5
+committed: 2026-12-10T09:45:14+01:00
+subject: Update to 2.91.0
