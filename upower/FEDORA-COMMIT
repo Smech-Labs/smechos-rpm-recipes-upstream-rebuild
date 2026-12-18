@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/upower
+branch: rawhide
+commit: 2536be2ff0e6f3eedba20bfc2aba05a28e6a7e4b
+committed: 2026-12-14T16:27:11+08:00
+subject: Update to the upstream release 1.91.6
