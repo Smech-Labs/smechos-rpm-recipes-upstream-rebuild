@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/dolphin
+branch: rawhide
+commit: 65cff3a37c58e07cb2bca2e884557eb50f344676
+committed: 2026-12-15T09:30:17-08:00
+subject: Rebuild for qt6 update
