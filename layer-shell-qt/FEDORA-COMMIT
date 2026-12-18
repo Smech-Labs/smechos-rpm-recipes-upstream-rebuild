@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/layer-shell-qt
+branch: rawhide
+commit: 2bac65f07da29307517a5bbde2668777408676fa
+committed: 2026-12-08T14:02:19+01:00
+subject: Rebuild (qt6)
