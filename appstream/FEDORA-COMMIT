@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/appstream
+branch: rawhide
+commit: d6f05f3c8fbd142c94ac7b6406330e42fdeeef79
+committed: 2026-11-12T19:08:22-05:00
+subject: Update to 1.2.3
