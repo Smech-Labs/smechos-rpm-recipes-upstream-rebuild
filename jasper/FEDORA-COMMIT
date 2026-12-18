@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/jasper
+branch: rawhide
+commit: 931def8cedb3efadfdfc1d7c5fc3db6b02c37727
+committed: 2026-07-16T04:10:39+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
