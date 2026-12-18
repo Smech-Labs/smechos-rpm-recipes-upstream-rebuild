@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/aribb24
+branch: rawhide
+commit: 8dbcd141b895b6b1318dc69554839ccbe7f89aeb
+committed: 2026-07-15T19:41:41+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
