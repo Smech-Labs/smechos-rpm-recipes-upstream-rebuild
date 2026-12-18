@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/openssl
+branch: rawhide
+commit: af2a534ac9937b0718a21f4b9e278b70a02ec78c
+committed: 2026-12-15T19:38:09-05:00
+subject: Workaround for power10 crashes
