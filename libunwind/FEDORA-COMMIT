@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libunwind
+branch: rawhide
+commit: 88543f4453a9d1ed248b73933255bec6071ee924
+committed: 2026-08-21T17:29:11+02:00
+subject: Disable C++ exception handling symbols ppc64le, s390x fixes
