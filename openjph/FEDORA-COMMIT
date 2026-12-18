@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/openjph
+branch: rawhide
+commit: d1bcc56f88fbdc05fda702d94528368e81dc3cac
+committed: 2026-10-15T18:47:36+02:00
+subject: Update to 0.32.0
