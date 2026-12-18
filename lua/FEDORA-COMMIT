@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/lua
+branch: rawhide
+commit: 9dc1aa6936e0c868b404d1fc36159d2addcc24e7
+committed: 2026-08-27T10:06:31-04:00
+subject: update legacy to 5.4.9. No one should be depending on it, but better safe than sorry.
