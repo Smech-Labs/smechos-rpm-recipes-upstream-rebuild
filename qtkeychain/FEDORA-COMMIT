@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/qtkeychain
+branch: rawhide
+commit: 7f88933cd96b93420652f9cbaee851dce8549c26
+committed: 2026-08-05T18:20:16+02:00
+subject: Fix rhbz#2497326, update to 0.17.0
