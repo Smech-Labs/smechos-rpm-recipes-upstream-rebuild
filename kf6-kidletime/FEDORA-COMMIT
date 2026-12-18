@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/kf6-kidletime
+branch: rawhide
+commit: f75c36afb238626b24ccd632baa0121d56dc6969
+committed: 2026-12-05T11:05:22-05:00
+subject: 6.33.0
