@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/xorg-x11-drv-openchrome
+branch: rawhide
+commit: 6f9f89bab26b84eec4d3d23b3c63b77164272ac2
+committed: 2026-07-17T09:22:11+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
