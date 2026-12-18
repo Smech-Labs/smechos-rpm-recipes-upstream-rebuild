@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/zram-generator
+branch: rawhide
+commit: 56c4bb775127f4afcea44878027ee932a68b8244
+committed: 2026-07-17T09:43:34+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
