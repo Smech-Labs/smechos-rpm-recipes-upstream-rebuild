@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/plasma-vault
+branch: rawhide
+commit: e10d0101d1bd061605fbe5795e7b37d413c5c8e0
+committed: 2026-12-01T18:40:05-05:00
+subject: 6.8.4
