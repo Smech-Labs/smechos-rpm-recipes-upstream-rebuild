@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/kf6-kguiaddons
+branch: rawhide
+commit: eac9219c7816534b8f5e903f91ff16b8a1f27bd7
+committed: 2026-12-08T10:51:30+01:00
+subject: Rebuild (qt6)
