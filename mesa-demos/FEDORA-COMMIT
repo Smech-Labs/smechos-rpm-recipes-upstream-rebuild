@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/mesa-demos
+branch: rawhide
+commit: 0182599dee8ba4e41b9e069b640c8e64b0a134f0
+committed: 2026-07-16T08:10:40+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
