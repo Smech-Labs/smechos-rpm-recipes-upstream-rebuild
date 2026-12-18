@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/fontconfig
+branch: rawhide
+commit: 2652e881e4717f9e33796323c0d58be413c2b282
+committed: 2026-11-18T22:11:50+09:00
+subject: New upstream release
