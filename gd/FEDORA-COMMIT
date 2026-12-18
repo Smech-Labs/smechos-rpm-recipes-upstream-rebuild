@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/gd
+branch: rawhide
+commit: 355c1f4505dfc34c372ce79ab12a4dc099bf0e85
+committed: 2026-07-15T23:50:58+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
