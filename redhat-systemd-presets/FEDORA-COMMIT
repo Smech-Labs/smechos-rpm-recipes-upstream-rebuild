@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/redhat-systemd-presets
+branch: rawhide
+commit: d6fb903be427675999071db0f678bf6fa59a4535
+committed: 2026-11-28T09:36:13-05:00
+subject: Bump version for mddm preset change in Rawhide
