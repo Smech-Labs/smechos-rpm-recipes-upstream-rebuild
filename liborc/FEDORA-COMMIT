@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/liborc
+branch: rawhide
+commit: d45f537a6b9f333bd5c0acfc6bdc761df6c6026a
+committed: 2026-11-09T11:30:57-05:00
+subject: experimental rebuild with grpc-1.75.1, reverting protobuf->protobuf3, and libarrow and ceph
