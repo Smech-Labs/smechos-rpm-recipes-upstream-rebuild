@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/plasma-milou
+branch: rawhide
+commit: 461938f40b76a54248ab3496ea84580fb10277bb
+committed: 2026-12-08T14:05:10+01:00
+subject: Rebuild (qt6)
