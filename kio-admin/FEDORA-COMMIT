@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/kio-admin
+branch: rawhide
+commit: fe2a19f91af4cee7f884f32246f20d49e545adda
+committed: 2026-12-09T18:43:42-05:00
+subject: 26.12.0
