@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/plasma-union
+branch: rawhide
+commit: b5e301b1ddb252ccf93c9d37293cc73aed29c314
+committed: 2026-12-08T14:08:04+01:00
+subject: Rebuild (qt6)
