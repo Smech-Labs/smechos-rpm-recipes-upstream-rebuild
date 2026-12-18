@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/duktape
+branch: rawhide
+commit: 0c8261e218db2c5402da2099301b919f164cd7c3
+committed: 2026-07-15T22:05:17+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
