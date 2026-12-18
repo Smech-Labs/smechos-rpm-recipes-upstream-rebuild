@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libxslt
+branch: rawhide
+commit: 2485add64319a32006f39f1bbf886894a2d8b8a9
+committed: 2026-09-10T20:50:54+02:00
+subject: Rebuild for libxml-2.5.4
