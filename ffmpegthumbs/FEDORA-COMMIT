@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/ffmpegthumbs
+branch: rawhide
+commit: 2b765f1840266c35965915f411f01938c947d77a
+committed: 2026-12-09T18:34:03-05:00
+subject: 26.12.0
