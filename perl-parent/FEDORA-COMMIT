@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/perl-parent
+branch: rawhide
+commit: 186b52bfcd70387d1b76c11bfea2c839a4e51a4b
+committed: 2026-07-22T12:14:32+02:00
+subject: Increase release to favour standalone package
