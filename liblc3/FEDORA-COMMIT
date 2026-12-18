@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/liblc3
+branch: rawhide
+commit: d862a4cbed5b3a8d5b996112babe271d441624a5
+committed: 2026-07-16T06:16:31+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
