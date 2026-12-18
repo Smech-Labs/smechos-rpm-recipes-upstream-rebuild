@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/chkconfig
+branch: rawhide
+commit: e6a4a4875ebda6e3c114b8aa89b45144a45f9042
+committed: 2026-07-15T20:46:59+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
