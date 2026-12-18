@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/accountsservice
+branch: rawhide
+commit: 65d399bd14163f97dda1e267bb297e8080440e44
+committed: 2026-07-15T19:09:35+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
