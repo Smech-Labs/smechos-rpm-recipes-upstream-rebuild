@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/dracut
+branch: rawhide
+commit: 98a3ed2d0dbb143768e4ac7d1d69249c41e2ca50
+committed: 2026-10-28T10:03:35+01:00
+subject: fix(crypt): do not call return to exit a systemd generator
