@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libgusb
+branch: rawhide
+commit: c3392b159ecac514cc6454cf27140fc4edf3d155
+committed: 2026-07-16T06:07:10+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
