@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/NetworkManager-pptp
+branch: rawhide
+commit: 292d29aeafcd92147e72517b357674ae2ebc23e2
+committed: 2026-11-02T20:03:34+01:00
+subject: Rebuilt for new ppp
