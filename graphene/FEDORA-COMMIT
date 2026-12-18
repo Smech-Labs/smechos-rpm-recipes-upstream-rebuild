@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/graphene
+branch: rawhide
+commit: a9e4ccd8b129552713d1bef29b79c388158c58c9
+committed: 2026-07-16T02:47:31+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
