@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/kf6-kwindowsystem
+branch: rawhide
+commit: 4bcfff2d2c8b4261fc87cd8a77d56aff4549f077
+committed: 2026-12-08T10:53:52+01:00
+subject: Rebuild (qt6)
