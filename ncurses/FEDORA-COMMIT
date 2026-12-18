@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/ncurses
+branch: rawhide
+commit: 79b4115dcb86231a537095642dafc05c5f8ac2c1
+committed: 2026-11-06T09:10:22+01:00
+subject: Verify source signatures with openpgpverify
