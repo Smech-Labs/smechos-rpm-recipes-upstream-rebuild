@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libpciaccess
+branch: rawhide
+commit: f5023bb4eff8150c79fc55b8b3fa084c3a2121ae
+committed: 2026-07-16T11:01:07+02:00
+subject: rebase 0.19
