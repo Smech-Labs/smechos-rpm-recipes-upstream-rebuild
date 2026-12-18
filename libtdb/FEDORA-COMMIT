@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libtdb
+branch: rawhide
+commit: 0154037ded1449ec54d22a025004285640f4cd37
+committed: 2026-11-05T18:32:04+01:00
+subject: Verify source signatures with openpgpverify
