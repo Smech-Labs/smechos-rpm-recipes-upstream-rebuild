@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/emacs-filesystem
+branch: rawhide
+commit: a84e646d8c260c2ccec7f926faf40e91c26ac487
+committed: 2026-11-11T12:22:54+00:00
+subject: Create a `default.d` directory, similar to `site-start.d`.
