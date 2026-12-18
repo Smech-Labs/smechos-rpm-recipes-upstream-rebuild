@@ -1,0 +1,13 @@
+Update to CKBI 2.94_v10.0.405 from NSS 3.135
+
+Removing:
+- Buypass Class 2 Root CA
+- Buypass Class 3 Root CA
+
+Code Signing Removing:
+- emSign Root CA - G2
+- emSign ECC Root CA - G3
+- emSign Root CA - C2
+- emSign ECC Root CA - C3
+- emSign Root CS CA - G2
+- emSign Root CS CA - G3

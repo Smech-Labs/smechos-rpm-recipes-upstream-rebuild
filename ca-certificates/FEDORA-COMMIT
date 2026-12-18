@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/ca-certificates
+branch: rawhide
+commit: a76e798df8f9ff747f7804da400d399c06f5d6e2
+committed: 2026-12-10T17:55:44+01:00
+subject: Update to CKBI 2.94_v10.0.405 from NSS 3.135
