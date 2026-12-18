@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/kf6-knotifyconfig
+branch: rawhide
+commit: 6ff80a0193899bac41d7b139437e6ee20027bf38
+committed: 2026-12-05T11:06:35-05:00
+subject: 6.33.0
