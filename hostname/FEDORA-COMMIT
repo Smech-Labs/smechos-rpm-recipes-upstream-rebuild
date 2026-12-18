@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/hostname
+branch: rawhide
+commit: a9369dc40d37c8c0709f158267298e81e6156b8e
+committed: 2026-07-31T09:30:16+02:00
+subject: Add test plans from CentOS
