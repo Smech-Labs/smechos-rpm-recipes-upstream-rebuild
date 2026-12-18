@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/qt6-qtwayland
+branch: rawhide
+commit: 45293aeb52bf1f0c4f8aeb812f6aa78ee07ab04f
+committed: 2026-12-04T11:23:47+01:00
+subject: 6.12.1
