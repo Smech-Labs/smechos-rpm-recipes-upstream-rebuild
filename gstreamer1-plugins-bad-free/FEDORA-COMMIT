@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/gstreamer1-plugins-bad-free
+branch: rawhide
+commit: 3e5029e5c6acf18a668aaa7ac4edb543dd25b622
+committed: 2026-12-11T09:52:28-06:00
+subject: 1.28.10
