@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/jxrlib
+branch: rawhide
+commit: f443930ae60cf927b026de90afc402a5a4d00d5f
+committed: 2026-12-14T14:34:03+01:00
+subject: Update to 1.4.9
