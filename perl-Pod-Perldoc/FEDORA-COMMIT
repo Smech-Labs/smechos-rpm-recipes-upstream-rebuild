@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/perl-Pod-Perldoc
+branch: rawhide
+commit: 2fbbd1d3729f137160f068bc484cacb104a4970f
+committed: 2026-12-14T15:18:01+01:00
+subject: Package tests
