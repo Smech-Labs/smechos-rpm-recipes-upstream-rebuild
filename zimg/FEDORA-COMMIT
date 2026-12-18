@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/zimg
+branch: rawhide
+commit: 9e83f41da3a94fbd5c71784a31d2c1a5aa83b587
+committed: 2026-08-01T23:27:17-03:00
+subject: Fixes zimg: FTBFS in Fedora rawhide/f45
