@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/kio-gdrive
+branch: rawhide
+commit: a2d87136ff0d3a15e287bb96f74efabf9c0d7eeb
+committed: 2026-12-09T18:43:56-05:00
+subject: 26.12.0
