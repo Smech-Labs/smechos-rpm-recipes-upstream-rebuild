@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/samba
+branch: rawhide
+commit: 3246339b5449cbf2e5b04513b6e812a90cf907bc
+committed: 2026-12-11T14:23:50+01:00
+subject: Update to Samba 4.25.3
