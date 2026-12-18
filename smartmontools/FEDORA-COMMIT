@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/smartmontools
+branch: rawhide
+commit: d433214e111ac91f3e273cb7be5fec096a9a7079
+committed: 2026-10-14T11:22:20+02:00
+subject: assume missing Error Information log if only one entry is reported (rhbz#2547581)
