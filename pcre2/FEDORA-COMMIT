@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/pcre2
+branch: rawhide
+commit: 36cdd6870faccb464c1f236e1aba32f44c3c4a13
+committed: 2026-10-23T15:55:33+02:00
+subject: Verify source signatures with openpgpverify
