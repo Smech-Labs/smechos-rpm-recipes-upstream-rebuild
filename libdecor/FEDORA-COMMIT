@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libdecor
+branch: rawhide
+commit: 5c486f1100e351efd005ecfd45d2f7dc7996ee05
+committed: 2026-07-16T05:52:24+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
