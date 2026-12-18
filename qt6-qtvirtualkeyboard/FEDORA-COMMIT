@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/qt6-qtvirtualkeyboard
+branch: rawhide
+commit: 63e782cd0e9204ca017355fe8bab2838eaf34a2f
+committed: 2026-12-04T11:23:46+01:00
+subject: 6.12.1
