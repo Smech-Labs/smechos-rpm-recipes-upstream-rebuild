@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libplacebo
+branch: rawhide
+commit: 91447b7890b81c1b6c6d3b58ef61f4b3a657dc62
+committed: 2026-11-09T15:48:09+01:00
+subject: Update sources
