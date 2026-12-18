@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/ostree
+branch: rawhide
+commit: 498ea9a06047871923efddcf1cd4ef50b4e29876
+committed: 2026-08-21T15:41:12-04:00
+subject: Release 2026.4
