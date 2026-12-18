@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/e2fsprogs
+branch: rawhide
+commit: 48612ca55f3c4853fed82e59aac66100c4b3808c
+committed: 2026-07-15T22:10:04+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
