@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libcbor
+branch: rawhide
+commit: 54c1927e0d29073d86ea257733044c6d2a3e2baf
+committed: 2026-12-03T02:52:10+00:00
+subject: Update to version 0.15.1 ( resolves: rhbz:2588760 )
