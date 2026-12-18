@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/openpgm
+branch: rawhide
+commit: 5149e8ba221bbc5e7f041cb86ae27007e6fc4fc5
+committed: 2026-07-16T10:30:07+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
