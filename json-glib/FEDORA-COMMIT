@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/json-glib
+branch: rawhide
+commit: 48028924297a9cabe88c0cdda4eb1191b2507509
+committed: 2026-07-16T04:23:49+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
