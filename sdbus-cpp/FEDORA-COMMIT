@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/sdbus-cpp
+branch: rawhide
+commit: 249a488a125e50e4a0c81a2f065a537a100bf04e
+committed: 2026-11-27T16:55:56+00:00
+subject: Update to 2.4.0 upstream release
