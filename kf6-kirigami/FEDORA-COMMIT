@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/kf6-kirigami
+branch: rawhide
+commit: a9e5448117b20fc57972a46846f232f80f6f0189
+committed: 2026-12-08T10:52:18+01:00
+subject: Rebuild (qt6)
