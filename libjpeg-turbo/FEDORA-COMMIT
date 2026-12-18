@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libjpeg-turbo
+branch: rawhide
+commit: b589bd97db2886d8adc30f964241c87af5a8117a
+committed: 2026-07-16T06:12:39+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
