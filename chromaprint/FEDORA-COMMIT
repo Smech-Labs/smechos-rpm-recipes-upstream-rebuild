@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/chromaprint
+branch: rawhide
+commit: 66ab9c9affbbca7105bdf119eb03ac42eee2f2a0
+committed: 2026-10-15T07:07:18-05:00
+subject: 1.6.2 release RHBZ#2553349
