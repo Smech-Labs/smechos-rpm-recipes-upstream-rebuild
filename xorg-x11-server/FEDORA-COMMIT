@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/xorg-x11-server
+branch: rawhide
+commit: 77d9f277947758f6c45a10cfab3fed494ec9428a
+committed: 2026-12-11T12:44:24+01:00
+subject: Drop obsolete requirement for system-setup-keyboard
