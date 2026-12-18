@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/geoclue2
+branch: rawhide
+commit: b097fa6f1bb498811e1eebea2ccebb05f52caa7d
+committed: 2026-07-15T23:56:18+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
