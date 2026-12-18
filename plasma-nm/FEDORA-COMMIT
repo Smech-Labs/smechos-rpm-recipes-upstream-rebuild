@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/plasma-nm
+branch: rawhide
+commit: cbbfbcd93a8f0f7ab65621da05d944befc10796c
+committed: 2026-12-08T14:05:57+01:00
+subject: Rebuild (qt6)
