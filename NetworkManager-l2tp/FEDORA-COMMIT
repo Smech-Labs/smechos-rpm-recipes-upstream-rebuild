@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/NetworkManager-l2tp
+branch: rawhide
+commit: 2946a050c1a280d4aa16a1553bbe25727819c5a2
+committed: 2026-11-02T19:59:47+01:00
+subject: Rebuilt for new ppp
