@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libdatrie
+branch: rawhide
+commit: a41f503576461425cfd4a07553c486f5d0ce586e
+committed: 2026-07-16T05:51:28+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
