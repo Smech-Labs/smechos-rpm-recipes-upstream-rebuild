@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/kwalletmanager5
+branch: rawhide
+commit: dc90b42a40764629eb31fab13349cbf5920255a0
+committed: 2026-12-14T22:23:45-05:00
+subject: Fix flatpak build
