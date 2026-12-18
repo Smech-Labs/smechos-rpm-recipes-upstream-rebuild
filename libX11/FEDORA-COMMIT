@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libX11
+branch: rawhide
+commit: bcfb1f667006437e073677ede305a08ac543a6ec
+committed: 2026-09-30T16:21:15+10:00
+subject: xkb: Check the keysym range in _XkbReadKeyActions (CVE-2026-88806)
