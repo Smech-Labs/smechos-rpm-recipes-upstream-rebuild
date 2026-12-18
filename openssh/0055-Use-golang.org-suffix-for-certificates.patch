@@ -1,0 +1,104 @@
+From e1e95f2ededb4dc663bcf23422dd76b576c79dc6 Mon Sep 17 00:00:00 2001
+From: Dmitry Belyavskiy <beldmit@gmail.com>
+Date: Fri, 23 Oct 2026 14:22:07 +0200
+Subject: [PATCH 55/56] Use @golang.org suffix for certificates
+
+---
+ myproposal.h  | 12 ++++++------
+ ssh-keyscan.c |  6 +++---
+ ssh-mldsa.c   | 12 ++++++------
+ 3 files changed, 15 insertions(+), 15 deletions(-)
+
+diff --git a/myproposal.h b/myproposal.h
+index fa5594235..c6e607237 100644
+--- a/myproposal.h
++++ b/myproposal.h
+@@ -63,9 +63,9 @@
+ 	"rsa-sha2-512," \
+ 	"rsa-sha2-256," \
+ 	"ssh-mldsa44-ed25519," \
+-	"ssh-mldsa-44-cert-v01@openssh.com," \
+-	"ssh-mldsa-65-cert-v01@openssh.com," \
+-	"ssh-mldsa-87-cert-v01@openssh.com," \
++	"ssh-mldsa-44-cert-v01@golang.org," \
++	"ssh-mldsa-65-cert-v01@golang.org," \
++	"ssh-mldsa-87-cert-v01@golang.org," \
+ 	"ssh-mldsa-44," \
+ 	"ssh-mldsa-65," \
+ 	"ssh-mldsa-87"
+@@ -81,9 +81,9 @@
+ 	"ecdsa-sha2-nistp521," \
+ 	"rsa-sha2-512," \
+ 	"rsa-sha2-256," \
+-	"ssh-mldsa-44-cert-v01@openssh.com," \
+-	"ssh-mldsa-65-cert-v01@openssh.com," \
+-	"ssh-mldsa-87-cert-v01@openssh.com," \
++	"ssh-mldsa-44-cert-v01@golang.org," \
++	"ssh-mldsa-65-cert-v01@golang.org," \
++	"ssh-mldsa-87-cert-v01@golang.org," \
+ 	"ssh-mldsa-44," \
+ 	"ssh-mldsa-65," \
+ 	"ssh-mldsa-87"
+diff --git a/ssh-keyscan.c b/ssh-keyscan.c
+index c7d211e23..a0efed081 100644
+--- a/ssh-keyscan.c
++++ b/ssh-keyscan.c
+@@ -301,15 +301,15 @@ keygrab_ssh2(con *c)
+ #ifdef OPENSSL_HAS_MLDSA
+ 	case KT_MLDSA44:
+ 		myproposal[PROPOSAL_SERVER_HOST_KEY_ALGS] = get_cert ?
+-		    "ssh-mldsa-44-cert-v01@openssh.com" : "ssh-mldsa-44";
++		    "ssh-mldsa-44-cert-v01@golang.org" : "ssh-mldsa-44";
+ 		break;
+ 	case KT_MLDSA65:
+ 		myproposal[PROPOSAL_SERVER_HOST_KEY_ALGS] = get_cert ?
+-		    "ssh-mldsa-65-cert-v01@openssh.com" : "ssh-mldsa-65";
++		    "ssh-mldsa-65-cert-v01@golang.org" : "ssh-mldsa-65";
+ 		break;
+ 	case KT_MLDSA87:
+ 		myproposal[PROPOSAL_SERVER_HOST_KEY_ALGS] = get_cert ?
+-		    "ssh-mldsa-87-cert-v01@openssh.com" : "ssh-mldsa-87";
++		    "ssh-mldsa-87-cert-v01@golang.org" : "ssh-mldsa-87";
+ 		break;
+ #endif
+ 	default:
+diff --git a/ssh-mldsa.c b/ssh-mldsa.c
+index ed1533b46..279c3ecd3 100644
+--- a/ssh-mldsa.c
++++ b/ssh-mldsa.c
+@@ -524,8 +524,8 @@ const struct sshkey_impl sshkey_mldsa87_impl = {
+ };
+ 
+ const struct sshkey_impl sshkey_mldsa44_cert_impl = {
+-	/* .name = */		"ssh-mldsa-44-cert-v01@openssh.com",
+-	/* .shortname = */	"MLDSA-44-CERT",
++	/* .name = */		"ssh-mldsa-44-cert-v01@golang.org",
++	/* .shortname = */	"MLDSA44-CERT",
+ 	/* .sigalg = */		NULL,
+ 	/* .type = */		KEY_MLDSA44_CERT,
+ 	/* .nid = */		0,
+@@ -536,8 +536,8 @@ const struct sshkey_impl sshkey_mldsa44_cert_impl = {
+ };
+ 
+ const struct sshkey_impl sshkey_mldsa65_cert_impl = {
+-	/* .name = */		"ssh-mldsa-65-cert-v01@openssh.com",
+-	/* .shortname = */	"MLDSA-65-CERT",
++	/* .name = */		"ssh-mldsa-65-cert-v01@golang.org",
++	/* .shortname = */	"MLDSA65-CERT",
+ 	/* .sigalg = */		NULL,
+ 	/* .type = */		KEY_MLDSA65_CERT,
+ 	/* .nid = */		0,
+@@ -548,8 +548,8 @@ const struct sshkey_impl sshkey_mldsa65_cert_impl = {
+ };
+ 
+ const struct sshkey_impl sshkey_mldsa87_cert_impl = {
+-	/* .name = */		"ssh-mldsa-87-cert-v01@openssh.com",
+-	/* .shortname = */	"MLDSA-87-CERT",
++	/* .name = */		"ssh-mldsa-87-cert-v01@golang.org",
++	/* .shortname = */	"MLDSA87-CERT",
+ 	/* .sigalg = */		NULL,
+ 	/* .type = */		KEY_MLDSA87_CERT,
+ 	/* .nid = */		0,
+-- 
+2.56.0
+

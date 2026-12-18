@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/openssh
+branch: rawhide
+commit: 653269e16db16cb2e203bc1cf52f47716005d1a9
+committed: 2026-11-26T16:33:54+01:00
+subject: Fix CVE-2026-106553

@@ -1,0 +1,31 @@
+From e104268c7e8c8d6e254be7b3d57ae91c0b5870e4 Mon Sep 17 00:00:00 2001
+From: Zoltan Fridrich <zfridric@redhat.com>
+Date: Tue, 27 Oct 2026 16:06:44 +0100
+Subject: [PATCH 56/56] Fix max_pk_ok default not being set when
+ PubkeyAuthOptions is specified
+
+max_pk_ok defaults to 6 when no PubkeyAuthOptions is specified
+When PubkeyAuthOptions is specified without max_pk_ok,
+the default is not set and is instead 0.
+
+Signed-off-by: Zoltan Fridrich <zfridric@redhat.com>
+---
+ servconf.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/servconf.c b/servconf.c
+index d8e459cbc..49ba80c71 100644
+--- a/servconf.c
++++ b/servconf.c
+@@ -1459,7 +1459,7 @@ process_server_config_line_depth(ServerOptions *options, char *line,
+ 	case sPubkeyAuthOptions:
+ 		intptr = &options->pubkey_auth_options;
+ 		value = 0;
+-		value2 = -1;
++		value2 = DEFAULT_AUTH_FAIL_MAX;
+ 		while ((arg = argv_next(&ac, &av)) != NULL) {
+ 			if (strcasecmp(arg, "none") == 0)
+ 				continue;
+-- 
+2.56.0
+
