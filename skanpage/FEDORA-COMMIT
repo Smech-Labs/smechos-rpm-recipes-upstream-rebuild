@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/skanpage
+branch: rawhide
+commit: b50907fec42191571b8ecc97e2b72cc81b53073f
+committed: 2026-12-09T18:58:19-05:00
+subject: 26.12.0
