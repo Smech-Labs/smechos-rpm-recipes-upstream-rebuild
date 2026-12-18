@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libppd
+branch: rawhide
+commit: 97cad6b861b59158726b56f6413cfb5f906c31c3
+committed: 2026-11-30T18:16:29+01:00
+subject: rebuilt for cups 2.4.20
