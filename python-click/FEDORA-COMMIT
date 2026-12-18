@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/python-click
+branch: rawhide
+commit: 531a08059a28964e8f2ebec4cbc0f9d7d2dbe73d
+committed: 2026-07-21T08:14:40+00:00
+subject: Update to 8.4.2 (close RHBZ#2478232)
