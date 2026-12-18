@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/intel-lpmd
+branch: rawhide
+commit: 4242560ad8f0978af68119c876d56762d58f3d98
+committed: 2026-12-11T10:13:01-05:00
+subject: Merge branch 'rawhide' into f45
