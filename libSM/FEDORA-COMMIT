@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libSM
+branch: rawhide
+commit: 95408a2c25c0361453df0a9beacb2e3afa2b74d5
+committed: 2026-07-21T07:39:51+02:00
+subject: Remove stale 'xmlto' BuildRequires
