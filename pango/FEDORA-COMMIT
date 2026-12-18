@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/pango
+branch: rawhide
+commit: d2d91fa348c70781dafa9a9ed83f9e25fa62773d
+committed: 2026-12-10T13:15:01+01:00
+subject: Update to 1.59.0
