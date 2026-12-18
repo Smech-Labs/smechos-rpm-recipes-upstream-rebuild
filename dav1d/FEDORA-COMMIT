@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/dav1d
+branch: rawhide
+commit: 6b651e49e107a879f33476a06ae2c59342d22b00
+committed: 2026-11-22T15:24:43+01:00
+subject: Update to version 1.5.5; Fixes RHBZ#2574451
