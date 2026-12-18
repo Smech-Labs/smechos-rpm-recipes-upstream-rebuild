@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/plasma-activities
+branch: rawhide
+commit: 02d6b3492929d17550805644ff359afd513d398c
+committed: 2026-12-01T18:36:59-05:00
+subject: 6.8.4
