@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libgcrypt
+branch: rawhide
+commit: 170d266dc16156ffcc38595ce0cbe8e8bd0952b4
+committed: 2026-12-08T10:58:49+01:00
+subject: New upstream release (#2592600)
