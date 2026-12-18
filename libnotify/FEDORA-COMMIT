@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libnotify
+branch: rawhide
+commit: 74124c33653407fe03fa027b7f4dec7a1a7d5092
+committed: 2026-10-18T09:20:05+01:00
+subject: Update to 0.8.9
