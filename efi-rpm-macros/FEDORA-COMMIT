@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/efi-rpm-macros
+branch: rawhide
+commit: 529203ca5a2cdf43227171ed34f8ce6b949deb90
+committed: 2026-07-24T10:55:06+08:00
+subject: Add loongarch64 support.
