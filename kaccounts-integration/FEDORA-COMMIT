@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/kaccounts-integration
+branch: rawhide
+commit: 10183685db5b2db2f97b51cc0a0ee0aa9d6a9926
+committed: 2026-12-09T18:35:37-05:00
+subject: 26.12.0
