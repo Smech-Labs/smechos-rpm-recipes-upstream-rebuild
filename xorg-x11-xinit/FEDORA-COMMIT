@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/xorg-x11-xinit
+branch: rawhide
+commit: 2bad89acfd2fa5cef6c593815a6df1ddcb28d7d0
+committed: 2026-10-20T10:37:08-04:00
+subject: Bump and add changelog entry
