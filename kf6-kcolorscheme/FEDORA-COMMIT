@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/kf6-kcolorscheme
+branch: rawhide
+commit: fe9ef0f1f45052e3a26ba287f44ea561b4e1c313
+committed: 2026-12-08T10:50:06+01:00
+subject: Rebuild (qt6)
