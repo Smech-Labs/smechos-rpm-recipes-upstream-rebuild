@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/qt6-qt5compat
+branch: rawhide
+commit: 4d3784ab6a9938f6dae74410a83ea3f92bc42d76
+committed: 2026-12-04T11:23:51+01:00
+subject: 6.12.1
