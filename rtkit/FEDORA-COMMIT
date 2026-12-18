@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/rtkit
+branch: rawhide
+commit: 8ca9740a3c7ea29b21663fb4159a56bf630a3a30
+committed: 2026-07-16T23:45:41+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
