@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/filesystem
+branch: rawhide
+commit: ca5933bc05ff8def9a819c53016531eb02a1cce2
+committed: 2026-11-27T14:50:22+01:00
+subject: Fix rpm.glob() call in merge_scriptlet
