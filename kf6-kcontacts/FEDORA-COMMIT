@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/kf6-kcontacts
+branch: rawhide
+commit: 0af98f5970177d812df5ab1783a1cc5d415733b2
+committed: 2026-12-05T11:03:15-05:00
+subject: 6.33.0
