@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/setup
+branch: rawhide
+commit: d184ff2f16e6968ad14800aebb3a9bed1aa89152
+committed: 2026-11-10T09:26:17+01:00
+subject: Revert stop pulling in system-release change
