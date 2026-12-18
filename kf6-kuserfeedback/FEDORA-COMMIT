@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/kf6-kuserfeedback
+branch: rawhide
+commit: fc50969f665758a29b6b81a1ed7ece6dfae35ad1
+committed: 2026-12-08T10:53:37+01:00
+subject: Rebuild (qt6)
