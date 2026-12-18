@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/kf6-kstatusnotifieritem
+branch: rawhide
+commit: 279886253391e53a0fa7d01a6bb9de7dc790d0d6
+committed: 2026-12-11T08:50:22+01:00
+subject: Rebuild (qt6)
