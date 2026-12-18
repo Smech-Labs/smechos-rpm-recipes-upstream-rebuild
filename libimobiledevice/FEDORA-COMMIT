@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libimobiledevice
+branch: rawhide
+commit: 73d7d1fc4e3fafbc5fd663eac0f1ced2cfe23ad1
+committed: 2026-07-22T10:43:04+02:00
+subject: Rebuilt for Python 3.15.0b4 ABI change
