@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/kde-inotify-survey
+branch: rawhide
+commit: f012e2de50a366fbd52e05677953eab4c5e0cc70
+committed: 2026-12-09T18:39:42-05:00
+subject: 26.12.0
