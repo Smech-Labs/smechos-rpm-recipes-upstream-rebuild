@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/abseil-cpp
+branch: rawhide
+commit: 6590fc17c1b47c6e59f6f55550ff50f83c939f24
+committed: 2026-09-09T13:35:00+01:00
+subject: Update to 20260817.0 (close RHBZ#2517900)
