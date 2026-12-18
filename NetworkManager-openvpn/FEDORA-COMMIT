@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/NetworkManager-openvpn
+branch: rawhide
+commit: efa5e4ad8c397ad8d97eb9b95f85f3392a95f451
+committed: 2026-07-15T17:50:11+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
