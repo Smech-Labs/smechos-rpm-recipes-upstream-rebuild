@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/signon-kwallet-extension
+branch: rawhide
+commit: da0e83db4ef022c7dfea1b42b36d65bab5a0e7f2
+committed: 2026-12-09T18:58:05-05:00
+subject: 26.12.0
