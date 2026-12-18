@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/liblerc
+branch: rawhide
+commit: db539b96a2c99db62dad4fdddc315b36faf1b4c0
+committed: 2026-12-10T16:12:40+01:00
+subject: Update to 4.3.1
