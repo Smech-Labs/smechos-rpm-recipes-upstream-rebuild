@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/kamoso
+branch: rawhide
+commit: b218c9dc4d20a393de793b8b20f9864e00274b6f
+committed: 2026-12-09T18:36:47-05:00
+subject: 26.12.0
