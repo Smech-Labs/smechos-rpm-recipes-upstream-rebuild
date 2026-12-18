@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/sdl2-compat
+branch: rawhide
+commit: 7b77120d03cc2dbe4086577121de3562177ec057
+committed: 2026-12-12T07:34:43+01:00
+subject: Update to v2.32.76
