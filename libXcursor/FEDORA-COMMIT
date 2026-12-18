@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libXcursor
+branch: rawhide
+commit: db0dae551eafd1909458e7f26b0b1e1883934a65
+committed: 2026-07-16T05:37:30+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
