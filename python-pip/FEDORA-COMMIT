@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/python-pip
+branch: rawhide
+commit: da040fda2648ace075846dde5d70ffb5e0d265c3
+committed: 2026-12-11T10:58:20+01:00
+subject: CI: Timeout in Bash completion test means failure
