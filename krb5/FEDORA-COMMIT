@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/krb5
+branch: rawhide
+commit: 612c716e3cde4ab3bc9a547e1a792b4f40ceacc3
+committed: 2026-11-20T12:48:33+01:00
+subject: Rebase to 1.22.3
