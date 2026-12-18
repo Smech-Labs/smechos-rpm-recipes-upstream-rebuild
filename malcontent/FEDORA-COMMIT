@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/malcontent
+branch: rawhide
+commit: 3454f313d409a5ecb9ddcbe44f11e6242a0ea5bb
+committed: 2026-11-02T09:57:03+01:00
+subject: Add a patch to fix system call filters for signal handling
