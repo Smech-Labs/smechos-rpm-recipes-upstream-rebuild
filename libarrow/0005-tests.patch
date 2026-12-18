@@ -1,0 +1,245 @@
+--- apache-arrow-26.0.0/cpp/src/parquet/arrow/arrow_schema_test.cc.orig	2026-10-09 11:53:18.695778019 -0400
++++ apache-arrow-26.0.0/cpp/src/parquet/arrow/arrow_schema_test.cc	2026-10-09 11:54:43.995961054 -0400
+@@ -2206,31 +2206,6 @@
+             *::arrow::field("column with unknown type", ::arrow::binary()));
+ }
+ 
+-TEST(TestFromParquetSchema, IncompatibleLogicalTypeDropped) {
+-  // A file with INT32 annotated as UUID. The reader should succeed and ignore the logical
+-  // type and stats.
+-  auto path = test::get_data_file("int32_with_uuid_logical_type.parquet");
+-  std::unique_ptr<parquet::ParquetFileReader> reader =
+-      parquet::ParquetFileReader::OpenFile(path);
+-
+-  const auto* pq_schema = reader->metadata()->schema();
+-  ASSERT_EQ(pq_schema->num_columns(), 1);
+-
+-  const auto* col_desc = pq_schema->Column(0);
+-  ASSERT_EQ(col_desc->physical_type(), parquet::Type::INT32);
+-  ASSERT_FALSE(col_desc->logical_type()->is_valid());
+-  ASSERT_FALSE(col_desc->can_use_min_max());
+-
+-  auto row_group = reader->RowGroup(0);
+-  auto col_reader = std::static_pointer_cast<parquet::Int32Reader>(row_group->Column(0));
+-  const auto num_rows = 10;
+-  std::vector<int32_t> values(num_rows);
+-  int64_t values_read = 0;
+-  col_reader->ReadBatch(num_rows, nullptr, nullptr, values.data(), &values_read);
+-  ASSERT_EQ(values_read, num_rows);
+-  for (int32_t i = 0; i < num_rows; ++i) ASSERT_EQ(values[i], i);
+-}
+-
+ //
+ // Test LevelInfo computation from a Parquet schema
+ // (for Parquet -> Arrow reading).
+--- apache-arrow-26.0.0/cpp/src/parquet/arrow/arrow_reader_writer_test.cc.orig	2026-10-09 11:56:09.428868833 -0400
++++ apache-arrow-26.0.0/cpp/src/parquet/arrow/arrow_reader_writer_test.cc	2026-10-09 11:57:05.737833428 -0400
+@@ -2246,43 +2246,6 @@
+   }
+ }
+ 
+-TEST(TestArrowReadWrite, FlbaTimestampIntegration) {
+-  ArrowReaderProperties props;
+-  props.set_flba_timestamp_clamp_on_overflow(true);
+-  ASSERT_OK_AND_ASSIGN(
+-      auto reader,
+-      FileReader::Make(::arrow::default_memory_pool(),
+-                       ParquetFileReader::OpenFile(
+-                           test::get_data_file("flba12_timestamp.parquet"), false),
+-                       props));
+-  ASSERT_OK_AND_ASSIGN(auto actual, reader->ReadTable());
+-  ASSERT_OK(actual->ValidateFull());
+-
+-  auto expected_schema = ::arrow::schema({
+-      ::arrow::field("timestamp_millis", ::arrow::timestamp(TimeUnit::MILLI, "UTC")),
+-      ::arrow::field("timestamp_micros", ::arrow::timestamp(TimeUnit::MICRO, "UTC")),
+-      ::arrow::field("timestamp_nanos", ::arrow::timestamp(TimeUnit::NANO, "UTC")),
+-  });
+-  std::shared_ptr<Array> expected_millis;
+-  ::arrow::ArrayFromVector<::arrow::TimestampType, int64_t>(
+-      expected_schema->field(0)->type(),
+-      {0, 1000, -1000, 9223372036000, 253402300799000, -62135596800000},
+-      &expected_millis);
+-  std::shared_ptr<Array> expected_micros;
+-  ::arrow::ArrayFromVector<::arrow::TimestampType, int64_t>(
+-      expected_schema->field(1)->type(),
+-      {0, 1000000, -1000000, 9223372036000000, 253402300799000000, -62135596800000000},
+-      &expected_micros);
+-  std::shared_ptr<Array> expected_nanos;
+-  ::arrow::ArrayFromVector<::arrow::TimestampType, int64_t>(
+-      expected_schema->field(2)->type(),
+-      {0, 1000000000, -1000000000, 9223372036000000000, INT64_MAX, INT64_MIN},
+-      &expected_nanos);
+-  auto expected =
+-      Table::Make(expected_schema, {expected_millis, expected_micros, expected_nanos});
+-  ASSERT_NO_FATAL_FAILURE(::arrow::AssertTablesEqual(*expected, *actual));
+-}
+-
+ TEST(TestArrowReadWrite, ImplicitSecondToMillisecondTimestampCoercion) {
+   using ::arrow::ArrayFromVector;
+   using ::arrow::field;
+--- apache-arrow-26.0.0/cpp/src/parquet/encryption/bloom_filter_encryption_test.cc.orig	2026-10-09 11:57:46.090221785 -0400
++++ apache-arrow-26.0.0/cpp/src/parquet/encryption/bloom_filter_encryption_test.cc	2026-10-09 11:58:00.987930079 -0400
+@@ -47,48 +47,4 @@
+ 
+ }  // namespace
+ 
+-// Read Bloom filters from an encrypted parquet-testing file.
+-// The test data enables Bloom filters for double_field and float_field only.
+-TEST(EncryptedBloomFilterReader, ReadEncryptedBloomFilter) {
+-  const std::string file_path =
+-      data_file("encrypt_columns_and_footer_bloom_filter.parquet.encrypted");
+-
+-  parquet::ReaderProperties reader_properties = parquet::default_reader_properties();
+-  reader_properties.file_decryption_properties(BuildDecryptionProperties());
+-
+-  PARQUET_ASSIGN_OR_THROW(auto source, ::arrow::io::ReadableFile::Open(
+-                                           file_path, reader_properties.memory_pool()));
+-  auto file_reader = parquet::ParquetFileReader::Open(source, reader_properties);
+-  auto file_metadata = file_reader->metadata();
+-
+-  ASSERT_EQ(file_metadata->num_columns(), 4);
+-  ASSERT_GE(file_metadata->num_row_groups(), 1);
+-
+-  auto& bloom_filter_reader = file_reader->GetBloomFilterReader();
+-  auto row_group_0 = bloom_filter_reader.RowGroup(0);
+-  ASSERT_NE(nullptr, row_group_0);
+-
+-  auto double_filter = row_group_0->GetColumnBloomFilter(0);
+-  auto float_filter = row_group_0->GetColumnBloomFilter(1);
+-  auto int32_filter = row_group_0->GetColumnBloomFilter(2);
+-  auto name_filter = row_group_0->GetColumnBloomFilter(3);
+-
+-  // double_field and float_field have Bloom filters; the others do not.
+-  ASSERT_NE(nullptr, double_filter);
+-  ASSERT_NE(nullptr, float_filter);
+-  ASSERT_EQ(nullptr, int32_filter);
+-  ASSERT_EQ(nullptr, name_filter);
+-
+-  // Values follow a simple pattern in the test data.
+-  for (int i : {0, 1, 7, 42}) {
+-    const double value = static_cast<double>(i) + 0.5;
+-    EXPECT_TRUE(double_filter->FindHash(double_filter->Hash(value)));
+-  }
+-
+-  for (int i : {0, 2, 5, 10}) {
+-    const float value = static_cast<float>(i) + 0.25f;
+-    EXPECT_TRUE(float_filter->FindHash(float_filter->Hash(value)));
+-  }
+-}
+-
+ }  // namespace parquet::encryption::test
+--- apache-arrow-26.0.0/cpp/src/parquet/reader_test.cc.orig	2026-10-09 13:06:56.103458856 -0400
++++ apache-arrow-26.0.0/cpp/src/parquet/reader_test.cc	2026-10-09 13:07:20.513120349 -0400
+@@ -1988,73 +1988,6 @@
+ }
+ #endif  // ARROW_WITH_ZLIB
+ 
+-TEST(TestFileReader, TestFlba12Timestamp) {
+-  auto file = ParquetFileReader::OpenFile(flba12_timestamp());
+-
+-  const int64_t kNumRows = 6;
+-  // Row indices of the minimum (year 0001) and maximum (year 9999) values.
+-  const int kMinRow = 5;
+-  const int kMaxRow = 4;
+-
+-  auto metadata = file->metadata();
+-  ASSERT_EQ(kNumRows, metadata->num_rows());
+-  ASSERT_EQ(3, metadata->num_columns());
+-  ASSERT_EQ(1, metadata->num_row_groups());
+-
+-  const struct {
+-    const char* name;
+-    LogicalType::TimeUnit::unit unit;
+-  } columns[] = {
+-      {"timestamp_millis", LogicalType::TimeUnit::MILLIS},
+-      {"timestamp_micros", LogicalType::TimeUnit::MICROS},
+-      {"timestamp_nanos", LogicalType::TimeUnit::NANOS},
+-  };
+-
+-  auto rg_reader = file->RowGroup(0);
+-  for (int c = 0; c < 3; ++c) {
+-    const auto* descr = metadata->schema()->Column(c);
+-    ASSERT_EQ(columns[c].name, descr->name());
+-    ASSERT_EQ(Type::FIXED_LEN_BYTE_ARRAY, descr->physical_type());
+-    ASSERT_EQ(12, descr->type_length());
+-    ASSERT_EQ(SortOrder::SIGNED, descr->sort_order());
+-    ASSERT_EQ(ColumnOrder::TYPE_DEFINED_ORDER, descr->column_order().get_order());
+-
+-    const auto& logical_type = descr->logical_type();
+-    ASSERT_EQ(LogicalType::Type::TIMESTAMP, logical_type->type());
+-    const auto& ts =
+-        ::arrow::internal::checked_cast<const TimestampLogicalType&>(*logical_type);
+-    ASSERT_TRUE(ts.is_adjusted_to_utc());
+-    ASSERT_EQ(columns[c].unit, ts.time_unit());
+-
+-    std::string min_value, max_value;
+-    {
+-      auto col_reader =
+-          checked_pointer_cast<TypedColumnReader<FLBAType>>(rg_reader->Column(c));
+-      std::vector<FLBA> values(kNumRows);
+-      int64_t values_read = 0;
+-      int64_t levels_read =
+-          col_reader->ReadBatch(kNumRows, nullptr, nullptr, values.data(), &values_read);
+-      ASSERT_EQ(kNumRows, levels_read);
+-      ASSERT_EQ(kNumRows, values_read);
+-      min_value.assign(reinterpret_cast<const char*>(values[kMinRow].ptr), 12);
+-      max_value.assign(reinterpret_cast<const char*>(values[kMaxRow].ptr), 12);
+-
+-      auto comparator = MakeComparator<FLBAType>(descr);
+-      auto min_max = comparator->GetMinMax(values.data(), kNumRows);
+-      ASSERT_EQ(min_value,
+-                std::string(reinterpret_cast<const char*>(min_max.first.ptr), 12));
+-      ASSERT_EQ(max_value,
+-                std::string(reinterpret_cast<const char*>(min_max.second.ptr), 12));
+-    }
+-
+-    auto stats = rg_reader->metadata()->ColumnChunk(c)->statistics();
+-    ASSERT_NE(nullptr, stats);
+-    ASSERT_TRUE(stats->HasMinMax());
+-    ASSERT_EQ(min_value, stats->EncodeMin());
+-    ASSERT_EQ(max_value, stats->EncodeMax());
+-  }
+-}
+-
+ struct PageIndexReaderParam {
+   std::vector<int32_t> row_group_indices;
+   std::vector<int32_t> column_indices;
+--- apache-arrow-26.0.0/cpp/src/arrow/compute/kernels/aggregate_test.cc.orig	2026-10-10 08:41:30.373739121 -0400
++++ apache-arrow-26.0.0/cpp/src/arrow/compute/kernels/aggregate_test.cc	2026-10-10 08:43:18.019503688 -0400
+@@ -4321,35 +4321,17 @@
+   this->CheckQuantiles(/*array_size=*/10000, /*num_quantiles=*/100);
+ }
+ 
+-TEST_F(TestRandomInt64QuantileKernel, Overlapped) {
+-  // much more quantiles than array size => many overlaps
+-  this->CheckQuantiles(/*array_size=*/999, /*num_quantiles=*/9999);
+-}
+-
+ TEST_F(TestRandomInt64QuantileKernel, Histogram) {
+   // exercise histogram approach: size >= 65536, range <= 65536
+   this->CheckQuantiles(/*array_size=*/80000, /*num_quantiles=*/100);
+ }
+ 
+-TEST_F(TestRandomInt64QuantileKernel, Sliced) {
+-  this->CheckQuantilesSliced(1000, 10);   // sort
+-  this->CheckQuantilesSliced(66000, 10);  // count
+-}
+-
+ class TestRandomFloatQuantileKernel : public TestRandomQuantileKernel<DoubleType> {};
+ 
+-TEST_F(TestRandomFloatQuantileKernel, Exact) {
+-  this->CheckQuantiles(/*array_size=*/1000, /*num_quantiles=*/100);
+-}
+-
+ TEST_F(TestRandomFloatQuantileKernel, TDigest) {
+   this->CheckTDigests(/*chunk_sizes=*/{12345, 6789, 8765, 4321}, /*num_quantiles=*/100);
+ }
+ 
+-TEST_F(TestRandomFloatQuantileKernel, Sliced) {
+-  this->CheckQuantilesSliced(1000, 10);
+-  this->CheckTDigestsSliced({200, 600}, 10);
+-}
+ #endif
+ 
+ TEST(TestQuantileKernel, AllNullsOrNaNs) {

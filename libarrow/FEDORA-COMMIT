@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libarrow
+branch: rawhide
+commit: b30ef5a36782cdb965f1fb9fde0439946531fe11
+committed: 2026-12-01T10:48:17-05:00
+subject: rebuild w/ thrift0.25
