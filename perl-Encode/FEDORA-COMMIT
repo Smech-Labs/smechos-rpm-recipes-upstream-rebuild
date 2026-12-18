@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/perl-Encode
+branch: rawhide
+commit: fc1e2f63d9fb2dea9876a5f0ddbb1c2a7da06f3a
+committed: 2026-10-27T17:01:24+01:00
+subject: 3.25 bump (rhbz#2560902)
