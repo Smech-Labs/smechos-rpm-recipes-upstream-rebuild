@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/phonon-backend-vlc
+branch: rawhide
+commit: ddf2dd03b09d4a6e351c806c01d047b8d3d0d587
+committed: 2026-07-16T16:33:37+00:00
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
