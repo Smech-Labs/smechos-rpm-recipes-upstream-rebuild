@@ -1,0 +1,32 @@
+summary: llvm22 tests for build/PR gating
+context:
+  compat: llvm22
+adjust:
+  - because: "Plan to be ran when either executed locally, or executed by CI system to gate a build or PR."
+    when: >-
+      trigger is defined
+      and trigger != commit
+      and trigger != build
+    enabled: false
+
+discover:
+  - name: llvm-tests
+    how: fmf
+    url: https://src.fedoraproject.org/tests/llvm.git
+    ref: main
+    filter: "tag:-spoils-installation & tag:-not-in-default"
+    adjust-tests:
+      - test~: ";^(./test.sh);PATH=/usr/lib64/llvm22/bin:$PATH \\1;"
+      - require~:
+        - '|^(llvm)|\g<1>22|'
+        - '|^(clang)|\g<1>22|'
+        - '|^(lld(?!b))|\g<1>22|'
+        - '|^(compiler-rt)|\g<1>22|'
+        - '|^(libomp)|\g<1>22|'
+        - '|^(python-lit)|\g<1>22|'
+        - '|^(lldb)|\g<1>22|'
+execute:
+    how: tmt
+provision:
+  hardware:
+    memory: ">= 4 GiB"

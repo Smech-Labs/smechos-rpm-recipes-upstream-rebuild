@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/llvm22
+branch: rawhide
+commit: 5ac26c03720a143b8efa42658d50330f373fc44a
+committed: 2026-10-29T08:50:41+01:00
+subject: Verify source signatures with openpgpverify
