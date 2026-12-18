@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/ImageMagick
+branch: rawhide
+commit: f417a565258a68a7e7d785cda8d7af41abd64f04
+committed: 2026-12-14T22:16:56-07:00
+subject: Allow floating-point tolerance in guidedFilter channel test

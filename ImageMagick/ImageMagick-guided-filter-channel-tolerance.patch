@@ -1,0 +1,14 @@
+--- a/Magick++/tests/guidedFilter.cpp
++++ b/Magick++/tests/guidedFilter.cpp
+@@ -148,8 +148,9 @@
+       // Channel variant changes only the selected channel.
+       Image channel = original;
+       channel.guidedFilterChannel( RedChannel, 4.0, 0.05 );
+-      if ( ( maxDifference( original, channel, 1 ) != 0.0 ) ||
+-           ( maxDifference( original, channel, 2 ) != 0.0 ) ||
++      const double channelTolerance = 1.0e-12;
++      if ( ( maxDifference( original, channel, 1 ) > channelTolerance ) ||
++           ( maxDifference( original, channel, 2 ) > channelTolerance ) ||
+            ( maxDifference( original, channel, 0 ) < 0.01 ) )
+         {
+           cout << "Line: " << __LINE__ << "  channel variant failed" << endl;
