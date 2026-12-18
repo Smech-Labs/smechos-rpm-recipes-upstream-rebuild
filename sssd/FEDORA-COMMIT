@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/sssd
+branch: rawhide
+commit: 43b5b52932fdd8b3ff8663f8159d19331c87ed23
+committed: 2026-11-07T10:37:31+01:00
+subject: Delete downstream patches that aren't used anymore.
