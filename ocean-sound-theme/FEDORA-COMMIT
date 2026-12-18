@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/ocean-sound-theme
+branch: rawhide
+commit: 3be7c53fff2f561adda94990862a3e46bf014484
+committed: 2026-12-01T18:36:32-05:00
+subject: 6.8.4
