@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/nghttp3
+branch: rawhide
+commit: e6b9f79436f86d0d29895fe8e4f426db030d56a5
+committed: 2026-11-07T08:20:48-08:00
+subject: Update to 1.19.0 (#2564948)
