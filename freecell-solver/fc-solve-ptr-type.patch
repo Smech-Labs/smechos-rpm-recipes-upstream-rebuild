@@ -1,0 +1,13 @@
+diff --git a/fc-solve/source/t/t/unit-state-and-col.t b/fc-solve/source/t/t/unit-state-and-col.t
+index 7683d6059..e9450a9c3 100644
+--- a/fc-solve/source/t/t/unit-state-and-col.t
++++ b/fc-solve/source/t/t/unit-state-and-col.t
+@@ -56,7 +56,7 @@ SV * as_string(SV * obj) {
+ 
+     fc_solve_state_as_string(
+         ret,
+-        &(o->state),
++        &(o->state.s),
+         &o->locs
+         PASS_FREECELLS(4)
+         PASS_STACKS(8)

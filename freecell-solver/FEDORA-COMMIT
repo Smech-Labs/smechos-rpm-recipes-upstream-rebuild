@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/freecell-solver
+branch: rawhide
+commit: 88bed6393237a8ca6e760f988c062f1feb29cfa7
+committed: 2026-07-24T09:17:06+03:00
+subject: Fix build by not testing ".ninja_deps" for trailing whitespace
