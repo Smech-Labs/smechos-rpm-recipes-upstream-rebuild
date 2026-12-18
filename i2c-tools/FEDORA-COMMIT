@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/i2c-tools
+branch: rawhide
+commit: b140b5e43c50a80ab6b1d012a4d315581807d4f8
+committed: 2026-07-22T11:08:38+02:00
+subject: Rebuilt for Python 3.15.0b4 ABI change
