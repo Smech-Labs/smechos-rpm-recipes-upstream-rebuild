@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/vulkan-headers
+branch: rawhide
+commit: 41723483b222ca643cadc12f4fbdd3943aca3206
+committed: 2026-12-17T07:53:09-06:00
+subject: Update to 1.4.370.0 SDK
