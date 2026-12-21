@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/annobin
+branch: rawhide
+commit: 362d663f6784565a4713351d09390a6f92faf35a
+committed: 2026-12-16T17:54:37+01:00
+subject: 13.34-2
