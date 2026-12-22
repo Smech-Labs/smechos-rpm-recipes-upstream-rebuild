@@ -8,7 +8,7 @@ repository is changed by SmechOS. It exists so that:
 - every SmechOS change is visible as a plain diff between the two repositories,
 - a rebase onto Rawhide is a fast-forward of this repository followed by re-applying our delta.
 
-Status: staging. Nothing here is built by a public pipeline yet.
+Status: staging. The recipes are built in Copr as test builds.
 
 ## Branches
 
@@ -18,20 +18,29 @@ matching what was promoted).
 ## Layout
 
 ```
-<package>/
+packages/<package>/
   <package>.spec     as published by Fedora
   *.patch            as published by Fedora
   sources            as published by Fedora
-  FEDORA-COMMIT      src.fedoraproject.org commit this was imported from, branch, and import date
+  FEDORA-COMMIT      src.fedoraproject.org commit this was imported from, its branch, date and subject
 ```
 
 Files are never edited here. A fix goes into `smechos-rpm-recipes`, with a patch header explaining it.
 
 ## Import
 
-An import robot (planned) tracks Fedora's Rawhide branch, imports changed recipes with their original
-history references, and commits them with `FEDORA-COMMIT` set. Imports are committed by the robot only, one
-commit per package update, so the history of this repository is the history of Fedora's recipes.
+Recipes are imported by the [SmechOS Import Bot](https://github.com/Smech-Labs/smechos-import-bot). It takes a
+package from Fedora's Rawhide dist-git, records the Fedora commit in `FEDORA-COMMIT`, and makes one commit per
+package. It replaces a package's directory as a whole, so a hand edit here is lost at the next import.
+
+### Imports made by hand
+
+A recipe can also be imported by hand, in the bot's layout and with the same `FEDORA-COMMIT` fields, so that the
+bot takes it over at the next Fedora change. The commit author shows which is which.
+
+| Package | Fedora commit | Why by hand |
+|---|---|---|
+| `annobin` | `362d663f6784` | It was missing from the original package set, so Fedora's binary, built for an older GCC, ended up in our buildroots. |
 
 ## License and credits
 
