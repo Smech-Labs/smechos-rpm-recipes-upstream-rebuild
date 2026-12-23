@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/kernel-headers
+branch: rawhide
+commit: 5f329861a86c9ed2e1d65eef2d76a640836da2ee
+committed: 2026-12-21T08:44:30-07:00
+subject: Linux v7.4

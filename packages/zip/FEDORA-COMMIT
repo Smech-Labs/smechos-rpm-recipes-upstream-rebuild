@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/zip
+branch: rawhide
+commit: 8ae66834af3e31d37d0275e775e155ecf88f1b11
+committed: 2026-12-16T09:29:35+01:00
+subject: Fix CVE-2026-130335 and CVE-2018-13410

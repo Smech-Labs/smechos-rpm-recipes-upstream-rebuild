@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/texinfo
+branch: rawhide
+commit: 068352657f00a8b90bbd9cd1a2ba2376179eed21
+committed: 2026-07-17T07:31:10Z
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild

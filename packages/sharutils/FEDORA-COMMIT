@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/sharutils
+branch: rawhide
+commit: bb08e72071053b5deed473e40f54d6bd32e28ac3
+committed: 2026-07-17T06:28:44Z
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild

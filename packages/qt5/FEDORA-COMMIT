@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/qt5
+branch: rawhide
+commit: 35a01cd5eb9ecd14600d3427e3c6359bae55d90e
+committed: 2026-07-16T23:00:01Z
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild

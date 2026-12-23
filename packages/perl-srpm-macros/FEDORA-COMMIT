@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/perl-srpm-macros
+branch: rawhide
+commit: 64944caf6c88ddac5810ee19b1c807a69be521b5
+committed: 2026-12-16T17:24:24+01:00
+subject: Add gating

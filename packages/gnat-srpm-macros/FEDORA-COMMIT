@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/gnat-srpm-macros
+branch: rawhide
+commit: 19c5465f0629f5016fafdd2d7242fce795438c02
+committed: 2026-07-16T01:19:56Z
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild

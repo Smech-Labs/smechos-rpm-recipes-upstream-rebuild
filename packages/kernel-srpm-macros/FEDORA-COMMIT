@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/kernel-srpm-macros
+branch: rawhide
+commit: 27fa3e6cec05bc8d37bdc6f5ad6e68fc9688ce05
+committed: 2026-12-05T07:42:39-05:00
+subject: Fix changelog chronology

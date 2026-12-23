@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/patch
+branch: rawhide
+commit: d62fb1e4370fd4e0b42af154c979db05b524e6fd
+committed: 2026-12-11T17:53:15+01:00
+subject: Update gnulib_ver

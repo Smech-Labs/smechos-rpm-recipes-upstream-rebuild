@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/redhat-rpm-config
+branch: rawhide
+commit: 988bab95ca1af37e7f3c792c2644409b5d1cbafb
+committed: 2026-12-09T17:12:08-05:00
+subject: Enable -fstack-clash-protection and GCC LTO on riscv64

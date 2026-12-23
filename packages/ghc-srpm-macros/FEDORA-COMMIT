@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/ghc-srpm-macros
+branch: rawhide
+commit: 529f037f7dc6436608c40b101342e1d09daa49ef
+committed: 2026-07-16T00:49:27Z
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild

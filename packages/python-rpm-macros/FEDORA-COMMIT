@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/python-rpm-macros
+branch: rawhide
+commit: a191543f734013c89e9b39342822170a5b05bc7b
+committed: 2026-12-15T12:59:02+01:00
+subject: %python_extras_subpkg: Repeat the Epoch, Version and Release in the %package declaration

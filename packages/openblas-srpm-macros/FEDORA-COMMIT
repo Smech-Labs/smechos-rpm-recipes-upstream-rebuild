@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/openblas-srpm-macros
+branch: rawhide
+commit: b49adfda4984a20a4c6ba705cf17c445234ab688
+committed: 2026-09-14T09:40:28+08:00
+subject: Add loongarch64 support.

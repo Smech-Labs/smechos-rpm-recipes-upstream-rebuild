@@ -1,0 +1,133 @@
+From: Carlos O'Donell <carlos@redhat.com>
+Subject: [PATCH] ld: testsuite: disable PC-relative codegen for powerpc in pcrel-sensitive tests
+
+On POWER10 and later the compiler defaults to -mcpu=power10, which enables
+PC-relative code generation (-mpcrel).  This breaks a small number of
+architecture-neutral tests that compile their inputs with the default target
+compiler and then check exact readelf/nm output or link to a format that
+cannot represent PC-relative relocations:
+
+  * ld-elf/shared.exp: pr26302b and pr29655 compare a dynamic symbol table
+    against expected (TOC-ABI) output.  Under -mpcrel a function that does
+    not use the TOC is given a non-zero ELFv2 st_other local-entry value
+    (readelf shows "[<localentry>: 1]"); the linker copies that st_other onto
+    undefined references to the symbol, so the UND entries no longer match.
+    Note the flag has to be applied to the object that *defines* the symbol
+    (pr26302a.c, pr29655a.c), not only the one that references it.  pr28348
+    likewise compares --dyn-syms output across several objects.
+
+  * ld-srec/srec.exp: the S-record output format has no GOT, so the
+    GOT_PCREL34 relocations produced for PC-relative code cannot be
+    represented and the link fails.
+
+Turn PC-relative addressing off with -mno-pcrel for powerpc targets in just
+these tests, following the existing per-target flag idiom in these files
+(AFLAGS_PIC / AFLAGS_NOTE in shared.exp, the -mx86-used-note=no stanza in
+srec.exp).  Instruction selection still targets the configured CPU; only
+PC-relative addressing is disabled, so the tests exercise the code paths
+their expected output was generated for.  Non-power10 powerpc builds are
+unaffected (pcrel is already off there) and the flag is confined behind an
+[istarget "powerpc*-*-*"] guard so other architectures are untouched.
+
+--- a/ld/testsuite/ld-elf/shared.exp
++++ b/ld/testsuite/ld-elf/shared.exp
+@@ -52,6 +52,20 @@
+     append AFLAGS_NOTE "-mx86-used-note=no"
+ }
+ 
++# CC options to disable PC-relative code generation.  On POWER10 and later
++# the compiler defaults to -mpcrel, which marks functions that do not use the
++# TOC with a non-zero ELFv2 st_other local-entry value ("[<localentry>: 1]").
++# The linker copies that st_other onto undefined references to the symbol, so
++# the dynamic symbol tables checked by some of the tests below no longer match
++# their expected (TOC-ABI) output.  The flag must therefore be applied to the
++# object that *defines* the symbol, not just the one that references it.  Turn
++# PC-relative addressing off for powerpc targets so these tests exercise the
++# code sequences their expected output was generated for.
++set CFLAGS_NO_PCREL ""
++if [istarget "powerpc*-*-*"] {
++    append CFLAGS_NO_PCREL " -mno-pcrel"
++}
++
+ # This target requires a non-default emulation for successful shared
+ # library/executable builds.
+ set LFLAGS ""
+@@ -874,7 +888,7 @@
+     [list \
+ 	"Build libpr28348a.so" \
+ 	"-shared -Wl,--version-script=pr28348.t" \
+-	"-fPIC" \
++	"-fPIC$CFLAGS_NO_PCREL" \
+ 	{pr28348a.c} \
+ 	{} \
+ 	"libpr28348a.so" \
+@@ -882,13 +896,13 @@
+     [list \
+ 	"Build pr28348b.o" \
+ 	"" \
+-	"-fPIC" \
++	"-fPIC$CFLAGS_NO_PCREL" \
+ 	{pr28348b.c} \
+     ] \
+     [list \
+ 	"Build pr28348c.o" \
+ 	"" \
+-	"" \
++	"$CFLAGS_NO_PCREL" \
+ 	{pr28348c.c} \
+     ] \
+     [list \
+@@ -1025,7 +1039,7 @@
+     [list \
+ 	"Build pr26302a.so" \
+ 	"-shared -Wl,--version-script=pr26302.ver" \
+-	"-fPIC" \
++	"-fPIC$CFLAGS_NO_PCREL" \
+ 	{pr26302a.c} \
+ 	{} \
+ 	"pr26302a.so"
+@@ -1033,7 +1047,7 @@
+     [list \
+ 	"Build pr26302b.so" \
+ 	"-shared -Wl,--no-as-needed tmpdir/pr26302a.so" \
+-	"-fPIC" \
++	"-fPIC$CFLAGS_NO_PCREL" \
+ 	{pr26302b.c} \
+ 	{{readelf {-sW} pr26302.rd} \
+ 	 {nm {-u} pr26302.nd} \
+@@ -1867,7 +1881,7 @@
+     [list \
+ 	"Build pr29655.so" \
+ 	"-shared" \
+-	"-fPIC" \
++	"-fPIC$CFLAGS_NO_PCREL" \
+ 	{ pr29655a.c } \
+ 	{} \
+ 	"pr29655.so" \
+@@ -1882,7 +1896,7 @@
+     [list \
+ 	"Build pr29655" \
+ 	"$NOPIE_LDFLAGS -Wl,--no-as-needed,-rpath,tmpdir tmpdir/pr29655.so" \
+-	"-fPIC" \
++	"-fPIC$CFLAGS_NO_PCREL" \
+ 	{ pr29655b.c } \
+ 	{{readelf {--dyn-syms --wide} pr29655.rd}} \
+ 	"pr29655" \
+--- a/ld/testsuite/ld-srec/srec.exp
++++ b/ld/testsuite/ld-srec/srec.exp
+@@ -378,6 +378,15 @@
+     append CXXFLAGS_FOR_TARGET_TEST " -Wa,-mx86-used-note=no"
+ }
+ 
++# On POWER10 and later the compiler defaults to PC-relative code generation,
++# which emits GOT_PCREL34 relocations.  The S-record output format has no GOT,
++# so these relocations cannot be represented.  Disable PC-relative addressing
++# for powerpc targets.
++if { [istarget "powerpc*-*-*"] } {
++    append CFLAGS_FOR_TARGET_TEST " -mno-pcrel"
++    append CXXFLAGS_FOR_TARGET_TEST " -mno-pcrel"
++}
++
+ if { ![ld_compile $CC_FOR_TARGET $srcdir/$subdir/sr1.c tmpdir/sr1.o] \
+      || ![ld_compile $CC_FOR_TARGET $srcdir/$subdir/sr2.c tmpdir/sr2.o] } {
+     unsupported $test1

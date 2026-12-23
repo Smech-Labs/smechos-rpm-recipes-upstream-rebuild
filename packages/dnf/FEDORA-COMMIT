@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/dnf
+branch: rawhide
+commit: 265983e34f084b6346ee93e3c43185b4859672d4
+committed: 2026-12-14T10:48:23+01:00
+subject: Update to 4.25.0

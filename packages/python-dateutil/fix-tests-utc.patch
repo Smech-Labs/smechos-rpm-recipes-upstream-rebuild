@@ -1,0 +1,13 @@
+diff -U 3 -dHrN b/tests/test_tzfile.py c/tests/test_tzfile.py
+--- b/tests/test_tzfile.py	2020-02-02 01:00:00.000000000 +0100
++++ c/tests/test_tzfile.py	2026-11-11 21:18:00.134958555 +0100
+@@ -1986,7 +1986,8 @@
+     names = [
+         name
+         for name in time_module.tzname
+-        if name and not any(c.isdigit() for c in name)
++        if name and name not in ("UTC", "GMT")
++        and not any(c.isdigit() for c in name)
+     ]
+     if not names:  # pragma: nocover
+         pytest.skip("The local zone has no alphabetic abbreviations")

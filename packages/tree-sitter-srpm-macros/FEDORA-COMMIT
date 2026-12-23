@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/tree-sitter-srpm-macros
+branch: rawhide
+commit: 3f7d03dcfcf49bd58f36b49e32536120f848efd6
+committed: 2026-07-17T07:56:21Z
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild

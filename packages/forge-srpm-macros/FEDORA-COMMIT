@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/forge-srpm-macros
+branch: rawhide
+commit: 9a09f6f08361a22205466c2a1781974b4f2b3384
+committed: 2026-07-15T23:22:23Z
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild

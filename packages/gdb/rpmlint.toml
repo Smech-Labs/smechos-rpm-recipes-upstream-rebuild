@@ -1,0 +1,26 @@
+# rpmlint configuration for gdb.
+#
+# Local use: rpmlint -c rpmlint.toml gdb.spec *.rpm
+Filters = [
+    # libinproctrace.so is gdbserver's in-process agent for fast
+    # tracepoints.  It is loaded into the debugged program (LD_PRELOAD or
+    # explicit linking), is not a general-purpose library, and upstream
+    # builds it with the unversioned soname "libinproctrace.so".
+    'gdb-gdbserver\.\S+: E: invalid-soname .*/libinproctrace\.so ',
+
+    # Verbatim upstream GNU license texts (GPLv2, LGPLv2) carrying the old
+    # FSF postal address; license texts must not be modified downstream.
+    'gdb\.\S+: E: incorrect-fsf-address /usr/share/licenses/gdb/COPYING(\.LIB)?$',
+
+    # On 32-bit arches the gdb wrapper package contains only scripts, a
+    # symlink, a header and the empty %{_libdir}/gdb directory, so it has
+    # no ELF binary.  It cannot be noarch because %{_libdir} differs per
+    # arch.
+    'gdb\.i686: E: no-binary$',
+
+    # The minimal and full builds generate identical sources (bison
+    # output, bfd.h, ...) in their own build directories, and both copies
+    # end up in debugsource.  Fedora hardlinks them after %install
+    # (linkdupes from add-determinism); ELN and RHEL-like targets do not.
+    'gdb-debugsource\.\S+: E: files-duplicated-waste \d+$',
+]

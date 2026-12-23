@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/ansible-packaging
+branch: rawhide
+commit: 661a189f2a901e24dd862be5a5182c7ef0c2ff26
+committed: 2026-07-15T19:29:51Z
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild

@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/erlang-rpm-macros
+branch: rawhide
+commit: a2e4a7b438b1e4e3ad03d8376091c6284e4c04c7
+committed: 2026-11-09T16:22:35+01:00
+subject: Ver. 0.4.2

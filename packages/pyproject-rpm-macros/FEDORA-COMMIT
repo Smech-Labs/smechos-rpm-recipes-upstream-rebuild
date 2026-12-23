@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/pyproject-rpm-macros
+branch: rawhide
+commit: efccfe7cc8d8f3e66f5bac6035877cd4e99bc32d
+committed: 2026-12-03T14:42:00+01:00
+subject: %pyproject_patch_dependency: When packaging isn't available, don't error

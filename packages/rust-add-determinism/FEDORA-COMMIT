@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/rust-add-determinism
+branch: rawhide
+commit: e2e7cd56c1753c7d36659c448866c520101fd49d
+committed: 2026-07-17T00:28:28Z
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild

@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/binutils
+branch: rawhide
+commit: 071849bcd55e781124069be23f720e80eebba9b3
+committed: 2026-12-16T17:50:18-05:00
+subject: Enable crossbuilds on RHEL 11

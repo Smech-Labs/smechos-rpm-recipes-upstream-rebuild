@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/pkgconf
+branch: rawhide
+commit: 75a6859a46954a834a8a534d339799b1beb82a73
+committed: 2026-07-16T17:17:49Z
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild

@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/zig-srpm-macros
+branch: rawhide
+commit: 507d1bf7c5ebcf96af31941fadf252cdedac4c5e
+committed: 2026-12-02T21:42:03-06:00
+subject: feat: add ppc64le and arch macros to %zig_arches

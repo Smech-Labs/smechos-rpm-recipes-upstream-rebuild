@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/meson
+branch: rawhide
+commit: b27ed02973f31ddf1caba83f7ed85953fb3f8446
+committed: 2026-12-23T15:26:20+01:00
+subject: update to 1.13.1

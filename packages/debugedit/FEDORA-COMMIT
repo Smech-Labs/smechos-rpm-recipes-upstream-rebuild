@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/debugedit
+branch: rawhide
+commit: f7c16fe4b2d6ab3d4dd3b88d0220fafa2fa104e4
+committed: 2026-12-08T12:59:31+01:00
+subject: 5.4-2 - Rebuild to use openpgpverify instead of gpgverify

@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/package-notes
+branch: rawhide
+commit: cd55b7578ee41f1af0731c4190b4dd11330cffed
+committed: 2026-07-16T10:42:44Z
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild

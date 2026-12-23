@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/gpgverify
+branch: rawhide
+commit: e6fb70441dd7aa8da53c4abf1741724e274210b8
+committed: 2026-07-16T02:43:23Z
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild

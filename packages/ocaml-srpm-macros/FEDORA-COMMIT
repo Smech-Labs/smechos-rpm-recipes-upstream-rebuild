@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/ocaml-srpm-macros
+branch: rawhide
+commit: 3fe8ea31b9b3f21b6852ed16b0586946a6bbf3da
+committed: 2026-07-16T10:07:52Z
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild

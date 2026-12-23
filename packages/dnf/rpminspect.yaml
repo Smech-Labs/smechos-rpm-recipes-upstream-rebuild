@@ -1,0 +1,4 @@
+---
+emptyrpm:
+    expected_empty:
+        - dnf-bootc

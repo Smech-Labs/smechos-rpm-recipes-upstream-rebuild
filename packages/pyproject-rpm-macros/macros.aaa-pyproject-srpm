@@ -1,0 +1,48 @@
+# This file is called macros.aaa-pyproject-srpm
+# to sort alphabetically before macros.pyproject.
+# When this file is installed but macros.pyproject is not
+# this macro will cause the package with the real macro to be installed.
+# When macros.pyproject is installed, it overrides this macro.
+# Note: This takes arbitrary options, to ease addition of new options to the real macro.
+%pyproject_buildrequires(-) echo 'pyproject-rpm-macros'
+
+# Similarly, we define a dummy (to be overridden) %%pyproject_files, to avoid:
+#   error: Bad option -D: %%files -n python3-... -f %%{pyproject_files -D ...}
+%pyproject_files(-) dummy
+
+# We need to define %%pyproject_patch_dependency here in the srpm macros, along with any path-related macros it uses,
+# because this macro is normally used in %%prep, before any generated BR is installed.
+# - The backward-compatible %%_pyproject_files_pkgversion suffix is used in all pyproject-rpm-macros directories.
+#   For the main Python it's empty, for all others it's "-3.X".
+# - We prefix all created files with %%_pyproject_files_prefix to make them unique.
+#   Ideally, we would put them into %%{buildsubdir}, but that value changes during the spec.
+#   The used value is similar to the one used to define the default %%buildroot on RPM < 4.20.
+#   However, %%version and %%release may change throughout the spec file,
+#   as individual %%packages can rewrite them. In order to have a stable path,
+#   we memoize it on first use. This is not guaranteed to hold the main package values,
+#   but we don't really need those semantics as long as the paths are unique enough and stable.
+#   As of RPM 4.20+ we do not really need unique paths (%%_builddir is isolated),
+#   but we still support older RPM in RHEL 9+10.
+#   For RPM 4.16.x on RHEL 9, we also use %%lua:rpm.define rather than %%global.
+%_pyproject_nvra %{lua:rpm.define(rpm.expand("_pyproject_nvra %{name}-%{version}-%{release}.%{_arch}"))}%{_pyproject_nvra}
+%_pyproject_files_pkgversion %{expr:"%{python3_pkgversion}" != "3" ? "-%{python3_pkgversion}" : ""}
+%_pyproject_files_prefix %{_pyproject_nvra}%{_pyproject_files_pkgversion}
+%_pyproject_dep_overrides %{_builddir}/%{_pyproject_files_prefix}-pyproject-dep-overrides
+
+%pyproject_patch_dependency() %{expand:\\\
+%{!?1:%{error:%%pyproject_patch_dependency requires an argument}}\\\
+%{?2:%{error:%%pyproject_patch_dependency accepts exactly one argument per call}}\\\
+if [ -f %{__python3} ] && [ -f %{_rpmconfigdir}/redhat/pyproject_dependency_overrides.py ]; then
+  %{__python3} -Bs %{_rpmconfigdir}/redhat/pyproject_dependency_overrides.py '%1'
+fi
+echo '%1' >> %{_pyproject_dep_overrides}
+}
+
+# Declarative buildsystem, requires RPM 4.20+ to work
+# https://rpm-software-management.github.io/rpm/manual/buildsystem.html
+# This is the minimal implementation to be in the srpm package,
+# as required even before the BuildRequires are installed
+%buildsystem_pyproject_conf() %nil
+%buildsystem_pyproject_generate_buildrequires() %pyproject_buildrequires %*
+%buildsystem_pyproject_build() %nil
+%buildsystem_pyproject_install() %nil

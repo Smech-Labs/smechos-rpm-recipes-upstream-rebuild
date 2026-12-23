@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/lua-rpm-macros
+branch: rawhide
+commit: 607b7f14f4140f2fa192b6210355a4950138a43d
+committed: 2026-07-16T07:32:01Z
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild

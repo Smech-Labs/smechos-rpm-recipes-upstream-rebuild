@@ -1,0 +1,22 @@
+---
+
+annocheck:
+  jobs:
+    # --skip-lto
+    # Disable Link-Time Optimization checks
+    # Upstream GDB is not fully compatible with LTO
+    #
+    # --skip-stack-realign
+    # Skip stack-realign test for i686
+    # GDB code is compiled with -mstackrealign, but the binary links
+    # against static code which was compiled without this flag
+    - hardened: --skip-lto --skip-stack-realign
+
+upstream:
+  ignore:
+    # _gdb.spec.Patch.include
+    # Listed as a SourceN: file but is actually a Fedora-maintained list
+    # of patches, not an upstream tarball.  It changes every time a patch
+    # is added or removed, so it must not be flagged as "upstream source
+    # changed content".
+    - _gdb.spec.Patch.include

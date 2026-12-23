@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/gap-srpm-macros
+branch: rawhide
+commit: 63479140adc982177e89cfc429f435adb3afaa1e
+committed: 2026-07-15T23:47:12Z
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild

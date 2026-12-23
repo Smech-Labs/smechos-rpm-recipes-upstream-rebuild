@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/dnf-plugins-core
+branch: rawhide
+commit: 05ed9786a3a3df53edc98cec24bb0309ce6518c7
+committed: 2026-07-15T21:52:55Z
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild

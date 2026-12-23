@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/ed
+branch: rawhide
+commit: 6722a7d94a64a6f22a90902f0519e54dc47861d5
+committed: 2026-08-23T21:50:40+02:00
+subject: Update to 1.22.6 - Closes rhbz#2520662

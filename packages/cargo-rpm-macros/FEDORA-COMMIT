@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/cargo-rpm-macros
+branch: rawhide
+commit: c5ab8a8e2ed69786e981f6d883bad5c014135b78
+committed: 2026-07-15T20:36:22Z
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild

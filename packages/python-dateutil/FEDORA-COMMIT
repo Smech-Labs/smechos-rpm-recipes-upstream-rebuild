@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/python-dateutil
+branch: rawhide
+commit: b58ddb38bd42ce4dd2c4c40d4359e523986177ac
+committed: 2026-12-02T17:31:53+01:00
+subject: Fix the build without tests

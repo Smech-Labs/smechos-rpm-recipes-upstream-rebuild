@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/go-rpm-macros
+branch: rawhide
+commit: ad38790a16bbef96d9f1f2cce7d836587318d6e7
+committed: 2026-07-24T11:05:24+08:00
+subject: Enable loongarch64 support.

@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libcomps
+branch: rawhide
+commit: 9866f4c3d7d1e14a2b4ecf8a2c43846010dc5a23
+committed: 2026-11-10T11:31:22+01:00
+subject: Update to 0.1.25

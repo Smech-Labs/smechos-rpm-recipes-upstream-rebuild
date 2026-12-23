@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/python-distro
+branch: rawhide
+commit: b9b137450a9203e60a1b0eaba799376fbc1277e0
+committed: 2026-07-16T19:02:44Z
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild

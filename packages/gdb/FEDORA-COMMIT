@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/gdb
+branch: rawhide
+commit: 216d9d793424c942abd2e91235f6bdc900617c59
+committed: 2026-11-23T15:35:20+01:00
+subject: tests/gdb-testsuite-sanity: fix test filtering and deps on ELN
