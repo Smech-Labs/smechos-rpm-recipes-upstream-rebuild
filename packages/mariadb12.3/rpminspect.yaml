@@ -21,13 +21,16 @@ xml:
     - /usr/share/mariadb-test/std_data/loadxml.dat
     - /usr/share/mariadb-test/std_data/loaddata/mdev9874.xml
     - /usr/share/mariadb-test/std_data/ldml/Index.xml
-    - /usr/share/mariadb-test/plugin/sphinx/sphinx/testdata.xml
-    - /usr/share/mariadb-test/plugin/connect/connect/std_data/nocs.xml
     - /usr/share/mariadb/charsets/Index.xml
 
 # ignore bad functions in resolveip binary, based on BZ1973194
 # all forbidden functions listed in main rpminspect config
 # have to be menioned also here, else it would not be checked for them
+#
+# Upstream MDEV-39169 (commit 7322a6656a53, 2026-03-27) replaced the
+# deprecated network functions with 'getaddrinfo()', but only in 13.1+
+# (fixVersion 13.1.1). MariaDB 12.3.x still calls 'gethostbyname' & co,
+# so this waiver must stay until the package rebases to 13.x.
 badfuncs:
   allowed:
     /usr/bin/resolveip:

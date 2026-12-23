@@ -38,6 +38,14 @@
 %bcond vmaf 0
 %endif
 
+%ifarch ppc64le
+%if 0%{?rhel} > 10
+# workaround for power10 ICE
+# https://bugzilla.redhat.com/show_bug.cgi?id=2589107
+%global _pkg_extra_cflags "-mcpu=power9"
+%endif
+%endif
+
 %ifarch s390 s390x riscv64
 %bcond dc1394 0
 %bcond ffnvcodec 0
@@ -100,7 +108,7 @@ Name:           ffmpeg
 %global pkg_name %{name}%{?pkg_suffix}
 
 Version:        9.0.3
-Release:        1%{?dist}
+Release:        3%{?dist}
 Summary:        A complete solution to record, convert and stream audio and video
 License:        GPL-3.0-or-later
 URL:            https://ffmpeg.org/
@@ -127,6 +135,8 @@ Patch5:         https://code.ffmpeg.org/FFmpeg/FFmpeg/commit/883e8a6336b2651f7be
 # fix H.264/HEVC streamcopy timestamps without native decoders
 # https://bugzilla.redhat.com/show_bug.cgi?id=2483137
 Patch6:         https://code.ffmpeg.org/FFmpeg/FFmpeg/pulls/24968.patch#/ffmpeg-fix-streamcopy-pts.patch
+# Fix for Vulkan header change
+Patch7:         https://code.ffmpeg.org/FFmpeg/FFmpeg/pulls/26659.patch#/ffmpeg-fix-vulkan-header.patch
 
 # Add first_dts getter to libavformat for Chromium
 # See: https://bugzilla.redhat.com/show_bug.cgi?id=2240127
@@ -982,6 +992,12 @@ rm -rf %{buildroot}%{_datadir}
 
 
 %changelog
+* Sun Dec 20 2026 Richard Shaw <hobbes1069@gmail.com> - 9.0.3-3
+- Add patch for change in Vulkan header.
+
+* Fri Dec 18 2026 Richard Shaw <hobbes1069@gmail.com> - 9.0.3-2
+- Rebuild for codec2 1.3.0.
+
 * Wed Dec 02 2026 Dominik Mierzejewski <dominik@greysector.net> - 9.0.3-1
 - update to 9.0.3 (resolves rhbz#2577545)
 - drop merged patch

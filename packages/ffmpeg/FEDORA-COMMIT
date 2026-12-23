@@ -1,5 +1,5 @@
 repository: https://src.fedoraproject.org/rpms/ffmpeg
 branch: rawhide
-commit: b2e962341552e4dc3b55b54893a135d810d7349c
-committed: 2026-12-02T11:15:59+01:00
-subject: update to 9.0.3 (resolves rhbz#2577545)
+commit: bdc57ec1f32a69ef47d3c86cda39a2214c3ecdee
+committed: 2026-12-22T18:51:27-05:00
+subject: Workaround for power10 ICE
