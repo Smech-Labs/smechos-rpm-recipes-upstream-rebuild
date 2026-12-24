@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/pciutils
+branch: rawhide
+commit: 59d5c99814f32d6c2339f63614fd9c19b4ffbee9
+committed: 2026-07-16T10:54:21Z
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
