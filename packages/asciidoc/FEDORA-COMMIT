@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/asciidoc
+branch: rawhide
+commit: a902698310bb1a997d2d7b178cad0e3da0ec66e5
+committed: 2026-07-15T19:44:47Z
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
