@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/python-pycparser
+branch: rawhide
+commit: 07b15e6a2436d758c2b9ec537f5a6d45902b7360
+committed: 2026-12-09T12:47:16+01:00
+subject: Verify the License tag against upstream metadata
