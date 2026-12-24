@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/python-docutils
+branch: rawhide
+commit: 1f303780228cb742a224f48befc953545e3f3400
+committed: 2026-12-08T11:59:50+01:00
+subject: Update to 0.23.1 (rhbz#2588028)
