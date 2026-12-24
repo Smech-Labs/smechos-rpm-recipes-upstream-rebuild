@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/python-cryptography
+branch: rawhide
+commit: 5abd46ee3d7e42952474c2e5d5cd8fbe853cb9f8
+committed: 2026-12-07T12:24:35-05:00
+subject: Update to v51.0.1
