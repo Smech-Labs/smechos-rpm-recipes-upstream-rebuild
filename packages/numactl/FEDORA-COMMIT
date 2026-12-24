@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/numactl
+branch: rawhide
+commit: 5c188bec40baf813c0ef756eb1fd469ebb987ad3
+committed: 2026-07-16T09:46:27Z
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
