@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/dwarves
+branch: rawhide
+commit: fa18e518aad461cde8ccb025d92ffc4d144c46f4
+committed: 2026-11-06T09:59:42-05:00
+subject: Fix libbpf header for kernel 7.3 on aarch64
