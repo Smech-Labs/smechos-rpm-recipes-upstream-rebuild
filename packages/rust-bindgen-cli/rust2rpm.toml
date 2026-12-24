@@ -1,0 +1,7 @@
+[package]
+cargo-toml-patch-comments = [
+    """\
+Allow shlex version 2: \
+https://github.com/rust-lang/rust-bindgen/commit/3addc3bdd4d021eaf77da83caa22d0dc1d81b2e0\
+""",
+]

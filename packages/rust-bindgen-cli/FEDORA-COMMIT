@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/rust-bindgen-cli
+branch: rawhide
+commit: 4def3a238b22bb0673027aa0e3bad56c7e5c272b
+committed: 2026-08-30T23:55:33+01:00
+subject: Allow shlex version 2
