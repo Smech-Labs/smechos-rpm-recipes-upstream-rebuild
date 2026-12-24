@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/aalib
+branch: rawhide
+commit: 3d091735ee3822348aca346a816b29849635fa5c
+committed: 2026-07-15T19:07:00Z
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
