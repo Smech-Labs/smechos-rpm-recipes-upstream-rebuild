@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/python-cffi
+branch: rawhide
+commit: 9a8fb6b5630d326f7d8b7cb43ab599a6ca3f74ff
+committed: 2026-11-06T15:25:56+01:00
+subject: Correct the License to MIT-0 AND PSF-2.0
