@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/perl-ExtUtils-MakeMaker
+branch: rawhide
+commit: f3cd008a3048a1a64a3e6aedcaf9f4bf7c09fb50
+committed: 2026-07-23T16:43:04+02:00
+subject: Perl 5.44 re-rebuild of bootstrapped packages
