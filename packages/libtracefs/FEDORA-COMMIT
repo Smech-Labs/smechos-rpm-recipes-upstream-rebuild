@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libtracefs
+branch: rawhide
+commit: aa0462fae1e8056ae8e9a1a2d52771e53b63be34
+committed: 2026-10-02T21:46:49+08:00
+subject: Update to 1.8.3
