@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/pyparsing
+branch: rawhide
+commit: 0e789d9ee00452a418e8cc94014155e2c3cab821
+committed: 2026-08-24T18:30:53+02:00
+subject: Allow building with flit-core 4+
