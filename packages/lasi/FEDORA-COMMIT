@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/lasi
+branch: rawhide
+commit: 227c528079173d2aefda267fa4d1ad074b1015c1
+committed: 2026-07-16T05:28:36Z
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
