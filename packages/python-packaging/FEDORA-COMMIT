@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/python-packaging
+branch: rawhide
+commit: bad6947a94f4e0ef82f0f42fbbfed924ee5d180a
+committed: 2026-12-07T11:33:22+01:00
+subject: Enable the doc subpackage
