@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/libtraceevent
+branch: rawhide
+commit: 3913bbd1903c909bcba7d53063ef79f3b7a11e87
+committed: 2026-10-02T21:28:07+08:00
+subject: Update to 1.9.0
