@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/graphviz
+branch: rawhide
+commit: d13ee7bc3779585a9f4a1c443f7c91141ce60464
+committed: 2026-12-07T21:11:08+01:00
+subject: New version
