@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/gpm
+branch: rawhide
+commit: c1736c8889dedb7c9c7d5061e7d5655fa9ffb4ae
+committed: 2026-11-06T00:06:20Z
+subject: Add a build conditional for inputattach, default on
