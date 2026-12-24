@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/capstone
+branch: rawhide
+commit: c752a725f18d26b9baaba2ce901e2e01d560406d
+committed: 2026-11-06T14:59:36+01:00
+subject:  Convert to pyproject RPM macros (rhbz#2378529)
