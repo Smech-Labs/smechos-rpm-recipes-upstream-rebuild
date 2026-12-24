@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/perl-Test-Harness
+branch: rawhide
+commit: 317149ec6e60bcf051498264451062f2fdef4853
+committed: 2026-07-23T16:17:53+02:00
+subject: Perl 5.44 re-rebuild of bootstrapped packages
