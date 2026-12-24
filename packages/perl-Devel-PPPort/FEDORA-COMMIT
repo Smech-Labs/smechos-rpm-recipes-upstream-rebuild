@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/perl-Devel-PPPort
+branch: rawhide
+commit: 1efd0fe4038fb643b6292b230a1aa78c1cdcfe94
+committed: 2026-07-23T16:35:19+02:00
+subject: Perl 5.44 re-rebuild of bootstrapped packages
