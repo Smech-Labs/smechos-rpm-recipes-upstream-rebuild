@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/perl-generators
+branch: rawhide
+commit: fd525a9afbe682bd8df87495eb6a59f0295176dd
+committed: 2026-07-16T16:25:22Z
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
