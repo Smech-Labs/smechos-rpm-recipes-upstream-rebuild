@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/python-pefile
+branch: rawhide
+commit: 5b94b268ff9c5ad98d6907ef7aeb76146742b486
+committed: 2026-07-16T20:47:25Z
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
