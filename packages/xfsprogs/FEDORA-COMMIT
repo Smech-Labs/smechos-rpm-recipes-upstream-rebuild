@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/xfsprogs
+branch: rawhide
+commit: 0603ab7cc3980e343dcfc12991b07ddbc37691e3
+committed: 2026-11-13T17:13:14+01:00
+subject: Move to new upstream version
