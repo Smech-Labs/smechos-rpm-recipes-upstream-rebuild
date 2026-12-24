@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/perl-ExtUtils-ParseXS
+branch: rawhide
+commit: 288a6ee9f0d5165d1f68e83dedb25fd993fdf70b
+committed: 2026-08-04T16:38:25+02:00
+subject: 3.64 bump (rhbz#2510954)
