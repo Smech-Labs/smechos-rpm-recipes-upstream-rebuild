@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/python-attrs
+branch: rawhide
+commit: c47448cd34e1a5480f4530213b666b0369ab950a
+committed: 2026-12-07T15:23:16+01:00
+subject: Verify the License tag against upstream metadata
