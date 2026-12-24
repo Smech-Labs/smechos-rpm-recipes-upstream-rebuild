@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/babeltrace2
+branch: rawhide
+commit: b61f2126f428321366e0d8fea82b225015b988c3
+committed: 2026-11-06T09:09:12+01:00
+subject: Verify source signatures with openpgpverify
