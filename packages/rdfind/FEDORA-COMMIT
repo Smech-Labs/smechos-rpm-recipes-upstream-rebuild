@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/rdfind
+branch: rawhide
+commit: e6502f84c6bc4973ee1e0bc6193e64ffd49ceb98
+committed: 2026-07-16T23:20:16Z
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
