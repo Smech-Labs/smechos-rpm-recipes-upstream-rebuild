@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/jq
+branch: rawhide
+commit: a555ef019efc33c9b3d242d2475fe8079ac9302a
+committed: 2026-07-16T04:21:49Z
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
