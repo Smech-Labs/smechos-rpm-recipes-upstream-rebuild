@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/mkfontscale
+branch: rawhide
+commit: c980ba9e8fc77d7496979c3feb1d665d04df4a31
+committed: 2026-10-06T10:02:15Z
+subject: Use openpgpverify
