@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/systemtap
+branch: rawhide
+commit: b9027ea475e0f2dcf2c6674d76f52093c3fd9be1
+committed: 2026-11-27T08:25:02-05:00
+subject: Automated weekly systemtap rawhide release: 5.7~pre17957858g0413bcc3
