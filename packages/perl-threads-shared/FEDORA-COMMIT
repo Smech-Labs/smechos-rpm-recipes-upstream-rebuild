@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/perl-threads-shared
+branch: rawhide
+commit: a22b65304681584db045bf613d9b71d4cfb77807
+committed: 2026-07-22T12:19:22+02:00
+subject: Increase release to favour standalone package
