@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/xmlto
+branch: rawhide
+commit: 4f6221779d7c37d73cac7e2216abb912bbd0f1fa
+committed: 2026-07-17T09:19:11Z
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
