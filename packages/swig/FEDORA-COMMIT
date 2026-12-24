@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/swig
+branch: rawhide
+commit: 6910233d09c42764d33eade31330674bd315b5b4
+committed: 2026-12-15T17:32:22+09:00
+subject: Backport upstream fix for testsuite with ruby 4.1
