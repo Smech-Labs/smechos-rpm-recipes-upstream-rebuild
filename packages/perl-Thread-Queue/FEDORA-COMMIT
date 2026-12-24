@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/perl-Thread-Queue
+branch: rawhide
+commit: 4170c548c0fc1091ee6fa5b04c74124c31332623
+committed: 2026-07-22T12:18:33+02:00
+subject: Increase release to favour standalone package
