@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/parallel
+branch: rawhide
+commit: 5f61c090037a902b3f0fa2dbb759a6345579cd96
+committed: 2026-11-24T00:32:13Z
+subject: Update to 20261122 upstream release
