@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/userspace-rcu
+branch: rawhide
+commit: 27834164f9ef07b30ab3833427ff057cda29bff5
+committed: 2026-09-11T14:25:13-04:00
+subject: New upstream release 0.15.7
