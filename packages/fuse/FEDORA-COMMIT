@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/fuse
+branch: rawhide
+commit: 3ee7b966a80f1cbf2e162fc740cc9db506839e76
+committed: 2026-07-15T23:32:21Z
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
