@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/pesign
+branch: rawhide
+commit: 47f606cdef0e541a46e33223b06b9803ec9a31e1
+committed: 2026-09-24T16:17:21+02:00
+subject: New upstream release (117)
