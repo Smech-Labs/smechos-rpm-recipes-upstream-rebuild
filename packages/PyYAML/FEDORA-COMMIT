@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/PyYAML
+branch: rawhide
+commit: 4472fc5e390ba4d2e95db190f4e3b726691741b3
+committed: 2026-12-21T22:57:42+01:00
+subject: Update to 6.0.5 upstream release
