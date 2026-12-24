@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/bpftool
+branch: rawhide
+commit: 27ea948bbbfaa684483e160e7640c9c9cc29900d
+committed: 2026-10-21T10:18:54+02:00
+subject: Release 7.8.1
