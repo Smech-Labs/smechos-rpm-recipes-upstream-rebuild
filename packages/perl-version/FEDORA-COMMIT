@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/perl-version
+branch: rawhide
+commit: 9fd0a82c05b80ebbf492457f537aeac9ca8ea80d
+committed: 2026-07-23T16:33:02+02:00
+subject: Perl 5.44 re-rebuild of bootstrapped packages
