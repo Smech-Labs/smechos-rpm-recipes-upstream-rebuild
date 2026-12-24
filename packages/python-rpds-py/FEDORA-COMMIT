@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/python-rpds-py
+branch: rawhide
+commit: aa47f427f84821e4e9927dc938ccd9d007602e10
+committed: 2026-10-31T15:35:46+01:00
+subject: Update to 2026.9.1 (Fedora#2545669)
