@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/xorg-x11-fonts
+branch: rawhide
+commit: 2f927e6f024b930bd50eee43bb0b25f914940752
+committed: 2026-07-17T09:22:45Z
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
