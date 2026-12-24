@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/perl-Fedora-VSP
+branch: rawhide
+commit: 13b5421fe82103dac3c21f4cedc60cc796cb2f86
+committed: 2026-12-08T14:14:05+01:00
+subject: Update gating for RHEL
