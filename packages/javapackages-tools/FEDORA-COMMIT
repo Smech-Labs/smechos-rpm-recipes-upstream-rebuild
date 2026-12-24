@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/javapackages-tools
+branch: rawhide
+commit: 501eb00fa87d2f29354a87079a0c703b684ab07a
+committed: 2026-07-16T04:12:11Z
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
