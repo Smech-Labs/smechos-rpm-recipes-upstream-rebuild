@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/python-referencing
+branch: rawhide
+commit: e42b748f610e51198fa0af79a5a28781cd00fec6
+committed: 2026-12-09T12:51:36+01:00
+subject: Verify the License tag against upstream metadata
