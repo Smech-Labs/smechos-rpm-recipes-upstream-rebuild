@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/oniguruma
+branch: rawhide
+commit: 71120ad005cdcd58349c6591d82fb4a70b6eaa68
+committed: 2026-07-16T10:20:57Z
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
