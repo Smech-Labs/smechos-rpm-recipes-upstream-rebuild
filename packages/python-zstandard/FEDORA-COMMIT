@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/python-zstandard
+branch: rawhide
+commit: 161661e7bbf33e4821451628384b0ef8ceba17dc
+committed: 2026-12-05T09:52:58+01:00
+subject: update to 0.26.0 (resolves rhbz#2591212)
