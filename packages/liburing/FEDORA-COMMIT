@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/liburing
+branch: rawhide
+commit: 42d22eaa8ee747cb5d0e1a9a4e12e7facf7c8c4f
+committed: 2026-12-15T16:02:52-05:00
+subject: Update to liburing 2.15 (RHBZ#2599169)
