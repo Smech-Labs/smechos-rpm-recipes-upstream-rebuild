@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/python-jsonschema-specifications
+branch: rawhide
+commit: 211d5669b9a15e457a967d6c74ac0d52fc4e9db7
+committed: 2026-07-16T19:58:50Z
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
