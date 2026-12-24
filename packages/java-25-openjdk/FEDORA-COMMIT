@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/java-25-openjdk
+branch: rawhide
+commit: dbf0603174f897d862b4fab601460cefd7be69bb
+committed: 2026-11-20T19:01:42+01:00
+subject: Updated to repack November CPU
