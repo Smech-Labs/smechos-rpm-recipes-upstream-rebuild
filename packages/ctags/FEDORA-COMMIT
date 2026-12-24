@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/ctags
+branch: rawhide
+commit: f0b09ca49e07f76b65f1a417448350c04bc38ee6
+committed: 2026-09-10T22:24:01+02:00
+subject: Rebuilt for libxml-2.5.4
