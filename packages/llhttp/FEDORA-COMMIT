@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/llhttp
+branch: rawhide
+commit: 082f119486da29212f3437a99b04af3c5d01c2cb
+committed: 2026-12-03T10:45:32Z
+subject: Update to 9.5.0 (close RHBZ#2589543)
