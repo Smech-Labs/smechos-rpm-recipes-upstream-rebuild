@@ -1,0 +1,28 @@
+--- a/src/etc/debugger_tester/gdb/gdb_commands.py
++++ b/src/etc/debugger_tester/gdb/gdb_commands.py
+@@ -51,11 +51,8 @@
+
+         gdb_version = gdb.execute("show version", to_string=True).splitlines()[0]
+
+-        if (
+-            REPR_ERROR
+-            and (is_ci := os.environ.get("CI")) is not None
+-            and is_ci == "true"
+-        ):
++        is_ci = os.environ.get("CI")
++        if REPR_ERROR and is_ci is not None and is_ci == "true":
+             path = os.path.relpath(os.environ["DEBUGGER_TESTER_INPUT_DATA_PATH"])
+
+             print(f"[repr] If you do not have access to this target, you can manually update \
+--- a/src/etc/debugger_tester/gdb/check_gdb.py
++++ b/src/etc/debugger_tester/gdb/check_gdb.py
+@@ -72,7 +72,8 @@
+     name = get_type_name(gdb_type)
+     error_source = f"type '{name}'"
+
+-    if (r := TYPES_TESTED.get(name)) is not None:
++    r = TYPES_TESTED.get(name)
++    if r is not None:
+         # The proper result was returned the first time the type was tested, so we can just pretend
+         # everything we've already seen has succeeded.
+         if not r:

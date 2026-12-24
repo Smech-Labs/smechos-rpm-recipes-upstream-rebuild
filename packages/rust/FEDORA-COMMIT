@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/rust
+branch: rawhide
+commit: 96a7da6e38a7bb5f84374bbe3d7ea8e3a96ec4e4
+committed: 2026-12-21T19:51:44-05:00
+subject: Reapply "Increase ppc64le target to POWER10 for RHEL 11"
