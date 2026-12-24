@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/tpm2-tools
+branch: rawhide
+commit: acfce501fa866b535cb4e957feb5cf447186d7ae
+committed: 2026-07-15T22:46:39+01:00
+subject: drop obsolete patch
