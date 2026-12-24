@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/netpbm
+branch: rawhide
+commit: 8ea7b6f434b8e12e87e2d4fb1d39648981afa74b
+committed: 2026-12-09T00:44:20+01:00
+subject: Built with libjbig.so.2.2
