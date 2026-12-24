@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/perl-ExtUtils-Manifest
+branch: rawhide
+commit: cfc5469ce5af86cc602ccd065d961bf8f6b84ace
+committed: 2026-07-22T12:07:49+02:00
+subject: Increase release to favour standalone package
