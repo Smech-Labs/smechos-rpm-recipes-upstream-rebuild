@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/m4
+branch: rawhide
+commit: d91104adeb7f2ca880ec3cb7d5bd6bbcf2d7c9d0
+committed: 2026-07-30T12:14:36-04:00
+subject: Fix SIGSEGV in gnulib posix_spawn_file_actions_addchdir tests
