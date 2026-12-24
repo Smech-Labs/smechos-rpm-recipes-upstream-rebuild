@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/flex
+branch: rawhide
+commit: 9835e1019333b03865b6c98ab4761fa5920c49d6
+committed: 2026-11-30T14:27:41+01:00
+subject: Rebase to 2.7.9 (#2562413)
