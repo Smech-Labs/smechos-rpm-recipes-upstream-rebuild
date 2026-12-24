@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/python-jsonschema
+branch: rawhide
+commit: da6c01e37def78af2690652704ded81146c33cc5
+committed: 2026-12-09T12:35:09+01:00
+subject: Verify the License tag against upstream metadata
