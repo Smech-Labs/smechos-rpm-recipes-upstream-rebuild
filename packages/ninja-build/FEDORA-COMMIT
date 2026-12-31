@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/ninja-build
+branch: rawhide
+commit: 518a9fb782b2c8bc933987f0b7173ea8a7fe1903
+committed: 2026-07-22T10:56:06+02:00
+subject: Rebuilt for Python 3.15.0b4 ABI change
