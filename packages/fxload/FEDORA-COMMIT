@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/fxload
+branch: rawhide
+commit: f48ddcbd405da733955c5f5043c7a67008599483
+committed: 2026-07-15T23:34:37Z
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
