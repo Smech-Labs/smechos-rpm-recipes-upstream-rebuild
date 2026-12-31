@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/microcode_ctl
+branch: rawhide
+commit: 322f001b611986493a79dd4ee967b4d23462a5bb
+committed: 2026-12-08T16:26:59+01:00
+subject: Update Intel CPU microcode to microcode-20261110 release
