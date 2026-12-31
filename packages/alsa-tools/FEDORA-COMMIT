@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/alsa-tools
+branch: rawhide
+commit: 38962335648fbad4770f5bc2f59eef337541ad68
+committed: 2026-07-15T19:22:33Z
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
