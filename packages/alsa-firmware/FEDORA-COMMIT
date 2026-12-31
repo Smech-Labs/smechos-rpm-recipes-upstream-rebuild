@@ -1,0 +1,5 @@
+repository: https://src.fedoraproject.org/rpms/alsa-firmware
+branch: rawhide
+commit: 139de3c111055747234c8dc32acd7f37982921e1
+committed: 2026-07-15T19:22:10Z
+subject: Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
